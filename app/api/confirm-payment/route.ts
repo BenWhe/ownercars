@@ -94,6 +94,7 @@ export async function POST(req: Request) {
     );
   }
 
+  // site-scope: payment and publish path for one advert by id, after the seller-ownership or Stripe check; payment logic deliberately unchanged.
   const { data: advert, error: advertLookupError } = await supabaseAdmin
     .from("adverts")
     .select("seller_id, paid, payment_status, status, published_at")

@@ -2,6 +2,7 @@ import type { MetadataRoute } from "next";
 import { createClient } from "@supabase/supabase-js";
 import { ADVERT_STATUS } from "@/lib/adverts/lifecycle";
 import { SITE_URL } from "@/lib/seo/site";
+import { SITE_ID } from "@/lib/site/config";
 
 // Rendered per request. The previous `revalidate = 3600` version was
 // prerendered at build time and, on production, appears never to have been
@@ -43,6 +44,7 @@ async function getLiveAdverts(): Promise<SitemapAdvert[]> {
     const { data, error } = await supabase
       .from("adverts")
       .select("id, updated_at, published_at")
+      .eq("site", SITE_ID)
       .eq("status", ADVERT_STATUS.PUBLISHED)
       .eq("is_example", false)
       .order("updated_at", { ascending: false });

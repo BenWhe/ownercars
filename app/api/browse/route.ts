@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { createClient } from "@supabase/supabase-js";
+import { SITE_ID } from "@/lib/site/config";
 
 function haversineDistance(lat1: number, lng1: number, lat2: number, lng2: number): number {
   const R = 3958.8;
@@ -32,6 +33,7 @@ export async function GET(request: NextRequest) {
     const { data, error } = await supabase
       .from("adverts")
       .select("make")
+      .eq("site", SITE_ID)
       .eq("status", "published")
       .not("make", "is", null)
       .order("make");
@@ -61,6 +63,7 @@ export async function GET(request: NextRequest) {
     const { data, error } = await supabase
       .from("adverts")
       .select("model")
+      .eq("site", SITE_ID)
       .eq("status", "published")
       .ilike("make", make)
       .not("model", "is", null)
@@ -105,6 +108,7 @@ export async function GET(request: NextRequest) {
   let query = supabase
     .from("adverts")
     .select(BROWSE_SELECT)
+    .eq("site", SITE_ID)
     .eq("status", "published")
     .order("published_at", { ascending: false });
 

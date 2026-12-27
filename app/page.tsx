@@ -5,6 +5,7 @@ import { LAUNCH_FREE_LISTING } from "@/lib/payments/config";
 import HeroSearch from "@/app/components/HeroSearch";
 import { PRICE_OPTIONS } from "@/lib/vehicles/filters";
 import { pageMetadata } from "@/lib/seo/site";
+import { SITE_ID } from "@/lib/site/config";
 
 export const metadata = pageMetadata({
   title: LAUNCH_FREE_LISTING
@@ -85,6 +86,7 @@ async function getFeaturedAdverts(): Promise<FeaturedAdvert[]> {
     const { data, error } = await supabase
       .from("adverts")
       .select(FEATURED_SELECT)
+      .eq("site", SITE_ID)
       .eq("status", "published")
       .order("published_at", { ascending: false })
       .limit(MAX_CARS);
@@ -108,6 +110,7 @@ async function getLiveMakes(): Promise<string[]> {
     const { data, error } = await supabase
       .from("adverts")
       .select("make")
+      .eq("site", SITE_ID)
       .eq("status", "published")
       .not("make", "is", null);
 

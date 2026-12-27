@@ -1,6 +1,7 @@
 import "server-only";
 
 import { messageThreadId } from "@/lib/messages/thread";
+import { SITE } from "@/lib/site/config";
 
 /**
  * Emails a message's recipient that they have a new message. Moved unchanged
@@ -45,7 +46,7 @@ export async function notifyRecipientOfMessage({
         if (recipientEmail) {
           // The recipient's thread is keyed by the other party: the sender.
           const threadId = messageThreadId(advertId, senderId);
-          const viewUrl = `https://www.ownercars.co.uk/messages/${threadId}`;
+          const viewUrl = `${SITE.url}/messages/${threadId}`;
           const preview = body.length > 200 ? body.slice(0, 200) + "…" : body;
           const subject = `New message about your ${advertTitle} on OwnerCars`;
 

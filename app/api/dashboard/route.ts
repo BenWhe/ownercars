@@ -3,6 +3,7 @@ import { createServerClient } from "@supabase/ssr";
 import { NextResponse } from "next/server";
 import { createAdminClient } from "@/lib/messages/send";
 import { isAdmin } from "@/lib/messages/review";
+import { SITE_ID } from "@/lib/site/config";
 
 export async function GET() {
   const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL;
@@ -37,6 +38,7 @@ export async function GET() {
   const { data, error } = await supabase
     .from("adverts")
     .select(DASHBOARD_SELECT)
+    .eq("site", SITE_ID)
     .eq("seller_id", user.id)
     .order("created_at", { ascending: false });
 

@@ -48,6 +48,7 @@ export async function GET(req: NextRequest) {
 
     // Ownership verified via DB seller_id — never trust a client-supplied
     // sellerId param.
+    // site-scope: payment and publish path for one advert by id, after the seller-ownership or Stripe check; payment logic deliberately unchanged.
     await supabase
       .from("adverts")
       .update({ status: ADVERT_STATUS.DRAFT })

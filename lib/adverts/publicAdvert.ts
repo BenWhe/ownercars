@@ -5,6 +5,7 @@ import { cookies } from "next/headers";
 import { createClient } from "@supabase/supabase-js";
 import { createServerClient } from "@supabase/ssr";
 import { ADVERT_STATUS } from "@/lib/adverts/lifecycle";
+import { SITE_ID } from "@/lib/site/config";
 
 // Public, published-only advert fetch for server rendering (metadata, JSON-LD
 // and the advert page itself). Same allowlist discipline as
@@ -70,6 +71,7 @@ export const getPublicAdvert = cache(async (id: string): Promise<PublicAdvert | 
     const { data, error } = await supabase
       .from("adverts")
       .select(PUBLIC_ADVERT_SELECT)
+      .eq("site", SITE_ID)
       .eq("id", id)
       .eq("status", ADVERT_STATUS.PUBLISHED)
       .maybeSingle();
@@ -115,6 +117,7 @@ export async function isPublishedAdvertOwner(id: string): Promise<boolean> {
     const { data } = await supabase
       .from("adverts")
       .select("seller_id")
+      .eq("site", SITE_ID)
       .eq("id", id)
       .eq("status", ADVERT_STATUS.PUBLISHED)
       .maybeSingle();

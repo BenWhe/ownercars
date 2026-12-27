@@ -3,6 +3,7 @@ import { NextResponse } from "next/server";
 import { createServerClient } from "@supabase/ssr";
 import { createClient } from "@supabase/supabase-js";
 import { ADVERT_STATUS, nextConfirmationDueDate } from "@/lib/adverts/lifecycle";
+import { SITE_ID } from "@/lib/site/config";
 
 type Action = "pause" | "reactivate" | "sold";
 
@@ -106,6 +107,7 @@ export async function POST(
   const { data, error } = await supabaseAdmin
     .from("adverts")
     .update(update)
+    .eq("site", SITE_ID)
     .eq("id", id)
     .eq("seller_id", user.id)
     .in("status", ALLOWED_FROM[action])

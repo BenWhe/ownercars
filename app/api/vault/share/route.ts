@@ -4,6 +4,7 @@ import { createClient } from "@supabase/supabase-js";
 import { NextRequest, NextResponse } from "next/server";
 import { isAllowedVideoUrl, isValidDocumentType, DOCUMENT_DISPLAY_NAMES } from "@/lib/vault/documents";
 import { messageThreadId, parseMessageThreadId } from "@/lib/messages/thread";
+import { SITE_ID } from "@/lib/site/config";
 
 const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 
@@ -68,6 +69,7 @@ export async function POST(request: NextRequest) {
   const { data: advert } = await supabase
     .from("adverts")
     .select("id, seller_id, year, make, model")
+    .eq("site", SITE_ID)
     .eq("id", advert_id)
     .maybeSingle();
 

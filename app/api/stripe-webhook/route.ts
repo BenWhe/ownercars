@@ -43,6 +43,7 @@ async function publishPaidAdvert(
   if (!advertId) return { error: null, published: null };
 
   const publishedAt = new Date();
+  // site-scope: payment and publish path for one advert by id, after the seller-ownership or Stripe check; payment logic deliberately unchanged.
   const { data: updatedRows, error } = await supabaseAdmin
     .from("adverts")
     .update({
@@ -100,6 +101,7 @@ async function markCheckoutNotPaid(
 
   if (!advertId) return null;
 
+  // site-scope: payment and publish path for one advert by id, after the seller-ownership or Stripe check; payment logic deliberately unchanged.
   const { error } = await supabaseAdmin
     .from("adverts")
     .update({
@@ -130,6 +132,7 @@ async function markPaymentIntentFailed(
     paymentIntent.last_payment_error?.decline_code ||
     "Payment failed. Please try another card or payment method.";
 
+  // site-scope: payment and publish path for one advert by id, after the seller-ownership or Stripe check; payment logic deliberately unchanged.
   const { error } = await supabaseAdmin
     .from("adverts")
     .update({

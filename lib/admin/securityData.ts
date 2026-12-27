@@ -305,6 +305,7 @@ export async function loadSecurityDashboard(admin: SupabaseClient): Promise<Secu
   const blockAdvertIds = [...new Set(blockRows.map((b: { advert_id: string | null }) => b.advert_id).filter(Boolean))] as string[];
   const blockAdverts = new Map<string, string>();
   if (blockAdvertIds.length) {
+    // site-scope: security dashboard covers both sites.
     const { data } = await admin.from("adverts").select("id, year, make, model").in("id", blockAdvertIds);
     for (const a of data ?? []) blockAdverts.set(a.id, advertTitle(a));
   }

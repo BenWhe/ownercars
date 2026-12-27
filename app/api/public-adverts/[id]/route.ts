@@ -3,6 +3,7 @@ import { createServerClient } from "@supabase/ssr";
 import { NextRequest, NextResponse } from "next/server";
 
 import { ADVERT_STATUS } from "@/lib/adverts/lifecycle";
+import { SITE_ID } from "@/lib/site/config";
 
 type Context = { params: Promise<{ id: string }> };
 
@@ -37,6 +38,7 @@ export async function GET(req: NextRequest, context: Context) {
   const { data, error } = await supabase
     .from("adverts")
     .select(ADVERT_SELECT)
+    .eq("site", SITE_ID)
     .eq("id", id)
     .eq("status", ADVERT_STATUS.PUBLISHED)
     .maybeSingle();

@@ -6,6 +6,7 @@ import {
   reminderDueDate,
 } from "@/lib/adverts/lifecycle";
 import { sendReconfirmationEmail } from "@/lib/email/reconfirmation";
+import { SITE_ID } from "@/lib/site/config";
 
 function cronAuthorised(req: Request) {
   const expected = process.env.CRON_SECRET;
@@ -51,6 +52,7 @@ export async function GET(req: Request) {
   const { data: dueChecks, error: dueChecksError } = await supabaseAdmin
     .from("adverts")
     .select("id, title, seller_email")
+    .eq("site", SITE_ID)
     .eq("status", ADVERT_STATUS.PUBLISHED)
     .lte("next_availability_check_at", nowIso)
     .is("availability_confirmation_token", null)
@@ -79,6 +81,7 @@ export async function GET(req: Request) {
           availability_reminder_due_at: reminderDueDate(now),
           updated_at: nowIso,
         })
+        .eq("site", SITE_ID)
         .eq("id", advert.id)
         .eq("status", ADVERT_STATUS.PUBLISHED)
         .is("availability_confirmation_token", null);
@@ -95,6 +98,7 @@ export async function GET(req: Request) {
   const { data: dueReminders, error: dueRemindersError } = await supabaseAdmin
     .from("adverts")
     .select("id, title, seller_email, availability_confirmation_token")
+    .eq("site", SITE_ID)
     .eq("status", ADVERT_STATUS.PUBLISHED)
     .lte("availability_reminder_due_at", nowIso)
     .is("availability_reminder_sent_at", null)
@@ -123,6 +127,7 @@ export async function GET(req: Request) {
           availability_pause_due_at: pauseDueDate(now),
           updated_at: nowIso,
         })
+        .eq("site", SITE_ID)
         .eq("id", advert.id)
         .eq("status", ADVERT_STATUS.PUBLISHED)
         .is("availability_reminder_sent_at", null);
@@ -139,6 +144,7 @@ export async function GET(req: Request) {
   const { data: duePauses, error: duePausesError } = await supabaseAdmin
     .from("adverts")
     .select("id")
+    .eq("site", SITE_ID)
     .eq("status", ADVERT_STATUS.PUBLISHED)
     .lte("availability_pause_due_at", nowIso)
     .not("availability_confirmation_token", "is", null)
@@ -157,6 +163,7 @@ export async function GET(req: Request) {
         availability_confirmation_token: null,
         updated_at: nowIso,
       })
+      .eq("site", SITE_ID)
       .eq("id", advert.id)
       .eq("status", ADVERT_STATUS.PUBLISHED);
 

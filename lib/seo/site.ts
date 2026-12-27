@@ -1,10 +1,11 @@
 import type { Metadata } from "next";
+import { SITE } from "@/lib/site/config";
 
 // Single source for the canonical origin. Canonicals, sitemap URLs and JSON-LD
 // ids are always built from this, never from the request host, so preview
 // deployments and the apex domain can't leak into what search engines see.
-export const SITE_URL = "https://www.ownercars.co.uk";
-export const SITE_NAME = "OwnerCars";
+export const SITE_URL = SITE.url;
+export const SITE_NAME = SITE.name;
 
 type PageMetadataInput = {
   /** Page title without the " | OwnerCars" suffix (the root template adds it). */

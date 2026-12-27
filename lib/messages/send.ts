@@ -5,6 +5,7 @@ import { ADVERT_STATUS } from "@/lib/adverts/lifecycle";
 import { checkContactDetails, CONTACT_DETAILS_MESSAGE, type ContactReason } from "@/lib/messages/contactDetails";
 import type { RequestContext } from "@/lib/security/requestContext";
 import { assessHold, getTrustStatus, type HoldReason } from "@/lib/messages/review";
+
 import {
   checkFullName,
   isDisposableEmail,
@@ -38,6 +39,7 @@ async function checkPermission(
 ): Promise<Permission> {
   if (!advertId || !senderId || !recipientId || senderId === recipientId) return { allowed: false };
 
+  // site-scope: messaging is shared by both sites; new conversations are limited to this site's adverts in POST /api/messages.
   const { data: advert } = await admin
     .from("adverts")
     .select("id, seller_id, status")

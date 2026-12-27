@@ -1,8 +1,9 @@
 "use client";
 
 import { useState } from "react";
+import { SITE } from "@/lib/site/config";
 
-const SITE_URL = "https://www.ownercars.co.uk";
+const SITE_URL = SITE.url;
 
 type ShareAdvertButtonProps = {
   advertId: string;

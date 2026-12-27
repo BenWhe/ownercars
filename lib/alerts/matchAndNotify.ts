@@ -1,4 +1,5 @@
 import { SupabaseClient } from "@supabase/supabase-js";
+import { SITE, SITE_ID } from "@/lib/site/config";
 
 function haversineDistance(lat1: number, lng1: number, lat2: number, lng2: number): number {
   const R = 3958.8;
@@ -34,6 +35,7 @@ export async function matchAndNotifyAlerts(supabaseAdmin: SupabaseClient, advert
   const { data: advert } = await supabaseAdmin
     .from("adverts")
     .select("id, seller_id, year, make, model, price, mileage, body_type, fuel_type, colour, nearest_town, latitude, longitude")
+    .eq("site", SITE_ID)
     .eq("id", advertId)
     .maybeSingle();
 
@@ -52,12 +54,13 @@ export async function matchAndNotifyAlerts(supabaseAdmin: SupabaseClient, advert
 
   const { data: alerts } = await supabaseAdmin
     .from("search_alerts")
-    .select("id, email, filters, token, latitude, longitude");
+    .select("id, email, filters, token, latitude, longitude")
+    .eq("site", SITE_ID);
 
   if (!alerts || alerts.length === 0) return;
 
   const advertTitle = [advert.year, cap(advert.make), cap(advert.model)].filter(Boolean).join(" ");
-  const advertUrl = `https://www.ownercars.co.uk/advert/${advert.id}`;
+  const advertUrl = `${SITE.url}/advert/${advert.id}`;
   const priceStr = advert.price ? `£${Number(advert.price).toLocaleString("en-GB")}` : "";
 
   const sends: Promise<void>[] = [];
@@ -66,7 +69,7 @@ export async function matchAndNotifyAlerts(supabaseAdmin: SupabaseClient, advert
     if (sellerEmail && alert.email.toLowerCase() === sellerEmail) continue;
     if (!advertMatchesFilters(advert, alert.filters ?? {})) continue;
 
-    const unsubscribeUrl = `https://www.ownercars.co.uk/api/alerts/unsubscribe?token=${encodeURIComponent(alert.token)}`;
+    const unsubscribeUrl = `${SITE.url}/api/alerts/unsubscribe?token=${encodeURIComponent(alert.token)}`;
 
     let distanceLine = "";
     if (alert.latitude && alert.longitude && advert.latitude && advert.longitude) {

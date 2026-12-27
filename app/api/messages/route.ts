@@ -10,6 +10,7 @@ import { createAdminClient, sendMessage } from "@/lib/messages/send";
 import { notifyRecipientOfMessage } from "@/lib/messages/notifyRecipient";
 import { notifyAdminOfHeldMessage } from "@/lib/messages/review";
 import { getRequestContext } from "@/lib/security/requestContext";
+import { SITE_ID } from "@/lib/site/config";
 
 function createSupabase(cookieStore: Awaited<ReturnType<typeof cookies>>) {
   const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL;
@@ -91,6 +92,7 @@ export async function GET() {
   const missing = [...new Set([...conversations.values()].filter((c) => !c.adverts).map((c) => c.advert_id))];
   const admin = missing.length ? createAdminClient() : null;
   if (admin) {
+    // site-scope: inbox titles for the user's own threads; threads work from either site.
     const { data: rows } = await admin.from("adverts").select("id, year, make, model, price").in("id", missing);
     const byId = new Map((rows ?? []).map((r) => [r.id, r]));
     for (const c of conversations.values()) {
@@ -132,6 +134,7 @@ export async function POST(request: NextRequest) {
   const { data: advert, error: advertError } = await supabase
     .from("adverts")
     .select("id, seller_id, status, year, make, model")
+    .eq("site", SITE_ID)
     .eq("id", advertId)
     .eq("status", ADVERT_STATUS.PUBLISHED)
     .maybeSingle();

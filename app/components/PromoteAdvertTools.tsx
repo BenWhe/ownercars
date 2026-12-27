@@ -1,8 +1,9 @@
 "use client";
 
 import { useState } from "react";
+import { SITE } from "@/lib/site/config";
 
-const OWNER_CARS_DOMAIN = "https://www.ownercars.co.uk";
+const OWNER_CARS_DOMAIN = SITE.url;
 const PROMOTE_REASSURANCE_COPY =
   "Share your secure OwnerCars listing with friends, social media and buyer groups — without exposing your personal details.";
 
