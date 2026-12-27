@@ -4,10 +4,12 @@ import type { SupabaseClient } from "@supabase/supabase-js";
 import { buildFromHeader } from "@/lib/email/welcomePublished";
 import { REPORT_REASONS, type ReportReason } from "@/lib/messages/reportReasons";
 import { vehicleName } from "@/lib/seo/vehicle";
+import { ADMIN_SITE_URL } from "@/lib/site/config";
 
 export { REPORT_REASONS, type ReportReason };
 
-const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? "https://www.ownercars.co.uk";
+// Admin pages live on OwnerCars for both sites.
+const SITE_URL = ADMIN_SITE_URL;
 const ADMIN_ALERT_EMAIL = process.env.ADMIN_ALERT_EMAIL ?? "contact@ownercars.co.uk";
 
 /** Emails the admin address that a message was reported. Never throws. */

@@ -2,6 +2,7 @@ import { cookies } from "next/headers";
 import { createServerClient } from "@supabase/ssr";
 import { NextRequest, NextResponse } from "next/server";
 import { createAdminClient } from "@/lib/messages/send";
+import { SITE_ID } from "@/lib/site/config";
 
 // Sellers no longer read or write adverts with their own database session:
 // the table only exposes public columns to signed-in users. These routes
@@ -41,6 +42,7 @@ export async function GET(req: NextRequest, context: Context) {
   const { data, error } = await admin
     .from("adverts")
     .select("*, advert_photos(*)")
+    .eq("site", SITE_ID)
     .eq("id", id)
     .eq("seller_id", user.id)
     .maybeSingle();
@@ -113,6 +115,7 @@ export async function PATCH(req: NextRequest, context: Context) {
       ...(longitude !== undefined && { longitude }),
       ...(body.nearest_town !== undefined && { nearest_town: body.nearest_town }),
     })
+    .eq("site", SITE_ID)
     .eq("id", id)
     .eq("seller_id", user.id)
     .select("id");

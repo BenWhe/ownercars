@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { createClient } from "@supabase/supabase-js";
 import { ADVERT_STATUS, nextConfirmationDueDate } from "@/lib/adverts/lifecycle";
+import { SITE_ID } from "@/lib/site/config";
 
 export async function GET(req: Request) {
   const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL;
@@ -34,6 +35,7 @@ export async function GET(req: Request) {
       paused_at: null,
       updated_at: now,
     })
+    .eq("site", SITE_ID)
     .eq("availability_confirmation_token", token)
     .in("status", [ADVERT_STATUS.PUBLISHED, ADVERT_STATUS.PAUSED])
     .select("id")

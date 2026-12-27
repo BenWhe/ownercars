@@ -3,6 +3,7 @@ import "server-only";
 import { createClient } from "@supabase/supabase-js";
 import { ADVERT_STATUS } from "@/lib/adverts/lifecycle";
 import { priceParams, type BrowseFilters } from "@/lib/vehicles/browseFilters";
+import { SITE_ID } from "@/lib/site/config";
 
 // Server-side version of the filtered list in /api/browse, used to render the
 // first page of /browse into the HTML. Same column allowlist, same filters and
@@ -39,6 +40,7 @@ export async function getBrowseAdverts(filters: BrowseFilters): Promise<BrowseAd
     let query = supabase
       .from("adverts")
       .select(BROWSE_SELECT)
+      .eq("site", SITE_ID)
       .eq("status", ADVERT_STATUS.PUBLISHED)
       .order("published_at", { ascending: false });
 

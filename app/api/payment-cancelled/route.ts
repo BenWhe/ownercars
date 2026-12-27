@@ -44,6 +44,7 @@ export async function POST(req: Request) {
 
   const supabaseAdmin = createClient(supabaseUrl, serviceRoleKey);
 
+  // site-scope: payment and publish path for one advert by id, after the seller-ownership or Stripe check; payment logic deliberately unchanged.
   const { error } = await supabaseAdmin
     .from("adverts")
     .update({

@@ -4,6 +4,7 @@ import { createClient } from "@supabase/supabase-js";
 import { NextRequest, NextResponse } from "next/server";
 import { isValidDocumentType, DOCUMENT_DISPLAY_NAMES } from "@/lib/vault/documents";
 import { messageThreadId, parseMessageThreadId } from "@/lib/messages/thread";
+import { SITE_ID } from "@/lib/site/config";
 
 // POST /api/vault/request
 // Buyer requests a document from the seller via the message thread.
@@ -59,6 +60,7 @@ export async function POST(request: NextRequest) {
   const { data: advert } = await supabase
     .from("adverts")
     .select("id, seller_id, year, make, model")
+    .eq("site", SITE_ID)
     .eq("id", advert_id)
     .maybeSingle();
 

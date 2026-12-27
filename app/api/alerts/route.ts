@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { createClient } from "@supabase/supabase-js";
 import { geocodePostcode } from "@/lib/geocode/lookup";
+import { SITE_ID } from "@/lib/site/config";
 
 function createAdmin() {
   const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
@@ -72,6 +73,7 @@ export async function POST(request: NextRequest) {
   }
 
   const { error } = await admin.from("search_alerts").insert({
+    site: SITE_ID,
     email,
     filters,
     postcode,

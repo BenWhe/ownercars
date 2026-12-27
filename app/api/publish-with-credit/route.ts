@@ -93,6 +93,7 @@ export async function POST(req: Request) {
   }
 
   // ── Ownership + state checks — same as the free/promo path ──────────────────
+  // site-scope: payment and publish path for one advert by id, after the seller-ownership or Stripe check; payment logic deliberately unchanged.
   const { data: advert, error: advertError } = await supabase
     .from("adverts")
     .select("id, seller_id, status, paid, postcode, nearest_town")
@@ -184,6 +185,7 @@ export async function POST(req: Request) {
 
   // ── Step 2: publish the advert — identical gated update to the free path ────
   const publishedAt = new Date();
+  // site-scope: payment and publish path for one advert by id, after the seller-ownership or Stripe check; payment logic deliberately unchanged.
   const { data: publishedRows, error: publishError } = await supabase
     .from("adverts")
     .update({

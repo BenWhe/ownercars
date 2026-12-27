@@ -95,6 +95,7 @@ export async function POST(req: Request) {
     return NextResponse.json({ error: "Missing advertId" }, { status: 400 });
   }
 
+  // site-scope: payment and publish path for one advert by id, after the seller-ownership or Stripe check; payment logic deliberately unchanged.
   const { data: advert, error: advertError } = await supabase
     .from("adverts")
     .select(
@@ -214,6 +215,7 @@ export async function POST(req: Request) {
     if (promoError) return promoError;
 
     const publishedAt = new Date();
+    // site-scope: payment and publish path for one advert by id, after the seller-ownership or Stripe check; payment logic deliberately unchanged.
     const { data: publishedRows, error } = await supabase
       .from("adverts")
       .update({
@@ -357,6 +359,7 @@ export async function POST(req: Request) {
       }
     );
 
+    // site-scope: payment and publish path for one advert by id, after the seller-ownership or Stripe check; payment logic deliberately unchanged.
     const { error: pendingPaymentError } = await supabase
       .from("adverts")
       .update({

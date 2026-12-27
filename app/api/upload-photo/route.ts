@@ -2,6 +2,7 @@ import { cookies } from "next/headers";
 import { createServerClient } from "@supabase/ssr";
 import { createClient } from "@supabase/supabase-js";
 import { NextRequest, NextResponse } from "next/server";
+import { SITE_ID } from "@/lib/site/config";
 
 // POST /api/upload-photo
 // Body: FormData — file (File), advertId (string), sortOrder (number)
@@ -81,6 +82,7 @@ export async function POST(request: NextRequest) {
   const { data: advert, error: advertError } = await supabase
     .from("adverts")
     .select("id, seller_id")
+    .eq("site", SITE_ID)
     .eq("id", advertId)
     .maybeSingle();
 
@@ -207,6 +209,7 @@ export async function DELETE(request: NextRequest) {
   const { data: advert } = await supabase
     .from("adverts")
     .select("id, seller_id")
+    .eq("site", SITE_ID)
     .eq("id", photo.advert_id)
     .maybeSingle();
 

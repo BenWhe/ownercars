@@ -19,6 +19,7 @@ export async function notifyAdvertPublished(
   const from = process.env.RECONFIRMATION_EMAIL_FROM;
   if (!resendApiKey || !from) return;
 
+  // site-scope: admin notice for one advert by id; admin covers both sites.
   const { data: advert } = await supabase
     .from("adverts")
     .select("year, make, model")

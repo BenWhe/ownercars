@@ -4,6 +4,8 @@ import { NextResponse } from "next/server";
 import { lookupVehicle, normaliseReg } from "@/lib/mot/client";
 import { geocodePostcode } from "@/lib/geocode/lookup";
 import { createAdminClient } from "@/lib/messages/send";
+import { SITE_ID } from "@/lib/site/config";
+import { checkSellerEligibility } from "@/lib/site/sellerEligibility";
 
 export async function POST(request: Request) {
   const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL;
@@ -81,6 +83,7 @@ export async function POST(request: Request) {
   }
 
   const payload = {
+    site: SITE_ID,
     seller_id: user.id,
     seller_email: user.email,
     title: `${draft.year || ""} ${draft.make || ""} ${draft.model || ""}`.trim(),
@@ -114,6 +117,12 @@ export async function POST(request: Request) {
   const admin = createAdminClient();
   if (!admin) {
     return NextResponse.json({ error: "Missing Supabase server environment variables" }, { status: 500 });
+  }
+
+  // Private sellers only on OwnerCars; approved dealers only on DealerYard.
+  const eligibility = await checkSellerEligibility(admin, user.id);
+  if (!eligibility.ok) {
+    return NextResponse.json({ error: eligibility.error }, { status: eligibility.status });
   }
 
   const { data, error } = await admin

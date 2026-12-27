@@ -2,6 +2,7 @@ import { cookies } from "next/headers";
 import { createServerClient } from "@supabase/ssr";
 import { createClient } from "@supabase/supabase-js";
 import { NextRequest, NextResponse } from "next/server";
+import { SITE_ID } from "@/lib/site/config";
 
 // GET /api/vault/documents?advert_id=...
 // Returns the list of document types that have been uploaded for this advert.
@@ -39,6 +40,7 @@ export async function GET(request: NextRequest) {
   const { data: advert } = await supabase
     .from("adverts")
     .select("seller_id")
+    .eq("site", SITE_ID)
     .eq("id", advert_id)
     .maybeSingle();
 

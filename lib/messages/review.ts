@@ -7,6 +7,7 @@ import type { SupabaseClient } from "@supabase/supabase-js";
 import { buildFromHeader } from "@/lib/email/welcomePublished";
 import { notifyRecipientOfMessage } from "@/lib/messages/notifyRecipient";
 import type { RequestContext } from "@/lib/security/requestContext";
+import { ADMIN_SITE_URL } from "@/lib/site/config";
 
 // Review hold for buyer messages.
 //
@@ -40,7 +41,8 @@ export const HOLD_REASON_LABELS: Record<HoldReason, string> = {
 };
 
 const UK_COUNTRY_CODES = new Set(["GB", "IM", "JE", "GG"]);
-const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? "https://www.ownercars.co.uk";
+// Admin pages live on OwnerCars for both sites.
+const SITE_URL = ADMIN_SITE_URL;
 const ADMIN_ALERT_EMAIL = process.env.ADMIN_ALERT_EMAIL ?? "contact@ownercars.co.uk";
 
 export async function getTrustStatus(admin: SupabaseClient, userId: string): Promise<TrustStatus> {

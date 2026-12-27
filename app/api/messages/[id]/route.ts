@@ -69,6 +69,7 @@ export async function GET(req: NextRequest, context: Context) {
   // see the car's title even after it's sold or paused (the public database
   // role only sees published adverts).
   const advertClient = createAdminClient() ?? supabase;
+  // site-scope: display only, for a participant in the thread; threads work from either site.
   const { data: advert, error: advertError } = await advertClient
     .from("adverts")
     .select("id, year, make, model, price, seller_id")
@@ -190,6 +191,7 @@ export async function POST(request: NextRequest, context: Context) {
       const admin = createClient(supabaseUrl, serviceRoleKey);
 
       // Need vehicle details and seller_id to determine direction and compose subject
+      // site-scope: reply notification only; threads work from either site.
       const { data: advert } = await admin
         .from("adverts")
         .select("seller_id, year, make, model")
