@@ -6,6 +6,7 @@ import ReportMessage from "./ReportMessage";
 import { useParams } from "next/navigation";
 import { DOCUMENT_DISPLAY_NAMES, type DocumentType } from "@/lib/vault/documents";
 import { messageThreadId } from "@/lib/messages/thread";
+import { SITE } from "@/lib/site/config";
 
 function capitaliseWords(str?: string) {
   if (!str) return "";
@@ -198,7 +199,7 @@ export default function MessageThreadPage() {
         <p className="eyebrow">Secure messaging</p>
         <h1>{title}</h1>
         <p>
-          Keep messages on OwnerCars to protect contact details, vehicle
+          Keep messages on {SITE.name} to protect contact details, vehicle
           registration information and viewing details.
         </p>
       </section>
@@ -216,7 +217,7 @@ export default function MessageThreadPage() {
         <div className="message-thread">
           {messages.length === 0 && !notice && (
             <p className="message-empty">
-              No messages yet. Start the conversation safely on OwnerCars.
+              No messages yet. Start the conversation safely on {SITE.name}.
             </p>
           )}
 
@@ -280,7 +281,7 @@ export default function MessageThreadPage() {
                   <div className="message-scam-warning" role="note">
                     <strong>Be careful with this message.</strong> It mentions{" "}
                     {scamSignals(msg.body).join(", ")}. These are common in car-selling scams. Keep the
-                    conversation on OwnerCars, never share codes or logbook photos, and don&rsquo;t accept
+                    conversation on {SITE.name}, never share codes or logbook photos, and don&rsquo;t accept
                     courier or overpayment arrangements.{" "}
                     <a href="/car-selling-scams">How these scams work</a>
                   </div>
@@ -334,7 +335,7 @@ export default function MessageThreadPage() {
                     <div className="vault-notice">
                       <span>⚠️</span>
                       <p>
-                        Document requests are monitored by OwnerCars. The seller will decide
+                        Document requests are monitored by {SITE.name}. The seller will decide
                         whether sufficient interaction has taken place and whether they are
                         comfortable sharing before doing so.
                       </p>

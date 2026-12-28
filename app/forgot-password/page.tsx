@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { SITE } from "@/lib/site/config";
 
 export default function ForgotPasswordPage() {
   const [email, setEmail] = useState("");
@@ -33,7 +34,7 @@ export default function ForgotPasswordPage() {
   return (
     <main className="auth-page">
       <section className="auth-card">
-        <p className="eyebrow">OwnerCars</p>
+        <p className="eyebrow">{SITE.name}</p>
 
         <h1>Reset your password</h1>
 

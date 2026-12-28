@@ -1,6 +1,9 @@
 import { pageMetadata } from "@/lib/seo/site";
+import { SITE_ID } from "@/lib/site/config";
+import { DY_METADATA } from "@/app/_dealeryard/metadata";
+import { DyContact } from "@/app/_dealeryard/DyPages";
 
-export const metadata = pageMetadata({
+const ownerCarsMetadata = pageMetadata({
   title: "Contact OwnerCars",
   description:
     "Questions about selling, buying, your account or safety on OwnerCars? Call 01392 949008 or email contact@ownercars.co.uk.",
@@ -8,7 +11,7 @@ export const metadata = pageMetadata({
   absoluteTitle: true,
 });
 
-export default function ContactPage() {
+function OwnerCarsContactPage() {
   return (
     <main>
       <section className="dashboard-hero">
@@ -50,4 +53,10 @@ export default function ContactPage() {
       </section>
     </main>
   );
+}
+
+export const metadata = SITE_ID === "dealeryard" ? DY_METADATA.contact : ownerCarsMetadata;
+
+export default function ContactPage() {
+  return SITE_ID === "dealeryard" ? <DyContact /> : <OwnerCarsContactPage />;
 }

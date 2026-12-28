@@ -48,7 +48,7 @@ export async function notifyRecipientOfMessage({
           const threadId = messageThreadId(advertId, senderId);
           const viewUrl = `${SITE.url}/messages/${threadId}`;
           const preview = body.length > 200 ? body.slice(0, 200) + "…" : body;
-          const subject = `New message about your ${advertTitle} on OwnerCars`;
+          const subject = `New message about your ${advertTitle} on ${SITE.name}`;
 
           const safePreview = preview
             .replace(/&/g, "&amp;")
@@ -96,7 +96,7 @@ export async function notifyRecipientOfMessage({
                         <!-- Footer -->
                         <tr>
                           <td style="background:#f9fafb;padding:20px 32px;border-top:1px solid #e5e7eb;">
-                            <p style="margin:0;font-size:12px;color:#9ca3af;">You're receiving this because someone messaged your advert on <a href="https://www.ownercars.co.uk" style="color:#2563EB;text-decoration:none;">OwnerCars</a>.</p>
+                            <p style="margin:0;font-size:12px;color:#9ca3af;">You're receiving this because someone messaged your advert on <a href="https://www.ownercars.co.uk" style="color:#2563EB;text-decoration:none;">${SITE.name}</a>.</p>
                           </td>
                         </tr>
                       </table>
@@ -105,7 +105,7 @@ export async function notifyRecipientOfMessage({
                 </body>
                 </html>
               `,
-              text: `You have a new message about your ${advertTitle} on OwnerCars.\n\n"${preview}"\n\nView it here: ${viewUrl}`,
+              text: `You have a new message about your ${advertTitle} on ${SITE.name}.\n\n"${preview}"\n\nView it here: ${viewUrl}`,
             }),
           });
         }

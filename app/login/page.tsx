@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import { createClient } from "@/lib/supabase/client";
 import { safeNextPath } from "@/lib/auth/routes";
+import { SITE } from "@/lib/site/config";
 
 export default function LoginPage() {
   const [email, setEmail] = useState("");
@@ -129,7 +130,7 @@ export default function LoginPage() {
         </form>
 
         <div className="auth-divider">
-          <span>New to OwnerCars?</span>
+          <span>New to {SITE.name}?</span>
         </div>
 
         <a

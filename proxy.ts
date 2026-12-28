@@ -1,8 +1,18 @@
 import { type NextRequest, NextResponse } from "next/server";
 import { createServerClient } from "@supabase/ssr";
 import { isProtectedPath } from "@/lib/auth/routes";
+import { isOtherSitesRoute } from "@/lib/site/brand";
 
 export async function proxy(request: NextRequest) {
+  // Pages that belong to the other site (e.g. OwnerCars' private-seller pages
+  // on DealerYard) go to this site's homepage.
+  if (isOtherSitesRoute(request.nextUrl.pathname)) {
+    const home = request.nextUrl.clone();
+    home.pathname = "/";
+    home.search = "";
+    return NextResponse.redirect(home);
+  }
+
   let response = NextResponse.next({ request });
 
   const supabase = createServerClient(

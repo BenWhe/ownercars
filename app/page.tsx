@@ -6,8 +6,10 @@ import HeroSearch from "@/app/components/HeroSearch";
 import { PRICE_OPTIONS } from "@/lib/vehicles/filters";
 import { pageMetadata } from "@/lib/seo/site";
 import { SITE_ID } from "@/lib/site/config";
+import { DY_METADATA } from "@/app/_dealeryard/metadata";
+import { DyHome } from "@/app/_dealeryard/DyPages";
 
-export const metadata = pageMetadata({
+const ownerCarsMetadata = pageMetadata({
   title: LAUNCH_FREE_LISTING
     ? "OwnerCars: Sell your car privately, free during launch"
     : "OwnerCars: Sell your car privately",
@@ -162,8 +164,30 @@ const GUIDES: { title: string; text: string; href: string }[] = [
   },
 ];
 
+export const metadata = SITE_ID === "dealeryard" ? DY_METADATA.home : ownerCarsMetadata;
+
 export default async function HomePage() {
+  if (SITE_ID === "dealeryard") {
+    const featured = await getFeaturedAdverts();
+    return (
+      <DyHome
+        featured={featured.map((ad) => ({
+          id: ad.id,
+          title: featuredTitle(ad),
+          price: ad.price,
+          photo: firstPhotoUrl(ad),
+          chips: specChips(ad),
+          town: ad.nearest_town,
+        }))}
+      />
+    );
+  }
+
   const [featured, liveMakes] = await Promise.all([getFeaturedAdverts(), getLiveMakes()]);
+  return <OwnerCarsHome featured={featured} liveMakes={liveMakes} />;
+}
+
+function OwnerCarsHome({ featured, liveMakes }: { featured: FeaturedAdvert[]; liveMakes: string[] }) {
 
   return (
     <main>

@@ -1,4 +1,5 @@
 import { SITE_NAME, SITE_URL } from "@/lib/seo/site";
+import { SITE } from "@/lib/site/config";
 import {
   formatMake,
   formatModel,
@@ -33,8 +34,8 @@ export const SITE_GRAPH = {
       legalName: "OwnerCars Limited",
       url: `${SITE_URL}/`,
       logo: `${SITE_URL}/icon.png`,
-      email: "contact@ownercars.co.uk",
-      telephone: "+44 1392 949008",
+      email: SITE.contactEmail,
+      ...(SITE.id === "ownercars" ? { telephone: "+44 1392 949008" } : {}),
       identifier: {
         "@type": "PropertyValue",
         propertyID: "Companies House",
