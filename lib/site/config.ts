@@ -20,6 +20,8 @@ export type SiteConfig = {
   /** The only kind of seller whose adverts this site shows. */
   sellerType: SellerType;
   contactEmail: string;
+  /** Sender for emails this site sends itself (verified Resend domain). */
+  emailFrom: string;
 };
 
 export const SITES: Record<SiteId, SiteConfig> = {
@@ -29,6 +31,7 @@ export const SITES: Record<SiteId, SiteConfig> = {
     url: "https://www.ownercars.co.uk",
     sellerType: "private",
     contactEmail: "contact@ownercars.co.uk",
+    emailFrom: "OwnerCars <noreply@mail.ownercars.co.uk>",
   },
   dealeryard: {
     id: "dealeryard",
@@ -36,6 +39,7 @@ export const SITES: Record<SiteId, SiteConfig> = {
     url: "https://www.dealeryard.co.uk",
     sellerType: "trade",
     contactEmail: "contact@dealeryard.co.uk",
+    emailFrom: "DealerYard <noreply@mail.dealeryard.co.uk>",
   },
 };
 

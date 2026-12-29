@@ -21,7 +21,7 @@ We are registered with the UK Information Commissioner's Office (ICO) as a data 
 
 **Account information:** your name, email address and a password (stored only in hashed form; we never see your password).
 
-**Dealer business information:** if you apply for a dealer account, your trading name, legal name, company number, business address, phone number and website, and the name of the person applying. We use the company number to look up the company on the public Companies House register. **Your trading name and business address are shown publicly on your adverts**, as the law requires traders to identify themselves. Your phone number and website are shown if you choose to add them.
+**Dealer business information:** if you apply for a dealer account, your trading name, legal name, company number, business address, phone number and website, and the name of the person applying. We use the company number to look up the company on the public Companies House register. **Your trading name and business address are shown publicly on your adverts**, as the law requires traders to identify themselves. Your business phone number is shown on your adverts too, and your website if you give one. We also record the IP address and approximate location you register from, to check applications and prevent abuse.
 
 **Location information:** for buyers, the postcode you give, used to show the approximate distance to vehicles. We derive approximate coordinates from postcodes for this purpose.
 

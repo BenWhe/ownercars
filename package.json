@@ -9,7 +9,8 @@
     "lint": "eslint",
     "test:contact": "node --experimental-strip-types scripts/test-contact-details.ts",
     "test:identity": "node --experimental-strip-types scripts/test-identity-checks.ts",
-    "test:site": "node --experimental-strip-types scripts/test-site-scope.ts"
+    "test:site": "node --experimental-strip-types scripts/test-site-scope.ts",
+    "test:dealer": "node --experimental-strip-types scripts/test-dealer-rules.ts"
   },
   "dependencies": {
     "@supabase/ssr": "^0.10.2",

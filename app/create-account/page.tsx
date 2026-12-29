@@ -4,13 +4,19 @@ import { useEffect, useState, FormEvent } from "react";
 import { useRouter } from "next/navigation";
 import { createClient } from "@/lib/supabase/client";
 import { checkName, NAME_PROBLEM_MESSAGES } from "@/lib/security/identityChecks";
-import { SITE } from "@/lib/site/config";
+import { SITE, SITE_ID } from "@/lib/site/config";
+import DealerSignup from "@/app/_dealeryard/DealerSignup";
 
 function safeNextPath(next: string | null) {
   return next?.startsWith("/") && !next.startsWith("//") ? next : null;
 }
 
+// DealerYard has its own dealer sign-up; OwnerCars keeps the private-seller form.
 export default function CreateAccountPage() {
+  return SITE_ID === "dealeryard" ? <DealerSignup /> : <OwnerCarsCreateAccount />;
+}
+
+function OwnerCarsCreateAccount() {
   const router = useRouter();
 
   const [firstName, setFirstName] = useState("");

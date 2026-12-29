@@ -2,19 +2,14 @@
 // renders one of these when SITE_ID is "dealeryard" (fixed at build time), so
 // OwnerCars' "private sellers only" copy never appears on DealerYard.
 //
-// Dealer sign-up arrives in DY-03. Until then the dealer call to action is an
-// email to the DealerYard inbox.
+// The dealer call to action goes to dealer sign-up (/create-account).
 
 import Link from "next/link";
 import Image from "next/image";
 import { SITE } from "@/lib/site/config";
 import { COMPANY } from "@/lib/site/brand";
 
-const SIGNUP_MAILTO = `mailto:${SITE.contactEmail}?subject=${encodeURIComponent(
-  "Dealer sign-up"
-)}&body=${encodeURIComponent(
-  "Trading name:\nCompany number (if limited):\nAddress:\nPhone:\nWebsite:\nRoughly how many cars in stock:\n"
-)}`;
+const SIGNUP = "/create-account";
 
 export function CheckedBadge() {
   return (
@@ -171,7 +166,7 @@ export function DyHowItWorks() {
           DealerYard is a UK marketplace for checked dealers only. Listing is free during launch:
           no card, no contract and no per-car fee.
         </p>
-        <a className="button primary" href={SIGNUP_MAILTO}>
+        <a className="button primary" href={SIGNUP}>
           Get started
         </a>
       </section>
@@ -245,7 +240,7 @@ export function DyPricing() {
           No listing fee, no per-car fee and no commission. No card needed and no contract. Cars
           you list during launch stay free until they sell.
         </p>
-        <a className="button primary" href={SIGNUP_MAILTO}>
+        <a className="button primary" href={SIGNUP}>
           Get started
         </a>
       </section>
@@ -267,7 +262,7 @@ export function DyPricing() {
             <li>No card, no contract</li>
           </ul>
 
-          <a className="button primary" href={SIGNUP_MAILTO}>
+          <a className="button primary" href={SIGNUP}>
             List your stock free
           </a>
         </div>
@@ -399,10 +394,8 @@ export function DyContact() {
             <a href={`mailto:${SITE.contactEmail}`}>{SITE.contactEmail}</a>
           </p>
           <p style={{ marginTop: "12px" }}>
-            Dealers: to get started, use{" "}
-            <a href={SIGNUP_MAILTO}>this sign-up email</a>
-            {" "}and include your trading name, address
-            and company number if you have one.
+            Dealers: to get started, <Link href={SIGNUP}>register your business</Link>. It takes about
+            two minutes.
           </p>
         </div>
       </section>
