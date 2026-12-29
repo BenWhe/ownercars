@@ -4765,3 +4765,4 @@ html[data-site="dealeryard"] .home-cta-band { background: linear-gradient(135deg
 .sec-reason textarea { font: inherit; font-weight: 400; border: 1px solid var(--line, #e5e7eb); border-radius: 10px; padding: 10px; }
 .sec-details { margin-top: 10px; }
 .sec-details summary { cursor: pointer; font-weight: 700; margin-bottom: 12px; }
+#dealers .sec-card dl { grid-template-columns: 140px 1fr; }

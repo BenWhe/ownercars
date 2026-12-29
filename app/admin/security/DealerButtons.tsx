@@ -20,6 +20,8 @@ export default function DealerButtons({ userId, status, tradingName }: Props) {
   const [result, setResult] = useState<string | null>(null);
   const [asking, setAsking] = useState<"reject" | "suspend" | null>(null);
   const [note, setNote] = useState("");
+  // Once decided, hide the buttons until the page refreshes with the new status.
+  const [decided, setDecided] = useState(false);
 
   async function act(action: string, reason = "") {
     setBusy(true);
@@ -39,6 +41,7 @@ export default function DealerButtons({ userId, status, tradingName }: Props) {
     setResult(data.emailed === false ? `${label.split(".")[0]}. The email to the dealer failed; contact them directly.` : label);
     setAsking(null);
     setNote("");
+    setDecided(true);
     router.refresh();
   }
 
@@ -66,6 +69,10 @@ export default function DealerButtons({ userId, status, tradingName }: Props) {
         {result && <span className="sec-result">{result}</span>}
       </div>
     );
+  }
+
+  if (decided) {
+    return <div className="sec-actions">{result && <span className="sec-result">{result}</span>}</div>;
   }
 
   return (
