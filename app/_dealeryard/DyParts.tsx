@@ -4,6 +4,7 @@
 // It appears in the banner photo, the three steps and the page headers, and
 // nowhere else.
 
+import Image from "next/image";
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { DEALER_CTA } from "@/lib/site/brand";
@@ -11,42 +12,17 @@ import { DEALER_STOCK_OPEN } from "@/lib/dealers/rules";
 
 // ── Banner photo ─────────────────────────────────────────────────────────────
 
-// PREVIEW ONLY: loaded from Unsplash while Ben chooses. The chosen one gets
-// saved into public/hero/ and served from our own site before release.
-//
-// All real photographs under the Unsplash licence: free for commercial use,
-// editing allowed, no credit needed. It doesn't cover recognisable people or
-// brand names, so avoid clear faces, and blank any dealer's name on a plate.
-//
-//   glass   rawkkim (@rawkkim)               unsplash.com/photos/BBzOoRc-h7I
-//   above   Vitaly Gariev (@silverkblack)    unsplash.com/photos/kCHBV7vZTLM
-//   stock   Dextar Studio (@dextarstudio)    unsplash.com/photos/IOxytR5qJUI
-//   warm    Ildar Garifullin (@garilens)     unsplash.com/photos/FPMYMPre6Y4
-const PHOTOS = {
-  glass: "photo-1758025541713-a389a32d6c9e?rect=0,700,5000,2632",
-  above: "photo-1794208635375-7a73b6d8d53e?flip=h&rect=0,423,3300,1737",
-  stock: "photo-1692863211157-9013e04784af?flip=h&rect=621,583,6958,3961",
-  warm: "photo-1585390062624-6e9948453bce?rect=0,730,5260,2768",
-} as const;
-
-const url = (photo: string, width: number) => `https://images.unsplash.com/${photo}&w=${width}&q=75&auto=format`;
-
+/**
+ * A premium showroom, chosen by Ben. A real photograph by Ildar Garifullin
+ * under the Unsplash licence (unsplash.com/photos/FPMYMPre6Y4): free for
+ * commercial use, editing allowed, no credit needed. The licence doesn't cover
+ * brand names, so the number plates, wall screen and price sheets were blanked
+ * and it doesn't name a dealership. Swap in a member's own photo when there is one.
+ */
 export function HeroPhoto() {
   return (
     <div className="dy-hero-photo">
-      {(Object.keys(PHOTOS) as (keyof typeof PHOTOS)[]).map((name) => (
-        // eslint-disable-next-line @next/next/no-img-element -- see PREVIEW ONLY above
-        <img
-          key={name}
-          className={`dy-photo dy-photo--${name}`}
-          src={url(PHOTOS[name], 1280)}
-          srcSet={[640, 960, 1280, 1700, 2060].map((w) => `${url(PHOTOS[name], w)} ${w}w`).join(", ")}
-          sizes="(max-width: 760px) 100vw, 60vw"
-          alt=""
-          loading="lazy"
-          decoding="async"
-        />
-      ))}
+      <Image src="/hero/dealeryard-showroom.jpg" alt="" fill preload sizes="(max-width: 760px) 100vw, 60vw" />
     </div>
   );
 }

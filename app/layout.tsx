@@ -9,10 +9,6 @@ import { SITE_URL } from "@/lib/seo/site";
 import { JsonLd, SITE_GRAPH } from "@/lib/seo/jsonld";
 import { SITE_ID } from "@/lib/site/config";
 import { BRAND, COMPANY } from "@/lib/site/brand";
-import DesignOptions from "@/app/_dealeryard/DesignOptions";
-
-// TEMPORARY: lets Ben compare design options on Vercel previews. Never live.
-const SHOW_DESIGN_OPTIONS = SITE_ID === "dealeryard" && process.env.VERCEL_ENV === "preview";
 
 const TITLE = BRAND.defaultTitle;
 const DESCRIPTION = BRAND.defaultDescription;
@@ -105,7 +101,6 @@ export default function RootLayout({
           </div>
         </footer>
 
-        {SHOW_DESIGN_OPTIONS && <DesignOptions />}
         <Analytics />
       </body>
     </html>

@@ -128,19 +128,10 @@ html[data-site="dealeryard"] .mk-footer-legal {
   inset: 0 0 0 auto;
   width: 60%;
 }
-.dy-photo {
-  display: block;
-  width: 100%;
-  height: 100%;
+.dy-hero-photo img {
   object-fit: cover;
+  object-position: 58% 60%;   /* what to keep when it's cropped: the car */
 }
-/* PREVIEW ONLY: which photo shows, and which part of it to keep when it's cropped. */
-.dy-photo { display: none; }
-html[data-photo="glass"] .dy-photo--glass { display: block; object-position: 60% 60%; }
-html[data-photo="above"] .dy-photo--above { display: block; object-position: 82% 60%; }
-html[data-photo="stock"] .dy-photo--stock,
-html:not([data-photo]) .dy-photo--stock { display: block; object-position: 72% 60%; }
-html[data-photo="warm"] .dy-photo--warm { display: block; object-position: 58% 60%; }
 
 /* The photo comes up out of the tarmac, so the headline always has a plain,
    dark background behind it. */
@@ -763,28 +754,3 @@ html[data-site="dealeryard"] .dy-signup fieldset + fieldset {
   border-top: 0;
   padding-top: 0;
 }
-
-/* ── TEMPORARY: design options bar, previews only (DesignOptions.tsx) ───── */
-.dy-options {
-  position: fixed;
-  z-index: 60;
-  right: 12px;
-  bottom: 12px;
-  display: flex;
-  gap: 2px;
-  padding: 8px;
-  border-radius: 12px;
-  background: #fff;
-  box-shadow: 0 6px 30px rgb(0 0 0 / 0.35);
-}
-.dy-options span { align-self: center; padding: 0 2px 0 6px; font: 600 13px/1.2 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
-.dy-options button {
-  padding: 8px 11px;
-  border: 0;
-  border-radius: 8px;
-  background: transparent;
-  color: var(--text);
-  font: 600 13px/1.2 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-  cursor: pointer;
-}
-.dy-options button[aria-pressed="true"] { background: var(--tarmac); color: #fff; }
