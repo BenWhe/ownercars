@@ -28,6 +28,7 @@
 html[data-site="dealeryard"] {
   --background: var(--tint);
   --muted: #55606e;
+  --color-muted: var(--muted);        /* "Forgot password?" */
   --tarmac: #071e1a;
   --tarmac-rgb: 7 30 26;
   --paint: rgb(255 255 255 / 0.78);   /* bay markings */
@@ -60,6 +61,9 @@ html[data-site="dealeryard"] main :is(h1, h2, h3) {
 html[data-site="dealeryard"] main h2 {
   line-height: 1.12;
 }
+/* No single words left alone on a last line. */
+html[data-site="dealeryard"] main :is(h1, h2, h3) { text-wrap: balance; }
+html[data-site="dealeryard"] main :is(p, li) { text-wrap: pretty; }
 
 /* ── Header and buttons ─────────────────────────────────────────────────── */
 
@@ -71,11 +75,17 @@ html[data-site="dealeryard"] .site-nav .nav-cta:hover {
   background: var(--accent-dark);
 }
 
-/* The open phone menu is a solid page, not see-through. */
-@media (max-width: 760px) {
-  html[data-site="dealeryard"] .apple-menu {
-    background: #fff;
-  }
+/* The open menu is solid, because DealerYard's banner is dark and would show
+   through. It hangs from the header itself, whatever the header's height. */
+html[data-site="dealeryard"] .apple-menu {
+  position: absolute;
+  top: 100%;
+  max-height: calc(100vh - 100%);
+  max-height: calc(100dvh - 100%);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  background: #fff;
+  backdrop-filter: none;
 }
 
 html[data-site="dealeryard"] :is(.mk-btn, .button, .auth-form button, .auth-secondary-link) {
@@ -98,6 +108,9 @@ html[data-site="dealeryard"] :is(.dy-hero, .dy-bays, .dy-page-head, .dy-band) :f
 
 html[data-site="dealeryard"] .mk-footer-cols {
   grid-template-columns: repeat(3, 1fr);
+}
+html[data-site="dealeryard"] .mk-footer-legal {
+  color: var(--muted);
 }
 
 .dy-actions {
@@ -172,7 +185,6 @@ html[data-site="dealeryard"] .dy-hero h1 {
   margin: 0;
   font-size: calc(clamp(40px, 4.6vw, 64px) * var(--heading-scale));
   line-height: var(--heading-leading);
-  text-wrap: balance;
 }
 .dy-lead {
   max-width: 530px;
@@ -180,7 +192,6 @@ html[data-site="dealeryard"] .dy-hero h1 {
   color: rgb(255 255 255 / 0.86);
   font-size: 19px;
   line-height: 1.5;
-  text-wrap: pretty;
 }
 
 /* ── Three steps, painted as three bays ─────────────────────────────────── */
@@ -236,6 +247,7 @@ html[data-site="dealeryard"] .dy-hero h1 {
 .dy-bay-row a {
   color: #fff;
   font-weight: 600;
+  white-space: nowrap;
   text-decoration: underline;
   text-underline-offset: 3px;
 }
@@ -375,7 +387,7 @@ html[data-site="dealeryard"] .dy-hero h1 {
   flex-direction: column;
   justify-content: center;
   gap: 12px;
-  padding: 28px;
+  padding: 28px 22px;
   border-radius: 12px;
   background: var(--tarmac);
   color: #fff;
@@ -392,8 +404,18 @@ html[data-site="dealeryard"] .dy-hero h1 {
 .dy-invite .mk-btn {
   align-self: flex-start;
   margin-top: 6px;
-  padding: 0 20px;
+  padding: 0 16px;
+  font-size: 15px;
+  text-align: center;
   white-space: normal;
+}
+.dy-no-photo {
+  display: grid;
+  place-items: center;
+  height: 100%;
+  margin: 0;
+  color: var(--muted);
+  font-size: 14px;
 }
 /* The invitation takes up whatever the cars leave of the last row. */
 .dy-car-grid[data-spare-4="2"] .dy-invite { grid-column: span 2; }
@@ -453,7 +475,6 @@ html[data-site="dealeryard"] .dy-page-head h1 {
   margin: 0;
   font-size: calc(clamp(34px, 4vw, 52px) * var(--heading-scale));
   line-height: var(--heading-leading);
-  text-wrap: balance;
 }
 .dy-page-head-text {
   max-width: 600px;
@@ -634,6 +655,12 @@ html[data-site="dealeryard"] .dy-price-figure {
 
 @media (max-width: 1024px) {
   .dy-hero-photo { width: 64%; }
+  /* Less room, so the dark side reaches further across, behind the text. */
+  .dy-hero-photo::after {
+    background:
+      linear-gradient(90deg, var(--tarmac) 0%, rgb(var(--tarmac-rgb) / 0.88) 26%, rgb(var(--tarmac-rgb) / 0.6) 46%, rgb(var(--tarmac-rgb) / 0.12) 76%),
+      linear-gradient(180deg, transparent 52%, rgb(var(--tarmac-rgb) / 0.5) 80%, var(--tarmac) 100%);
+  }
   .dy-hero-inner { min-height: 440px; }
   .dy-lead { max-width: 440px; }
   .dy-bay-row li { padding-inline: 20px; }
@@ -732,6 +759,7 @@ html[data-site="dealeryard"] .auth-form .field-hint {
   font-weight: 400;
 }
 html[data-site="dealeryard"] .dy-signup legend {
+  margin-bottom: 14px;
   font-family: var(--heading);
   font-size: calc(19px * var(--heading-scale));
   font-weight: var(--heading-weight);

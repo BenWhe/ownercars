@@ -68,6 +68,16 @@ export default function RootLayout({
     <html lang="en-GB" data-site={SITE_ID}>
       <body>
         <JsonLd data={SITE_GRAPH} />
+        {SITE_ID === "dealeryard" && (
+          // DealerYard's heading font, fetched early so headings don't flicker.
+          <link
+            rel="preload"
+            href="/brand/dealeryard/fonts/figtree.woff2"
+            as="font"
+            type="font/woff2"
+            crossOrigin="anonymous"
+          />
+        )}
 
         {/* HEADER */}
         <AuthSessionSync />

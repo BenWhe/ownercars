@@ -44,7 +44,7 @@ const STATUS_COPY: Record<string, { badge: string; heading: string; body: string
     heading: "Your dealer account is approved",
     body: DEALER_STOCK_OPEN
       ? "You can add your stock now."
-      : "Adding stock opens in the next few days. We'll email you as soon as you can list your cars.",
+      : "Adding stock opens shortly. We'll email you as soon as you can list your cars.",
   },
   rejected: {
     badge: "Not approved",

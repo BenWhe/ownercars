@@ -22,6 +22,8 @@ export type Brand = {
   /** Header links shown beside the call to action. */
   headerLinks: NavLink[];
   cta: NavLink;
+  /** Replaces `cta` in the header once signed in, if set. */
+  ctaSignedIn?: NavLink;
   menuColumns: MenuColumn[];
   footerColumns: { heading: string; links: NavLink[] }[];
   copyright: string;
@@ -29,8 +31,13 @@ export type Brand = {
   indexable: boolean;
   /** Where signed-in sellers land, and the menu's "Dashboard" link. */
   accountHome: string;
-  /** Menu label for the sign-up link when signed out. */
-  signupLabel: string;
+  /**
+   * Menu label for the sign-up link when signed out. Null when the main
+   * button already goes there, so the menu doesn't say it twice.
+   */
+  signupLabel: string | null;
+  /** Browser tab title of the sign-up page. */
+  signupTitle: string;
   /** Sign-in page wording. */
   login: { heading: string; sub: string; newHere: string; createLabel: string };
 };
@@ -63,7 +70,7 @@ const OWNERCARS_DESCRIPTION = LAUNCH_FREE_LISTING
  * Live cars are shown whenever there are any, whatever the stage.
  */
 export type DealerYardStage = "recruiting" | "early";
-export const DEALERYARD_STAGE: DealerYardStage = "recruiting";
+export const DEALERYARD_STAGE = "recruiting" as DealerYardStage;
 
 // Browser tab and link previews, so they follow the stage too.
 export const DEALERYARD_TITLE =
@@ -149,6 +156,7 @@ const BRANDS: Record<SiteId, Brand> = {
     indexable: true,
     accountHome: "/dashboard",
     signupLabel: "Create account",
+    signupTitle: "Create an account",
     login: {
       heading: "Sign in to manage your advert",
       sub: "OwnerCars protects sellers by keeping contact details hidden and allowing only verified buyers to message through the platform.",
@@ -168,6 +176,7 @@ const BRANDS: Record<SiteId, Brand> = {
       { href: "/pricing", label: "Pricing" },
     ],
     cta: DEALER_CTA,
+    ctaSignedIn: { href: "/dealer", label: "Your dealer account" },
     menuColumns: [
       {
         label: "DealerYard",
@@ -210,7 +219,8 @@ const BRANDS: Record<SiteId, Brand> = {
     // Flip to true at launch (DY-07), once business terms are reviewed.
     indexable: false,
     accountHome: "/dealer",
-    signupLabel: "Register your dealership",
+    signupLabel: null,
+    signupTitle: "Register your dealership",
     login: {
       heading: "Dealer sign in",
       sub: "Sign in to your DealerYard dealer account.",

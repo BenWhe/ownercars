@@ -203,7 +203,7 @@ export async function sendDealerDecisionEmail(
           : `We've lifted the suspension on ${tradingName}'s DealerYard account.`,
         DEALER_STOCK_OPEN
           ? "You can now add your stock, one car at a time by registration or by uploading a CSV file."
-          : "Adding stock opens in the next few days. We'll email you as soon as you can list your cars.",
+          : "Adding stock opens shortly. We'll email you as soon as you can list your cars.",
         ...(decision === "reinstated" && DEALER_STOCK_OPEN
           ? ["Your cars were paused during the suspension. Publish them again from your stock list."]
           : []),

@@ -66,6 +66,9 @@ export default function Header() {
     await signOutAndClearSession();
   }
 
+  // Someone with a dealer account has already registered, so point them to it.
+  const cta = (loggedIn && BRAND.ctaSignedIn) || BRAND.cta;
+
   return (
     <header className="site-header">
       <div className="site-brand">
@@ -82,8 +85,8 @@ export default function Header() {
           </Link>
         ))}
 
-        <Link href={BRAND.cta.href} className="nav-cta">
-          {BRAND.cta.label}
+        <Link href={cta.href} className="nav-cta">
+          {cta.label}
         </Link>
 
         <button
@@ -103,8 +106,8 @@ export default function Header() {
         <div className="apple-menu">
           <div className="apple-menu-inner">
             {/* Phones only: the header has no room for it there. */}
-            <Link href={BRAND.cta.href} className="apple-menu-cta" onClick={() => setMenuOpen(false)}>
-              {BRAND.cta.label}
+            <Link href={cta.href} className="apple-menu-cta" onClick={() => setMenuOpen(false)}>
+              {cta.label}
             </Link>
 
             {BRAND.menuColumns.map((column) => (
@@ -152,9 +155,11 @@ export default function Header() {
                     Login
                   </Link>
 
-                  <Link href="/create-account" onClick={() => setMenuOpen(false)}>
-                    {BRAND.signupLabel}
-                  </Link>
+                  {BRAND.signupLabel && (
+                    <Link href="/create-account" onClick={() => setMenuOpen(false)}>
+                      {BRAND.signupLabel}
+                    </Link>
+                  )}
                 </>
               )}
             </div>

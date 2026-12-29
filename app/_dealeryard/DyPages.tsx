@@ -167,8 +167,12 @@ function LatestCars({ cars }: { cars: DyFeaturedCar[] }) {
           {cars.map((car) => (
             <Link className="mk-card" href={`/advert/${car.id}`} key={car.id}>
               <div className="mk-card-photo">
-                {/* eslint-disable-next-line @next/next/no-img-element -- advert photos, as on OwnerCars */}
-                {car.photo && <img src={car.photo} alt={car.title} loading="lazy" />}
+                {car.photo ? (
+                  // eslint-disable-next-line @next/next/no-img-element -- advert photos, as on OwnerCars
+                  <img src={car.photo} alt={car.title} loading="lazy" />
+                ) : (
+                  <p className="dy-no-photo">No photo yet</p>
+                )}
               </div>
               <div className="mk-card-body">
                 <span className="mk-card-seller">Checked dealer</span>
