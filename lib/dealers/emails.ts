@@ -2,7 +2,7 @@ import "server-only";
 
 import { SITES, ADMIN_SITE_URL } from "@/lib/site/config";
 import { COMPANY } from "@/lib/site/brand";
-import { DEALER_STOCK_OPEN, formatUkPhone } from "@/lib/dealers/rules";
+import { CSV_UPLOAD_OPEN, DEALER_STOCK_OPEN, formatUkPhone } from "@/lib/dealers/rules";
 import type { CompanyCheck } from "@/lib/dealers/companiesHouse";
 
 // Emails about dealer accounts. They always come from DealerYard, whichever
@@ -69,6 +69,8 @@ function renderText(m: Message): string {
 }
 
 /** Sends one email from DealerYard. Throws on failure so callers can decide. */
+export const sendDealerYardEmail = (m: Message) => send(m);
+
 async function send(m: Message, opts: { replyTo?: string; from?: string } = {}): Promise<void> {
   const apiKey = process.env.RESEND_API_KEY;
   if (!apiKey) throw new Error("RESEND_API_KEY is not set");
@@ -202,7 +204,7 @@ export async function sendDealerDecisionEmail(
           ? `Good news: we've checked ${tradingName} and your DealerYard account is approved.`
           : `We've lifted the suspension on ${tradingName}'s DealerYard account.`,
         DEALER_STOCK_OPEN
-          ? "You can now add your stock, one car at a time by registration or by uploading a CSV file."
+          ? `You can now add your stock by registration${CSV_UPLOAD_OPEN ? ", or by uploading a CSV file" : ""}.`
           : "Adding stock opens shortly. We'll email you as soon as you can list your cars.",
         ...(decision === "reinstated" && DEALER_STOCK_OPEN
           ? ["Your cars were paused during the suspension. Publish them again from your stock list."]

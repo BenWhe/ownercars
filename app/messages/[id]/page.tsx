@@ -199,8 +199,9 @@ export default function MessageThreadPage() {
         <p className="eyebrow">Secure messaging</p>
         <h1>{title}</h1>
         <p>
-          Keep messages on {SITE.name} to protect contact details, vehicle
-          registration information and viewing details.
+          {SITE.sellerType === "trade"
+            ? "Buyers' messages are screened for common scam patterns. Never send money before you've seen the car."
+            : `Keep messages on ${SITE.name} to protect contact details, vehicle registration information and viewing details.`}
         </p>
       </section>
 
@@ -283,7 +284,7 @@ export default function MessageThreadPage() {
                     {scamSignals(msg.body).join(", ")}. These are common in car-selling scams. Keep the
                     conversation on {SITE.name}, never share codes or logbook photos, and don&rsquo;t accept
                     courier or overpayment arrangements.{" "}
-                    <a href="/car-selling-scams">How these scams work</a>
+                    {SITE.sellerType === "private" && <a href="/car-selling-scams">How these scams work</a>}
                   </div>
                 )}
                 <p>{msg.body}</p>

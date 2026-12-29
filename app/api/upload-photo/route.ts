@@ -2,7 +2,8 @@ import { cookies } from "next/headers";
 import { createServerClient } from "@supabase/ssr";
 import { createClient } from "@supabase/supabase-js";
 import { NextRequest, NextResponse } from "next/server";
-import { SITE_ID } from "@/lib/site/config";
+import { SITE, SITE_ID } from "@/lib/site/config";
+import { MAX_PHOTOS } from "@/lib/stock/rules";
 
 // POST /api/upload-photo
 // Body: FormData — file (File), advertId (string), sortOrder (number)
@@ -94,6 +95,13 @@ export async function POST(request: NextRequest) {
       { error: "Not authorised to upload photos to this advert" },
       { status: 403 }
     );
+  }
+
+  if (SITE.sellerType === "trade") {
+    const { count } = await supabase.from("advert_photos").select("id", { count: "exact", head: true }).eq("advert_id", advertId);
+    if ((count ?? 0) >= MAX_PHOTOS) {
+      return NextResponse.json({ error: `You can add up to ${MAX_PHOTOS} photos per car.` }, { status: 400 });
+    }
   }
 
   const fileExt = PHOTO_TYPES[file.type];

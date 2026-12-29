@@ -3,6 +3,7 @@ import "server-only";
 import { createClient, type SupabaseClient } from "@supabase/supabase-js";
 import { ADVERT_STATUS } from "@/lib/adverts/lifecycle";
 import { checkContactDetails, CONTACT_DETAILS_MESSAGE, type ContactReason } from "@/lib/messages/contactDetails";
+import { SITE } from "@/lib/site/config";
 import type { RequestContext } from "@/lib/security/requestContext";
 import { assessHold, getTrustStatus, type HoldReason } from "@/lib/messages/review";
 
@@ -133,6 +134,25 @@ async function checkBuyerIdentity(admin: SupabaseClient, senderId: string): Prom
   return { ok: true, flags };
 }
 
+/**
+ * An approved dealer replying about their own DealerYard car. Their phone
+ * number and address are on the advert already, so they may repeat them in a
+ * message. Everyone else, buyers included, is still screened.
+ */
+async function isDealerOnOwnCar(admin: SupabaseClient, advertId: string, senderId: string): Promise<boolean> {
+  // site-scope: explicit — DealerYard adverts only, whichever site the reply is sent from.
+  const { data: advert } = await admin
+    .from("adverts")
+    .select("id")
+    .eq("id", advertId)
+    .eq("site", "dealeryard")
+    .eq("seller_id", senderId)
+    .maybeSingle();
+  if (!advert) return false;
+  const { data: dealer } = await admin.from("dealer_profiles").select("status").eq("user_id", senderId).maybeSingle();
+  return dealer?.status === "approved";
+}
+
 export type SendResult =
   | { ok: true; message: Record<string, unknown> }
   | { ok: false; status: number; error: string; code?: string };
@@ -157,7 +177,7 @@ export async function sendMessage(
   const { advertId, senderId, recipientId, body, context } = input;
 
   const contact = checkContactDetails(body);
-  if (contact.blocked) {
+  if (contact.blocked && !(await isDealerOnOwnCar(admin, advertId, senderId))) {
     await logBlockedMessage(admin, { ...input, reasons: contact.reasons });
     return { ok: false, status: 422, error: CONTACT_DETAILS_MESSAGE, code: "CONTACT_DETAILS" };
   }
@@ -167,7 +187,7 @@ export async function sendMessage(
     return {
       ok: false,
       status: 403,
-      error: "This account can't send messages. If you think this is a mistake, email contact@ownercars.co.uk.",
+      error: `This account can't send messages. If you think this is a mistake, email ${SITE.contactEmail}.`,
       code: "ACCOUNT_SUSPENDED",
     };
   }

@@ -8,7 +8,7 @@ import Image from "next/image";
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { DEALER_CTA } from "@/lib/site/brand";
-import { DEALER_STOCK_OPEN } from "@/lib/dealers/rules";
+import { CSV_UPLOAD_OPEN, DEALER_STOCK_OPEN } from "@/lib/dealers/rules";
 
 // ── Banner photo ─────────────────────────────────────────────────────────────
 
@@ -62,7 +62,11 @@ export function BaySteps() {
           <li className={DEALER_STOCK_OPEN ? undefined : "is-later"}>
             <span className="dy-bay-number" aria-hidden="true">3</span>
             <h3>List your stock</h3>
-            <p>Add cars by registration, or upload your stock list as a CSV file.</p>
+            <p>
+              {CSV_UPLOAD_OPEN
+                ? "Add cars by registration, or upload your stock list as a CSV file."
+                : "Enter a registration, add your price and photos, and publish."}
+            </p>
             {!DEALER_STOCK_OPEN && <p className="dy-soon">Opening shortly</p>}
           </li>
         </ol>

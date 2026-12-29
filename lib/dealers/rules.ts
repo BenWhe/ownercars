@@ -236,7 +236,16 @@ export function formatUkPhone(digits: string | null | undefined): string {
 }
 
 /**
- * Whether approved dealers can add stock yet. Dealer adverts arrive in DY-04;
- * until then approval emails and the dealer page say stock opens shortly.
+ * Whether approved dealers can add stock (DY-04). Pages, buttons and emails
+ * follow it, so nothing is offered before it works.
  */
-export const DEALER_STOCK_OPEN = false;
+export const DEALER_STOCK_OPEN = true;
+
+/** Whether dealers can upload a CSV file (DY-05). Same rule: false until it works. */
+export const CSV_UPLOAD_OPEN = false;
+
+/**
+ * Whether buyers can create an account on DealerYard, which they need to send
+ * a message (DY-06). Until then they phone, or use the dealer's website.
+ */
+export const BUYER_ACCOUNTS_OPEN = false;

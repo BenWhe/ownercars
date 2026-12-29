@@ -1,9 +1,13 @@
+import { refuseOnTradeSite } from "@/lib/stock/dealer";
 import { NextResponse } from "next/server";
 import { createClient } from "@supabase/supabase-js";
 import { ADVERT_STATUS, nextConfirmationDueDate } from "@/lib/adverts/lifecycle";
 import { SITE_ID } from "@/lib/site/config";
 
 export async function GET(req: Request) {
+  const closed = refuseOnTradeSite();
+  if (closed) return closed;
+
   const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL;
   const serviceRoleKey = process.env.SUPABASE_SERVICE_ROLE_KEY;
 

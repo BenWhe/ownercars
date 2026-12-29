@@ -8,6 +8,7 @@ import { createAdminClient, sendMessage } from "@/lib/messages/send";
 import { MESSAGE_PUBLIC_COLUMNS } from "@/lib/messages/columns";
 import { getRequestContext } from "@/lib/security/requestContext";
 import { notifyAdminOfHeldMessage } from "@/lib/messages/review";
+import { emailLook, emailSender } from "@/lib/email/siteEmail";
 import { SITE } from "@/lib/site/config";
 
 type Context = { params: Promise<{ id: string }> };
@@ -185,7 +186,8 @@ export async function POST(request: NextRequest, context: Context) {
     const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL;
     const serviceRoleKey = process.env.SUPABASE_SERVICE_ROLE_KEY;
     const resendApiKey = process.env.RESEND_API_KEY;
-    const from = process.env.RECONFIRMATION_EMAIL_FROM;
+    const from = emailSender();
+    const look = emailLook();
     const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "https://www.ownercars.co.uk";
 
     if (supabaseUrl && serviceRoleKey && resendApiKey && from) {
@@ -251,9 +253,9 @@ export async function POST(request: NextRequest, context: Context) {
                         <tr><td align="center">
                           <table width="600" cellpadding="0" cellspacing="0" style="max-width:600px;width:100%;background:#ffffff;border-radius:12px;overflow:hidden;box-shadow:0 2px 8px rgba(0,0,0,.08);">
                             <tr>
-                              <td style="background:#1c2030;padding:24px 32px;">
+                              <td style="background:${look.header};padding:24px 32px;">
                                 <span style="font-size:20px;font-weight:700;color:#ffffff;letter-spacing:-0.3px;">
-                                  Owner<span style="color:#2563EB;">Cars</span>
+                                  ${look.logo}
                                 </span>
                               </td>
                             </tr>
@@ -263,12 +265,12 @@ export async function POST(request: NextRequest, context: Context) {
                                 <p style="margin:0 0 28px;font-size:14px;color:#6b7280;">
                                   ${advertTitle ? `The seller of the <strong>${advertTitle}</strong> has replied to your message on ${SITE.name}.` : "The seller has replied to your message on ${SITE.name}."}
                                 </p>
-                                <a href="${viewUrl}" style="display:inline-block;background:#2563EB;color:#ffffff;text-decoration:none;font-size:15px;font-weight:600;padding:13px 28px;border-radius:8px;">View reply on ${SITE.name}</a>
+                                <a href="${viewUrl}" style="display:inline-block;background:${look.accent};color:#ffffff;text-decoration:none;font-size:15px;font-weight:600;padding:13px 28px;border-radius:8px;">View reply on ${SITE.name}</a>
                               </td>
                             </tr>
                             <tr>
                               <td style="background:#f9fafb;padding:20px 32px;border-top:1px solid #e5e7eb;">
-                                <p style="margin:0;font-size:12px;color:#9ca3af;">You're receiving this because you sent a message via <a href="${siteUrl}" style="color:#2563EB;text-decoration:none;">${SITE.name}</a>. Reply directly on-platform to keep your details private.</p>
+                                <p style="margin:0;font-size:12px;color:#9ca3af;">You're receiving this because you sent a message via <a href="${siteUrl}" style="color:${look.accent};text-decoration:none;">${SITE.name}</a>. Reply directly on-platform to keep your details private.</p>
                               </td>
                             </tr>
                           </table>
@@ -308,9 +310,9 @@ export async function POST(request: NextRequest, context: Context) {
                         <tr><td align="center">
                           <table width="600" cellpadding="0" cellspacing="0" style="max-width:600px;width:100%;background:#ffffff;border-radius:12px;overflow:hidden;box-shadow:0 2px 8px rgba(0,0,0,.08);">
                             <tr>
-                              <td style="background:#1c2030;padding:24px 32px;">
+                              <td style="background:${look.header};padding:24px 32px;">
                                 <span style="font-size:20px;font-weight:700;color:#ffffff;letter-spacing:-0.3px;">
-                                  Owner<span style="color:#2563EB;">Cars</span>
+                                  ${look.logo}
                                 </span>
                               </td>
                             </tr>
@@ -318,12 +320,12 @@ export async function POST(request: NextRequest, context: Context) {
                               <td style="padding:32px;">
                                 <p style="margin:0 0 8px;font-size:16px;font-weight:600;color:#111827;">You have a new message</p>
                                 <p style="margin:0 0 28px;font-size:14px;color:#6b7280;">Someone sent you a follow-up message about your <strong>${advertTitle || "advert"}</strong> on ${SITE.name}.</p>
-                                <a href="${viewUrl}" style="display:inline-block;background:#2563EB;color:#ffffff;text-decoration:none;font-size:15px;font-weight:600;padding:13px 28px;border-radius:8px;">View message</a>
+                                <a href="${viewUrl}" style="display:inline-block;background:${look.accent};color:#ffffff;text-decoration:none;font-size:15px;font-weight:600;padding:13px 28px;border-radius:8px;">View message</a>
                               </td>
                             </tr>
                             <tr>
                               <td style="background:#f9fafb;padding:20px 32px;border-top:1px solid #e5e7eb;">
-                                <p style="margin:0;font-size:12px;color:#9ca3af;">You're receiving this because someone messaged your advert on <a href="${siteUrl}" style="color:#2563EB;text-decoration:none;">${SITE.name}</a>.</p>
+                                <p style="margin:0;font-size:12px;color:#9ca3af;">You're receiving this because someone messaged your advert on <a href="${siteUrl}" style="color:${look.accent};text-decoration:none;">${SITE.name}</a>.</p>
                               </td>
                             </tr>
                           </table>

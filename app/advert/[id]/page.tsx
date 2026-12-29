@@ -1,6 +1,10 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import AdvertClient from "./AdvertClient";
+import DyAdvert from "@/app/_dealeryard/DyAdvert";
+import { getAdvertDealer } from "@/lib/stock/advertDealer";
+import { getSignedInUser } from "@/lib/dealers/session";
+import { SITE } from "@/lib/site/config";
 import { getPublicAdvert, isPublishedAdvertOwner } from "@/lib/adverts/publicAdvert";
 import { pageMetadata } from "@/lib/seo/site";
 import { advertSchema, JsonLd } from "@/lib/seo/jsonld";
@@ -23,7 +27,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const town = ad.nearest_town?.trim();
 
   // "2009 Mazda MX-5 for sale, £8,995, near Axminster" (+ " | OwnerCars")
-  const title = [`${name} for sale`, price, town ? `near ${town}` : null]
+  const title = [`${name} for sale`, price, town ? `${SITE.sellerType === "trade" ? "in" : "near"} ${town}` : null]
     .filter(Boolean)
     .join(", ");
 
@@ -34,8 +38,12 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   ].filter(Boolean);
   const description = [
     `${[name, ...specs].join(", ")}.`,
-    `For sale privately${town ? ` near ${town}` : ""}${price ? ` for ${price}` : ""}.`,
-    "Message the seller securely on OwnerCars.",
+    ...(SITE.sellerType === "trade"
+      ? [`For sale${town ? ` in ${town}` : ""}${price ? ` for ${price}` : ""}, from a checked UK dealer on DealerYard.`]
+      : [
+          `For sale privately${town ? ` near ${town}` : ""}${price ? ` for ${price}` : ""}.`,
+          "Message the seller securely on OwnerCars.",
+        ]),
   ].join(" ");
 
   const photo = ad.advert_photos[0]?.image_url ?? undefined;
@@ -63,6 +71,19 @@ export default async function AdvertPage({ params }: Props) {
   if (!ad) notFound();
 
   const isOwner = await isPublishedAdvertOwner(id);
+
+  if (SITE.sellerType === "trade") {
+    // A dealer's advert must say who the dealer is, so no details means no advert.
+    const dealer = await getAdvertDealer(id);
+    if (!dealer) notFound();
+    const user = await getSignedInUser();
+    return (
+      <>
+        <JsonLd data={advertSchema(ad)} />
+        <DyAdvert ad={ad} dealer={dealer} isOwner={isOwner} signedIn={!!user} />
+      </>
+    );
+  }
 
   return (
     <>

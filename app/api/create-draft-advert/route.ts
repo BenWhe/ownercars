@@ -1,3 +1,4 @@
+import { refuseOnTradeSite } from "@/lib/stock/dealer";
 import { cookies } from "next/headers";
 import { createServerClient } from "@supabase/ssr";
 import { NextResponse } from "next/server";
@@ -8,6 +9,9 @@ import { SITE_ID } from "@/lib/site/config";
 import { checkSellerEligibility } from "@/lib/site/sellerEligibility";
 
 export async function POST(request: Request) {
+  const closed = refuseOnTradeSite();
+  if (closed) return closed;
+
   const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL;
   const anonKey = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
 

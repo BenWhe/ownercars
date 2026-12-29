@@ -13,7 +13,7 @@ export const DY_METADATA = {
   howItWorks: pageMetadata({
     title: "How it works for dealers",
     description: DEALER_STOCK_OPEN
-      ? "Register, get checked and list your stock free during launch. Add cars by registration or CSV file, with buyer messages screened for scams."
+      ? "Register, get checked and list your stock free during launch. Add cars by registration, with your phone number and website on every advert."
       : "Register now, get your dealership checked, and be ready to list your stock free when listing opens.",
     path: "/how-it-works",
   }),

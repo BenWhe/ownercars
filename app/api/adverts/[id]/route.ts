@@ -1,3 +1,4 @@
+import { refuseOnTradeSite } from "@/lib/stock/dealer";
 import { cookies } from "next/headers";
 import { createServerClient } from "@supabase/ssr";
 import { NextRequest, NextResponse } from "next/server";
@@ -59,6 +60,9 @@ export async function GET(req: NextRequest, context: Context) {
 }
 
 export async function PATCH(req: NextRequest, context: Context) {
+  const closed = refuseOnTradeSite();
+  if (closed) return closed;
+
   const { id } = await context.params;
 
   const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL;

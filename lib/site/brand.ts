@@ -82,10 +82,7 @@ export const DEALERYARD_DESCRIPTION =
     ? "A new marketplace for checked UK car dealers only. Register your dealership and list free during launch: no card, no contract."
     : "Used cars from checked UK dealers. Dealers list their whole forecourt free during launch: no card, no contract.";
 
-/**
- * What DealerYard asks dealers to do. Until stock can be added (DY-04), the
- * button says what it really does.
- */
+/** What DealerYard asks dealers to do. */
 export const DEALER_CTA = {
   href: "/create-account",
   label: DEALER_STOCK_OPEN ? "List your stock free" : "Register your dealership",
@@ -176,7 +173,9 @@ const BRANDS: Record<SiteId, Brand> = {
       { href: "/pricing", label: "Pricing" },
     ],
     cta: DEALER_CTA,
-    ctaSignedIn: { href: "/dealer", label: "Your dealer account" },
+    ctaSignedIn: DEALER_STOCK_OPEN
+      ? { href: "/stock", label: "Your stock" }
+      : { href: "/dealer", label: "Your dealer account" },
     menuColumns: [
       {
         label: "DealerYard",
@@ -241,6 +240,7 @@ export const SITE_ONLY_ROUTES: Record<SiteId, string[]> = {
   ownercars: [
     "/browse",
     "/create-advert",
+    "/edit-advert",
     "/publish-advert",
     "/seller-guide",
     "/seller-protection",
@@ -249,7 +249,7 @@ export const SITE_ONLY_ROUTES: Record<SiteId, string[]> = {
     "/payment-success",
     "/payment-cancelled",
   ],
-  dealeryard: ["/checked-dealers", "/dealer"],
+  dealeryard: ["/checked-dealers", "/dealer", "/stock"],
 };
 
 /**
