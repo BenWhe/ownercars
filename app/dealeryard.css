@@ -382,6 +382,12 @@ html[data-site="dealeryard"] .dy-hero h1 {
 .dy-latest .mk-card-seller {
   color: var(--accent);
 }
+/* Every photo the same shape, however it was taken. Without this a portrait
+   photo stretches its card, because a flex item won't shrink below its content. */
+.dy-latest .mk-card-photo {
+  min-height: 0;
+  overflow: hidden;
+}
 .dy-invite {
   display: flex;
   flex-direction: column;
