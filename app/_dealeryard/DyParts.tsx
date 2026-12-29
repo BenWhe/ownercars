@@ -11,44 +11,42 @@ import { DEALER_STOCK_OPEN } from "@/lib/dealers/rules";
 
 // ── Banner photo ─────────────────────────────────────────────────────────────
 
-// Both are real photographs under the Unsplash licence (free for commercial
-// use, editing allowed, no credit needed), with no dealership named in shot.
-// Mirrored so the clear side falls behind the headline.
-//
-//   yard  Iain (@photoken123)            unsplash.com/photos/pmZnZwwn9dM
-//   dusk  Arvid Skywalker (@brandad)     unsplash.com/photos/ZvVNJOnV3ho
-//
 // PREVIEW ONLY: loaded from Unsplash while Ben chooses. The chosen one gets
 // saved into public/hero/ and served from our own site before release.
+//
+// All real photographs under the Unsplash licence: free for commercial use,
+// editing allowed, no credit needed. It doesn't cover recognisable people or
+// brand names, so avoid clear faces, and blank any dealer's name on a plate.
+//
+//   glass   rawkkim (@rawkkim)               unsplash.com/photos/BBzOoRc-h7I
+//   above   Vitaly Gariev (@silverkblack)    unsplash.com/photos/kCHBV7vZTLM
+//   stock   Dextar Studio (@dextarstudio)    unsplash.com/photos/IOxytR5qJUI
+//   warm    Ildar Garifullin (@garilens)     unsplash.com/photos/FPMYMPre6Y4
 const PHOTOS = {
-  yard: "photo-1772440223098-cc23f6f01209?flip=h&rect=300,520,2060,1236&sat=-15",
-  dusk: "photo-1600191762849-bf8fd13e9dc0?flip=h&rect=0,880,2560,1536",
+  glass: "photo-1758025541713-a389a32d6c9e?rect=0,700,5000,2632",
+  above: "photo-1794208635375-7a73b6d8d53e?flip=h&rect=0,423,3300,1737",
+  stock: "photo-1692863211157-9013e04784af?flip=h&rect=621,583,6958,3961",
+  warm: "photo-1585390062624-6e9948453bce?rect=0,730,5260,2768",
 } as const;
 
 const url = (photo: string, width: number) => `https://images.unsplash.com/${photo}&w=${width}&q=75&auto=format`;
 
-function Photo({ name, lazy = false }: { name: keyof typeof PHOTOS; lazy?: boolean }) {
-  const photo = PHOTOS[name];
-  return (
-    // eslint-disable-next-line @next/next/no-img-element -- see PREVIEW ONLY above
-    <img
-      className={`dy-photo dy-photo--${name}`}
-      src={url(photo, 1280)}
-      srcSet={[640, 960, 1280, 1700, 2060].map((w) => `${url(photo, w)} ${w}w`).join(", ")}
-      sizes="(max-width: 760px) 100vw, 60vw"
-      alt=""
-      loading={lazy ? "lazy" : "eager"}
-      fetchPriority={lazy ? "auto" : "high"}
-      decoding="async"
-    />
-  );
-}
-
 export function HeroPhoto() {
   return (
     <div className="dy-hero-photo">
-      <Photo name="yard" />
-      <Photo name="dusk" lazy />
+      {(Object.keys(PHOTOS) as (keyof typeof PHOTOS)[]).map((name) => (
+        // eslint-disable-next-line @next/next/no-img-element -- see PREVIEW ONLY above
+        <img
+          key={name}
+          className={`dy-photo dy-photo--${name}`}
+          src={url(PHOTOS[name], 1280)}
+          srcSet={[640, 960, 1280, 1700, 2060].map((w) => `${url(PHOTOS[name], w)} ${w}w`).join(", ")}
+          sizes="(max-width: 760px) 100vw, 60vw"
+          alt=""
+          loading="lazy"
+          decoding="async"
+        />
+      ))}
     </div>
   );
 }

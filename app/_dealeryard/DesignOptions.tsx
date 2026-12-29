@@ -1,64 +1,49 @@
 "use client";
 
-// TEMPORARY, PREVIEW ONLY. Lets Ben compare the two heading fonts and the two
-// banner photos on any page. The layout only renders it on Vercel previews.
-// Delete this file, the "Option B" font and the second photo once he's chosen.
+// TEMPORARY, PREVIEW ONLY. Lets Ben compare banner photos on the real page.
+// The layout only renders it on Vercel previews. Delete this file and the
+// photos he doesn't pick once he's chosen.
 
 import { useEffect, useState } from "react";
 
-const CHOICES = {
-  heading: [
-    { value: "a", label: "Font A" },
-    { value: "b", label: "Font B" },
-  ],
-  photo: [
-    { value: "yard", label: "Photo 1" },
-    { value: "dusk", label: "Photo 2" },
-  ],
-} as const;
-
-type Key = keyof typeof CHOICES;
+const PHOTOS = ["stock", "glass", "warm", "above"] as const;
+const KEY = "dy-option-photo-v2";
 
 export default function DesignOptions() {
-  const [chosen, setChosen] = useState<Record<Key, string>>({ heading: "a", photo: "yard" });
+  const [chosen, setChosen] = useState<string>(PHOTOS[0]);
 
-  function apply(key: Key, value: string) {
-    document.documentElement.dataset[key] = value;
-    setChosen((c) => ({ ...c, [key]: value }));
+  function apply(value: string) {
+    document.documentElement.dataset.photo = value;
+    setChosen(value);
     try {
-      window.localStorage.setItem(`dy-option-${key}`, value);
+      window.localStorage.setItem(KEY, value);
     } catch {
       // Private browsing: the choice just isn't remembered.
     }
   }
 
   useEffect(() => {
-    // A link can carry the choice (?heading=b&photo=dusk); otherwise the last one is kept.
-    const params = new URLSearchParams(window.location.search);
+    // A link can carry the choice (?photo=2); otherwise the last one is kept.
     const timer = window.setTimeout(() => {
-      (Object.keys(CHOICES) as Key[]).forEach((key) => {
-        let value = params.get(key);
-        try {
-          value ??= window.localStorage.getItem(`dy-option-${key}`);
-        } catch {
-          // As above.
-        }
-        if (CHOICES[key].some((c) => c.value === value)) apply(key, value as string);
-      });
+      const asked = Number(new URLSearchParams(window.location.search).get("photo"));
+      let value: string | null = PHOTOS[asked - 1] ?? null;
+      try {
+        value ??= window.localStorage.getItem(KEY);
+      } catch {
+        // As above.
+      }
+      if (PHOTOS.some((p) => p === value)) apply(value as string);
     }, 0);
     return () => window.clearTimeout(timer);
   }, []);
 
   return (
-    <div className="dy-options" role="region" aria-label="Design options (preview only)">
-      {(Object.keys(CHOICES) as Key[]).map((key) => (
-        <div key={key}>
-          {CHOICES[key].map((c) => (
-            <button key={c.value} type="button" aria-pressed={chosen[key] === c.value} onClick={() => apply(key, c.value)}>
-              {c.label}
-            </button>
-          ))}
-        </div>
+    <div className="dy-options" role="region" aria-label="Photo options (preview only)">
+      <span>Photo</span>
+      {PHOTOS.map((name, i) => (
+        <button key={name} type="button" aria-label={`Photo ${i + 1}`} aria-pressed={chosen === name} onClick={() => apply(name)}>
+          {i + 1}
+        </button>
       ))}
     </div>
   );
