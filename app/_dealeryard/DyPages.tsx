@@ -95,7 +95,7 @@ export function DyHome({ featured }: { featured: DyFeaturedCar[] }) {
               {
                 icon: <IconPrice />,
                 title: "£0 to list",
-                text: "Free during launch. No card, no contract and no per-car fee.",
+                text: "Free during launch. No card, no contract and no fee per car.",
               },
               {
                 icon: <IconPlate />,
@@ -259,8 +259,8 @@ export function DyHowItWorks() {
       <PageHeader title="How it works for dealers" action={<RegisterButton />}>
         <p>
           {DEALER_STOCK_OPEN
-            ? "Register, get checked and put your whole forecourt online. Listing is free during launch: no card, no contract and no per-car fee."
-            : "Register and get checked now, and you'll be ready to list as soon as listing opens. It's free during launch: no card, no contract and no per-car fee."}
+            ? "Register, get checked and put your whole forecourt online. Listing is free during launch: no card, no contract and no fee per car."
+            : "Register and get checked now, and you'll be ready to list as soon as listing opens. It's free during launch: no card, no contract and no fee per car."}
         </p>
       </PageHeader>
 
@@ -309,7 +309,7 @@ export function DyPricing() {
     <main>
       <PageHeader title="Free to list during launch" action={<RegisterButton />}>
         <p>
-          No listing fee, no per-car fee and no commission. Cars you list during launch stay free
+          No listing fee, no fee per car and no commission. Cars you list during launch stay free
           until they sell.
         </p>
       </PageHeader>
