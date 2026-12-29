@@ -105,7 +105,7 @@ export async function sendDealerConfirmEmail(to: string, firstName: string, link
     subject: "Confirm your email for DealerYard",
     greeting: `Hi ${firstName},`,
     paragraphs: [
-      "Thanks for registering your business with DealerYard. Please confirm your email address to finish signing up.",
+      "Thanks for registering your dealership with DealerYard. Please confirm your email address to finish signing up.",
     ],
     button: { href: link, label: "Confirm email address" },
     after: [

@@ -1,18 +1,20 @@
 import { pageMetadata } from "@/lib/seo/site";
+import { DEALERYARD_DESCRIPTION, DEALERYARD_TITLE } from "@/lib/site/brand";
+import { DEALER_STOCK_OPEN } from "@/lib/dealers/rules";
 
 // Page metadata for DealerYard's versions of the shared pages.
 export const DY_METADATA = {
   home: pageMetadata({
-    title: "DealerYard: Used cars from checked UK dealers",
-    description:
-      "Used cars from checked UK dealers. Dealers list their whole forecourt free during launch: no card, no contract.",
+    title: DEALERYARD_TITLE,
+    description: DEALERYARD_DESCRIPTION,
     path: "/",
     absoluteTitle: true,
   }),
   howItWorks: pageMetadata({
-    title: "For dealers: list your whole forecourt free",
-    description:
-      "List your stock on DealerYard free during launch. Add cars by registration or CSV, and get scam-screened buyer enquiries.",
+    title: "How it works for dealers",
+    description: DEALER_STOCK_OPEN
+      ? "Register, get checked and list your stock free during launch. Add cars by registration or CSV file, with buyer messages screened for scams."
+      : "Register now, get your dealership checked, and be ready to list your stock free when listing opens.",
     path: "/how-it-works",
   }),
   pricing: pageMetadata({

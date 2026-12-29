@@ -3,6 +3,7 @@ import { redirect } from "next/navigation";
 import { getSignedInUser } from "@/lib/dealers/session";
 import { createAdminClient } from "@/lib/messages/send";
 import { SITE } from "@/lib/site/config";
+import { PageHeader } from "@/app/_dealeryard/DyParts";
 import { BUSINESS_TYPES, DEALER_STOCK_OPEN, formatUkPhone } from "@/lib/dealers/rules";
 
 // DealerYard's dealer home: where a dealer lands after confirming their
@@ -88,11 +89,11 @@ export default async function DealerHomePage({
           <h1>This isn&apos;t a dealer account</h1>
           <p className="auth-sub">
             You&apos;re signed in as {user.email}, which isn&apos;t registered as a dealer.
-            DealerYard is for businesses only. To list stock, register your business with a
+            DealerYard is for businesses only. To list stock, register your dealership with a
             different email address.
           </p>
           <a className="auth-secondary-link" href="/create-account">
-            Register your business
+            Register your dealership
           </a>
           <p className="auth-sub" style={{ marginTop: "16px" }}>
             Questions? Email <a href={`mailto:${SITE.contactEmail}`}>{SITE.contactEmail}</a>.
@@ -107,38 +108,35 @@ export default async function DealerHomePage({
   const address = [dealer.address_line1, dealer.address_line2, dealer.town, dealer.postcode].filter(Boolean).join(", ");
 
   return (
-    <main className="dy-dealer-page">
-      <section className="dashboard-hero">
-        <p className="eyebrow">Your dealer account</p>
-        <h1>{dealer.trading_name}</h1>
-        <p>
-          <span className={`dy-status dy-status--${dealer.status}`}>{copy.badge}</span>
-        </p>
-      </section>
+    <main>
+      <PageHeader title={dealer.trading_name}>
+        <span className={`dy-status dy-status--${dealer.status}`}>{copy.badge}</span>
+      </PageHeader>
 
-      <section className="dy-dealer-grid">
-        {justConfirmed && (
-          <div className="auth-message auth-message--success dy-wide">
-            Thanks{user.firstName ? `, ${user.firstName}` : ""}. Your email address is confirmed.
-          </div>
-        )}
-
-        <div className="protection-card large dy-wide">
+      <div className="mk-container dy-page dy-page--split">
+        <section>
+          {justConfirmed && (
+            <p className="auth-message auth-message--success">
+              Thanks{user.firstName ? `, ${user.firstName}` : ""}. Your email address is confirmed.
+            </p>
+          )}
           <h2>{copy.heading}</h2>
           <p>{copy.body}</p>
-          {dealer.status_note && (dealer.status === "rejected" || dealer.status === "suspended") && (
-            <p style={{ marginTop: "12px" }}>
-              <strong>Reason:</strong> {dealer.status_note}
-            </p>
-          )}
           {(dealer.status === "rejected" || dealer.status === "suspended") && (
-            <p style={{ marginTop: "12px" }}>
-              Email <a href={`mailto:${SITE.contactEmail}`}>{SITE.contactEmail}</a>.
-            </p>
+            <>
+              {dealer.status_note && (
+                <p>
+                  <strong>Reason:</strong> {dealer.status_note}
+                </p>
+              )}
+              <p>
+                Email <a href={`mailto:${SITE.contactEmail}`}>{SITE.contactEmail}</a>.
+              </p>
+            </>
           )}
-        </div>
+        </section>
 
-        <div className="protection-card large dy-wide">
+        <aside className="dy-aside">
           <h2>Your business details</h2>
           <dl className="dy-details">
             <dt>Trading name</dt>
@@ -158,12 +156,12 @@ export default async function DealerHomePage({
             <dt>Login email</dt>
             <dd>{user.email}</dd>
           </dl>
-          <p className="field-hint" style={{ marginTop: "12px" }}>
+          <p>
             Your trading name, address and phone number are shown on your adverts. To change any of
             these, email <a href={`mailto:${SITE.contactEmail}`}>{SITE.contactEmail}</a>.
           </p>
-        </div>
-      </section>
+        </aside>
+      </div>
     </main>
   );
 }

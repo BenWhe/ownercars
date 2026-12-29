@@ -8,6 +8,7 @@ import { useState, type FormEvent } from "react";
 import { SITE } from "@/lib/site/config";
 import {
   BUSINESS_TYPES,
+  DEALER_STOCK_OPEN,
   MIN_PASSWORD_LENGTH,
   validateDealerSignup,
   type DealerSignupInput,
@@ -117,11 +118,11 @@ export default function DealerSignup() {
   return (
     <main className="auth-page">
       <section className="auth-card dy-signup">
-        <p className="eyebrow">Register your business</p>
-        <h1>List your stock free</h1>
+        <h1>Register your dealership</h1>
         <p className="auth-sub">
-          Tell us about your business. We check every dealer before any cars go live, usually
-          within one working day. Free during launch: no card, no contract.
+          Tell us about your business and we&apos;ll check it, usually within one working day. Then
+          {DEALER_STOCK_OPEN ? " you can add your stock. " : " you're ready to add your stock as soon as listing opens. "}
+          Free during launch: no card, no contract.
         </p>
 
         <form onSubmit={submit} className="auth-form" noValidate>
@@ -338,7 +339,7 @@ export default function DealerSignup() {
           </div>
 
           <button type="submit" disabled={busy}>
-            {busy ? "Checking your details…" : "Register my business"}
+            {busy ? "Checking your details…" : "Register your dealership"}
           </button>
 
           <p className="auth-legal-notice">

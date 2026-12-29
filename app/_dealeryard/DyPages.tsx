@@ -1,15 +1,16 @@
-// DealerYard versions of the shared marketing pages. Each OwnerCars page file
-// renders one of these when SITE_ID is "dealeryard" (fixed at build time), so
+// DealerYard versions of the shared pages. Each OwnerCars page file renders
+// one of these when SITE_ID is "dealeryard" (fixed at build time), so
 // OwnerCars' "private sellers only" copy never appears on DealerYard.
 //
-// The dealer call to action goes to dealer sign-up (/create-account).
+// Wording rule: say only what's true today. Anything that needs stock listing
+// (DY-04) is described as opening shortly until DEALER_STOCK_OPEN is true.
 
 import Link from "next/link";
-import Image from "next/image";
 import { SITE } from "@/lib/site/config";
-import { COMPANY } from "@/lib/site/brand";
-
-const SIGNUP = "/create-account";
+import { COMPANY, DEALERYARD_STAGE, DEALER_CTA } from "@/lib/site/brand";
+import { DEALER_STOCK_OPEN } from "@/lib/dealers/rules";
+import { BaySteps, Facts, HeroPhoto, PageHeader, RegisterBand, RegisterButton } from "./DyParts";
+import { IconAddress, IconChecked, IconMessage, IconPlate, IconPrice, IconShowroom } from "./DyIcons";
 
 export function CheckedBadge() {
   return (
@@ -31,199 +32,268 @@ export type DyFeaturedCar = {
 };
 
 export function DyHome({ featured }: { featured: DyFeaturedCar[] }) {
+  const buyersFirst = DEALERYARD_STAGE === "early";
+  const cars = featured.length > 0 && <LatestCars cars={featured} />;
+
   return (
     <main>
-      <section className="mk-hero">
-        <div className="mk-hero-media">
-          <Image className="mk-hero-img" src="/hero/hero-car.jpg" alt="" fill priority sizes="100vw" />
-          <div className="mk-hero-overlay" aria-hidden="true" />
-        </div>
-        <div className="mk-container mk-hero-inner">
-          <p className="mk-eyebrow">Now open to UK dealers</p>
-          <h1 className="mk-hero-h1">Used cars from checked UK dealers</h1>
-          <p className="mk-hero-sub">
-            Every seller on DealerYard is a business we&apos;ve checked. Dealers list their whole
-            forecourt free during launch: no card, no contract.
-          </p>
-          <div style={{ display: "flex", gap: "12px", flexWrap: "wrap" }}>
-            <Link className="mk-btn mk-btn-primary" href="/how-it-works">
-              List your stock free
-            </Link>
-            <Link className="mk-btn mk-btn-white" href="/checked-dealers">
-              What &ldquo;checked&rdquo; means
-            </Link>
-          </div>
-        </div>
-      </section>
-
-      <section className="mk-latest">
-        <div className="mk-container">
-          <div className="mk-section-head">
-            <h2>Latest cars from checked dealers</h2>
-          </div>
-          <div className="mk-grid">
-            {featured.map((car) => (
-              <Link className="mk-card" href={`/advert/${car.id}`} key={car.id}>
-                <div className="mk-card-photo">
-                  {car.photo && <img src={car.photo} alt={car.title} loading="lazy" />}
-                </div>
-                <div className="mk-card-body">
-                  <span className="mk-card-seller">Checked dealer</span>
-                  <h3 className="mk-card-title">{car.title}</h3>
-                  <p className="mk-card-price">£{Number(car.price).toLocaleString()}</p>
-                  {car.chips.length > 0 && (
-                    <ul className="mk-chips">
-                      {car.chips.map((chip) => (
-                        <li key={chip}>{chip}</li>
-                      ))}
-                    </ul>
-                  )}
-                  {car.town && <p className="mk-card-loc">Near {car.town}</p>}
-                </div>
-              </Link>
-            ))}
-
-            <div className="mk-sell-tile">
-              <h3>Your stock here</h3>
-              <p>Free to list during launch. Upload by registration or CSV.</p>
-              <Link className="mk-btn mk-btn-white" href="/how-it-works">
-                List your stock free
-              </Link>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <section className="mk-why">
-        <div className="mk-container">
-          <h2>Why dealers list on DealerYard</h2>
-          <div className="mk-why-grid">
-            <div>
-              <h3>£0 to list.</h3>
-              <p>Free during launch. No card, no contract and no per-car fee.</p>
-            </div>
-            <div>
-              <h3>Live in minutes.</h3>
-              <p>Add a car by registration, or upload your stock list as a CSV file.</p>
-            </div>
-            <div>
-              <h3>Enquiries without the scams.</h3>
-              <p>
-                Buyers need an account to contact you, and their messages are screened for the
-                usual scam patterns before they reach you.
+      <section className="dy-hero">
+        <HeroPhoto />
+        <div className="mk-container dy-hero-inner">
+          {buyersFirst ? (
+            <>
+              <h1>
+                Used cars from <br />
+                checked UK dealers
+              </h1>
+              <p className="dy-lead">
+                Every seller is a business we&apos;ve checked before any of its cars go live.
               </p>
-            </div>
-          </div>
-          <Link className="mk-link" href="/how-it-works">
-            How it works for dealers →
-          </Link>
+              <div className="dy-actions">
+                {featured.length > 0 && (
+                  <a className="mk-btn mk-btn-primary" href="#latest">
+                    See the latest cars
+                  </a>
+                )}
+                <Link className="mk-btn dy-btn-outline" href={DEALER_CTA.href}>
+                  {DEALER_CTA.label}
+                </Link>
+              </div>
+            </>
+          ) : (
+            <>
+              <p className="dy-status-line">Dealer sign-up is open</p>
+              <h1>
+                Your whole forecourt. <br />
+                Online for £0.
+              </h1>
+              <p className="dy-lead">
+                DealerYard is a new marketplace for checked UK dealers only. List free during
+                launch: no card, no contract.
+              </p>
+              <div className="dy-actions">
+                <RegisterButton />
+                <Link className="mk-btn dy-btn-outline" href="/how-it-works">
+                  How it works
+                </Link>
+              </div>
+            </>
+          )}
         </div>
       </section>
 
-      <section className="mk-why" style={{ background: "var(--panel)", paddingTop: "48px" }}>
+      {buyersFirst && cars}
+      <BaySteps />
+      {!buyersFirst && cars}
+
+      <section className="dy-section">
         <div className="mk-container">
-          <h2>Why buyers trust DealerYard</h2>
-          <div className="mk-why-grid">
-            <div>
-              <h3>Dealers only.</h3>
-              <p>No private sellers and no one posing as one. Every advert comes from a business.</p>
-            </div>
-            <div>
-              <h3>Every dealer is checked.</h3>
-              <p>We check each business before any of its cars go live.</p>
-            </div>
-            <div>
-              <h3>You know who you&apos;re buying from.</h3>
-              <p>Every advert shows the dealer&apos;s trading name and address.</p>
-            </div>
-          </div>
-          <Link className="mk-link" href="/checked-dealers">
-            What &ldquo;checked&rdquo; means →
-          </Link>
+          <h2>Why list on DealerYard</h2>
+          <Facts
+            layout="columns"
+            items={[
+              {
+                icon: <IconPrice />,
+                title: "£0 to list",
+                text: "Free during launch. No card, no contract and no per-car fee.",
+              },
+              {
+                icon: <IconPlate />,
+                title: "Quick to add",
+                text: DEALER_STOCK_OPEN
+                  ? "Add a car from its registration, or upload your whole stock list as a CSV file."
+                  : "When listing opens, add a car from its registration or upload your whole stock list as a CSV file.",
+              },
+              {
+                icon: <IconMessage />,
+                title: "Screened enquiries",
+                text: "Buyers need an account to contact you, and their messages are screened for common scam patterns.",
+              },
+            ]}
+          />
+          <p className="dy-more">
+            <Link href="/how-it-works">How it works for dealers</Link>
+          </p>
         </div>
       </section>
 
-      <section className="home-cta-band mk-cta-left">
-        <h2>Your whole forecourt. Online today. £0.</h2>
-        <p>Free to list during launch. No card, no contract.</p>
-        <Link className="home-btn home-cta-btn" href="/how-it-works">
-          List your stock free
-        </Link>
+      <section className="dy-trust">
+        <div className="mk-container">
+          <div className="dy-trust-head">
+            <h2>Why buyers can trust DealerYard</h2>
+            <p>Every car comes from a business we&apos;ve checked, so buyers know who they&apos;re dealing with.</p>
+            <p className="dy-more">
+              <Link href="/checked-dealers">What &ldquo;checked&rdquo; means</Link>
+            </p>
+          </div>
+          <Facts
+            layout="rows"
+            items={[
+              {
+                icon: <IconShowroom />,
+                title: "Dealers only",
+                text: "Every advert comes from a business, not a private seller.",
+              },
+              {
+                icon: <IconChecked />,
+                title: "Every dealer is checked",
+                text: "We check each business before any of its cars go live.",
+              },
+              {
+                icon: <IconAddress />,
+                title: "Know who you're buying from",
+                text: "Every advert shows the dealer's trading name and address.",
+              },
+            ]}
+          />
+        </div>
       </section>
+
+      <RegisterBand />
     </main>
+  );
+}
+
+/**
+ * Live cars, with an invitation that fills whatever is left of the last row,
+ * so a handful of cars never leaves a row looking empty.
+ */
+function LatestCars({ cars }: { cars: DyFeaturedCar[] }) {
+  return (
+    <section className="dy-section dy-latest" id="latest">
+      <div className="mk-container">
+        <h2>Latest cars from checked dealers</h2>
+        <div className="dy-car-grid" data-spare-4={4 - (cars.length % 4)} data-spare-2={2 - (cars.length % 2)}>
+          {cars.map((car) => (
+            <Link className="mk-card" href={`/advert/${car.id}`} key={car.id}>
+              <div className="mk-card-photo">
+                {/* eslint-disable-next-line @next/next/no-img-element -- advert photos, as on OwnerCars */}
+                {car.photo && <img src={car.photo} alt={car.title} loading="lazy" />}
+              </div>
+              <div className="mk-card-body">
+                <span className="mk-card-seller">Checked dealer</span>
+                <h3 className="mk-card-title">{car.title}</h3>
+                <p className="mk-card-price">£{Number(car.price).toLocaleString()}</p>
+                {car.chips.length > 0 && (
+                  <ul className="mk-chips">
+                    {car.chips.map((chip) => (
+                      <li key={chip}>{chip}</li>
+                    ))}
+                  </ul>
+                )}
+                {car.town && <p className="mk-card-loc">Near {car.town}</p>}
+              </div>
+            </Link>
+          ))}
+          <div className="dy-invite">
+            <h3>Your stock here</h3>
+            <p>Checked UK dealers list free during launch.</p>
+            <RegisterButton variant="white" />
+          </div>
+        </div>
+      </div>
+    </section>
   );
 }
 
 // ── For dealers (how it works) ───────────────────────────────────────────────
 
+type Step = { title: string; text: React.ReactNode };
+
+const REGISTER_STEPS: Step[] = [
+  {
+    title: "Tell us about your dealership",
+    text: "Your trading name, address and phone number, and your company number if you're a limited company or LLP.",
+  },
+  {
+    title: "We check you",
+    text: (
+      <>
+        A person reviews every application, usually within one working day, and we email you when
+        you&apos;re approved. <Link href="/checked-dealers">See what we check</Link>
+      </>
+    ),
+  },
+];
+
+const LISTING_STEPS: Step[] = [
+  {
+    title: "Add your stock",
+    text: "Add cars one at a time by registration, or upload your stock list as a CSV file, then add photos.",
+  },
+  {
+    title: "Get enquiries",
+    text: "Buyers message you through DealerYard. They need an account, and their messages are screened for common scam patterns.",
+  },
+  {
+    title: "Mark cars sold",
+    text: "Mark a car sold or pause it from your stock list, one at a time or several at once.",
+  },
+];
+
+function StepList({ steps, start }: { steps: Step[]; start: number }) {
+  return (
+    <ol className="dy-steps" start={start}>
+      {steps.map((step, i) => (
+        <li key={step.title}>
+          <span className="dy-step-number" aria-hidden="true">
+            {start + i}
+          </span>
+          <div>
+            <h3>{step.title}</h3>
+            <p>{step.text}</p>
+          </div>
+        </li>
+      ))}
+    </ol>
+  );
+}
+
 export function DyHowItWorks() {
   return (
     <main>
-      <section className="dashboard-hero">
-        <p className="eyebrow">For dealers</p>
-        <h1>List your whole forecourt free</h1>
+      <PageHeader title="How it works for dealers" action={<RegisterButton />}>
         <p>
-          DealerYard is a UK marketplace for checked dealers only. Listing is free during launch:
-          no card, no contract and no per-car fee.
+          {DEALER_STOCK_OPEN
+            ? "Register, get checked and put your whole forecourt online. Listing is free during launch: no card, no contract and no per-car fee."
+            : "Register and get checked now, and you'll be ready to list as soon as listing opens. It's free during launch: no card, no contract and no per-car fee."}
         </p>
-        <a className="button primary" href={SIGNUP}>
-          Get started
-        </a>
-      </section>
+      </PageHeader>
 
-      <section className="how-section">
-        <div className="how-card">
-          <span>1</span>
-          <h2>Tell us about your business</h2>
-          <p>
-            Your trading name, address, phone and website, and your company number if you&apos;re a
-            limited company.
-          </p>
+      <div className="mk-container dy-page dy-page--split">
+        <div>
+          <section>
+            <h2>{DEALER_STOCK_OPEN ? "Getting started" : "Now"}</h2>
+            <StepList steps={REGISTER_STEPS} start={1} />
+          </section>
+          <section>
+            <h2>{DEALER_STOCK_OPEN ? "Selling" : "When listing opens"}</h2>
+            <StepList steps={LISTING_STEPS} start={3} />
+          </section>
         </div>
 
-        <div className="how-card">
-          <span>2</span>
-          <h2>We check you</h2>
-          <p>
-            We check your business before any of your cars go live. See{" "}
-            <Link href="/checked-dealers">what &ldquo;checked&rdquo; means</Link>.
-          </p>
-        </div>
+        <aside className="dy-aside">
+          <h2>What you&apos;ll need to register</h2>
+          <ul className="dy-ticks">
+            <li>Your trading name, address and phone number</li>
+            <li>Your Companies House number, if you&apos;re a limited company or LLP</li>
+            <li>An email address for enquiries</li>
+            <li>Your website address, if you have one</li>
+          </ul>
+        </aside>
+      </div>
 
-        <div className="how-card">
-          <span>3</span>
-          <h2>Add your stock</h2>
-          <p>
-            Add cars one at a time by registration, or upload your stock list as a CSV file, then
-            add photos.
-          </p>
-        </div>
-
-        <div className="how-card">
-          <span>4</span>
-          <h2>Get enquiries</h2>
-          <p>
-            Buyers message you through DealerYard. Their messages are screened for the usual scam
-            patterns first.
-          </p>
-        </div>
-
-        <div className="how-card">
-          <span>5</span>
-          <h2>Mark cars sold</h2>
-          <p>Mark a car sold or pause it from your stock list, one at a time or several at once.</p>
-        </div>
-      </section>
-
-      <section className="pricing-section">
-        <div className="pricing-note">
+      <section className="dy-note">
+        <div className="mk-container">
           <h2>Prices must include all compulsory fees</h2>
           <p>
-            By law, the price on an advert must include any charge a buyer can&apos;t avoid, such
-            as an admin or preparation fee. Optional extras can be listed separately.
+            By law, the price on an advert must include any charge a buyer can&apos;t avoid, such as
+            an admin or preparation fee. Optional extras can be listed separately.
           </p>
         </div>
       </section>
+
+      <RegisterBand />
     </main>
   );
 }
@@ -233,48 +303,38 @@ export function DyHowItWorks() {
 export function DyPricing() {
   return (
     <main>
-      <section className="dashboard-hero">
-        <p className="eyebrow">Pricing</p>
-        <h1>Free to list during launch</h1>
+      <PageHeader title="Free to list during launch" action={<RegisterButton />}>
         <p>
-          No listing fee, no per-car fee and no commission. No card needed and no contract. Cars
-          you list during launch stay free until they sell.
+          No listing fee, no per-car fee and no commission. Cars you list during launch stay free
+          until they sell.
         </p>
-        <a className="button primary" href={SIGNUP}>
-          Get started
-        </a>
-      </section>
+      </PageHeader>
 
-      <section className="pricing-section">
-        <div className="pricing-card featured">
-          <p className="eyebrow">DealerYard listing</p>
-          <h2 className="price-hero">
-            <span className="price-new">Free</span>
-          </h2>
-          <p className="pricing-subtitle">During launch</p>
-
-          <ul>
-            <li>Checked dealers only</li>
+      <div className="mk-container dy-page dy-page--split">
+        <section className="dy-price">
+          <p className="dy-price-figure">
+            £0 <span>per car, during launch</span>
+          </p>
+          <ul className="dy-ticks">
+            <li>No card and no contract</li>
             <li>Add cars by registration or CSV upload</li>
             <li>Up to 10 photos per car</li>
             <li>Your trading name and address on every advert</li>
-            <li>Buyer enquiries screened for scams</li>
-            <li>No card, no contract</li>
+            <li>Buyer messages screened for common scam patterns</li>
           </ul>
+          {!DEALER_STOCK_OPEN && (
+            <p className="dy-soon-note">Listing opens shortly. Register now and we&apos;ll check your business first.</p>
+          )}
+        </section>
 
-          <a className="button primary" href={SIGNUP}>
-            List your stock free
-          </a>
-        </div>
-
-        <div className="pricing-note">
+        <aside className="dy-aside">
           <h2>After launch</h2>
           <p>
-            We&apos;ll give you at least 30 days&apos; notice by email before any charges are introduced. Nothing is ever
-            charged without your agreement.
+            We&apos;ll give you at least 30 days&apos; notice by email before any charges are
+            introduced. Nothing is ever charged without your agreement.
           </p>
-        </div>
-      </section>
+        </aside>
+      </div>
     </main>
   );
 }
@@ -284,48 +344,48 @@ export function DyPricing() {
 export function DyCheckedDealers() {
   return (
     <main>
-      <section className="dashboard-hero">
-        <p className="eyebrow">For buyers</p>
-        <h1>What &ldquo;checked dealer&rdquo; means</h1>
+      <PageHeader title="What “checked dealer” means">
         <p>
           Every seller on DealerYard is a business we&apos;ve checked before any of its cars go
           live. Here&apos;s exactly what that covers, and what it doesn&apos;t.
         </p>
-        <p style={{ marginTop: "16px" }}>
-          <CheckedBadge />
-        </p>
-      </section>
+      </PageHeader>
 
-      <section className="protection-section about-page" style={{ display: "grid", gap: "18px" }}>
-        <div className="protection-card large">
+      <div className="mk-container dy-page dy-page--halves">
+        <section>
           <h2>What we check</h2>
-          <ul className="guide-bullets">
+          <ul className="dy-ticks">
             <li>
-              <strong>Limited companies:</strong> the company is on the Companies House register,
-              is active, and its registered name matches the business that signed up.
+              <strong>Limited companies and LLPs:</strong> the company is on the Companies House
+              register and active, and we compare its registered name with the name it trades under.
             </li>
             <li>
               <strong>Every dealer:</strong> a member of our team reviews the trading name,
               address, phone number and website before approving the account.
             </li>
             <li>
-              <strong>Ongoing:</strong> we suspend a dealer, and take down all of their cars, if
-              we find their details are false or we receive credible reports of fraud.
+              <strong>Ongoing:</strong> we suspend a dealer, and take down all of their cars, if we
+              find their details are false or we receive credible reports of fraud.
             </li>
           </ul>
-        </div>
+        </section>
 
-        <div className="protection-card large">
+        <section>
           <h2>What we don&apos;t check</h2>
           <p>
             We don&apos;t inspect cars, and we don&apos;t check a car&apos;s history, mileage,
-            condition or finance. As with any dealer, see the car, check its history and get the
-            paperwork before you pay. Buying from a business also gives you consumer rights that
-            buying privately doesn&apos;t.
+            condition or finance.
           </p>
-        </div>
+          <p>
+            As with any dealer, see the car, check its history and get the paperwork before you pay.
+            Buying from a business also gives you consumer rights that buying privately
+            doesn&apos;t.
+          </p>
+        </section>
+      </div>
 
-        <div className="protection-card large">
+      <section className="dy-note">
+        <div className="mk-container">
           <h2>Something not right?</h2>
           <p>
             If an advert or a dealer looks wrong, tell us at{" "}
@@ -343,35 +403,35 @@ export function DyCheckedDealers() {
 export function DyAbout() {
   return (
     <main>
-      <section className="dashboard-hero">
-        <p className="eyebrow">About</p>
-        <h1>About DealerYard</h1>
+      <PageHeader title="About DealerYard">
         <p>A UK used car marketplace for checked dealers only.</p>
-      </section>
+      </PageHeader>
 
-      <section className="protection-section about-page" style={{ display: "grid", gap: "18px" }}>
-        <div className="protection-card large">
+      <div className="mk-container dy-page dy-page--halves">
+        <section>
           <h2>Why DealerYard</h2>
           <p>
             Listing cars online costs dealers a great deal, and buyers can&apos;t always tell a
             genuine business from someone posing as one. DealerYard is free for dealers to list on
             during launch, and every seller is a business we&apos;ve checked.
           </p>
-        </div>
+        </section>
 
-        <div className="protection-card large">
+        <section>
           <h2>Who runs it</h2>
           <p>
             DealerYard is run by {COMPANY.name}, which also runs OwnerCars, a marketplace for
             private sellers. The two are kept separate: OwnerCars is for private sellers only and
             DealerYard is for dealers only.
           </p>
-          <p style={{ marginTop: "12px" }}>
+          <p>
             {COMPANY.name} is registered in England and Wales, company number {COMPANY.number}.
             Registered office: {COMPANY.office}.
           </p>
-        </div>
-      </section>
+        </section>
+      </div>
+
+      <RegisterBand />
     </main>
   );
 }
@@ -381,24 +441,28 @@ export function DyAbout() {
 export function DyContact() {
   return (
     <main>
-      <section className="dashboard-hero">
-        <p className="eyebrow">Contact DealerYard</p>
-        <h1>Get in touch</h1>
+      <PageHeader title="Contact DealerYard">
         <p>Questions about listing your stock, buying a car or your account.</p>
-      </section>
+      </PageHeader>
 
-      <section className="protection-section about-page" style={{ display: "grid", gap: "18px" }}>
-        <div className="protection-card large">
-          <h2>Email</h2>
+      <div className="mk-container dy-page dy-page--halves">
+        <section>
+          <h2>Email us</h2>
           <p>
-            <a href={`mailto:${SITE.contactEmail}`}>{SITE.contactEmail}</a>
+            <a className="dy-big-link" href={`mailto:${SITE.contactEmail}`}>
+              {SITE.contactEmail}
+            </a>
           </p>
-          <p style={{ marginTop: "12px" }}>
-            Dealers: to get started, <Link href={SIGNUP}>register your business</Link>. It takes about
-            two minutes.
+        </section>
+
+        <section>
+          <h2>Want to list your cars?</h2>
+          <p>
+            There&apos;s no need to email first. <Link href={DEALER_CTA.href}>Register your dealership</Link>{" "}
+            in a couple of minutes and we&apos;ll check it, usually within one working day.
           </p>
-        </div>
-      </section>
+        </section>
+      </div>
     </main>
   );
 }
