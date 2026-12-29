@@ -102,6 +102,11 @@ export default function Header() {
       {menuOpen && (
         <div className="apple-menu">
           <div className="apple-menu-inner">
+            {/* Phones only: the header has no room for it there. */}
+            <Link href={BRAND.cta.href} className="apple-menu-cta" onClick={() => setMenuOpen(false)}>
+              {BRAND.cta.label}
+            </Link>
+
             {BRAND.menuColumns.map((column) => (
               <div className="apple-menu-column" key={column.label}>
                 <p className="apple-menu-label">{column.label}</p>

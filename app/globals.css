@@ -2438,6 +2438,12 @@ h1 { font-size: clamp(46px, 7vw, 82px); letter-spacing: -.07em; line-height: .95
   gap: 42px;
 }
 
+/* The site's main button, inside the menu. Phones only: wider screens have
+   it in the header. */
+.apple-menu-cta {
+  display: none;
+}
+
 .apple-menu-column {
   display: grid;
   gap: 10px;
@@ -2770,27 +2776,6 @@ h1 { font-size: clamp(46px, 7vw, 82px); letter-spacing: -.07em; line-height: .95
   }
 }
 @media (max-width: 760px) {
-  .site-logo {
-    font-size: 0;
-    max-width: 120px;
-  }
-
-  .site-logo::before {
-    content: "OwnerCars";
-    font-size: 22px;
-    font-weight: 900;
-    letter-spacing: -0.06em;
-    color: var(--ink);
-  }
-
-  .site-logo::after {
-    content: ".co.uk";
-    font-size: 22px;
-    font-weight: 900;
-    letter-spacing: -0.06em;
-    color: var(--blue);
-  }
-
   .nav-cta {
     padding: 12px 16px;
     font-size: 14px;
@@ -2810,27 +2795,13 @@ h1 { font-size: clamp(46px, 7vw, 82px); letter-spacing: -.07em; line-height: .95
     gap: 16px;
   }
 
+  /* The real wordmark from the header markup, so each site shows its own
+     name. Never write a site's name in this file: see scripts/test-brand.ts. */
   .site-logo {
-    font-size: 0;
-    flex: 1;
-    min-width: 0;
+    font-size: 25px;
+    font-weight: 950;
+    letter-spacing: -0.065em;
     white-space: nowrap;
-  }
-
-  .site-logo::before {
-    content: "OwnerCars";
-    font-size: 25px;
-    font-weight: 950;
-    letter-spacing: -0.065em;
-    color: var(--ink);
-  }
-
-  .site-logo::after {
-    content: ".co.uk";
-    font-size: 25px;
-    font-weight: 950;
-    letter-spacing: -0.065em;
-    color: var(--blue);
   }
 
   .site-nav {
@@ -2880,14 +2851,12 @@ h1 { font-size: clamp(46px, 7vw, 82px); letter-spacing: -.07em; line-height: .95
     padding: 30px 26px 46px;
   }
 
-  .apple-menu-column:first-child::before {
-    content: "Advertise your car";
+  .apple-menu-cta {
     display: block;
     width: fit-content;
-    margin-bottom: 24px;
     padding: 16px 24px;
     border-radius: 999px;
-    background: var(--ink);
+    background: var(--text);
     color: white;
     font-size: 20px;
     font-weight: 900;
@@ -2900,9 +2869,10 @@ h1 { font-size: clamp(46px, 7vw, 82px); letter-spacing: -.07em; line-height: .95
     line-height: 1.1;
   }
 }
-@media (max-width: 760px) {
-  .site-logo::after {
-    color: #2563ff !important;
+/* Smallest phones: keep the wordmark clear of the Menu button. */
+@media (max-width: 350px) {
+  .site-logo {
+    font-size: 21px;
   }
 }
 .message-input-warning {
