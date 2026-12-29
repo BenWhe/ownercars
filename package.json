@@ -11,7 +11,8 @@
     "test:identity": "node --experimental-strip-types scripts/test-identity-checks.ts",
     "test:site": "node --experimental-strip-types scripts/test-site-scope.ts",
     "test:dealer": "node --experimental-strip-types scripts/test-dealer-rules.ts",
-    "test:brand": "node --experimental-strip-types scripts/test-brand.ts"
+    "test:brand": "node --experimental-strip-types scripts/test-brand.ts",
+    "test:places": "node --experimental-strip-types scripts/test-place-names.ts"
   },
   "dependencies": {
     "@supabase/ssr": "^0.10.2",
