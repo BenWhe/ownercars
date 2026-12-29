@@ -8,6 +8,7 @@ import { createAdminClient, sendMessage } from "@/lib/messages/send";
 import { MESSAGE_PUBLIC_COLUMNS } from "@/lib/messages/columns";
 import { getRequestContext } from "@/lib/security/requestContext";
 import { notifyAdminOfHeldMessage } from "@/lib/messages/review";
+import { SITE } from "@/lib/site/config";
 
 type Context = { params: Promise<{ id: string }> };
 
@@ -260,14 +261,14 @@ export async function POST(request: NextRequest, context: Context) {
                               <td style="padding:32px;">
                                 <p style="margin:0 0 8px;font-size:16px;font-weight:600;color:#111827;">The seller has replied</p>
                                 <p style="margin:0 0 28px;font-size:14px;color:#6b7280;">
-                                  ${advertTitle ? `The seller of the <strong>${advertTitle}</strong> has replied to your message on OwnerCars.` : "The seller has replied to your message on OwnerCars."}
+                                  ${advertTitle ? `The seller of the <strong>${advertTitle}</strong> has replied to your message on ${SITE.name}.` : "The seller has replied to your message on ${SITE.name}."}
                                 </p>
-                                <a href="${viewUrl}" style="display:inline-block;background:#2563EB;color:#ffffff;text-decoration:none;font-size:15px;font-weight:600;padding:13px 28px;border-radius:8px;">View reply on OwnerCars</a>
+                                <a href="${viewUrl}" style="display:inline-block;background:#2563EB;color:#ffffff;text-decoration:none;font-size:15px;font-weight:600;padding:13px 28px;border-radius:8px;">View reply on ${SITE.name}</a>
                               </td>
                             </tr>
                             <tr>
                               <td style="background:#f9fafb;padding:20px 32px;border-top:1px solid #e5e7eb;">
-                                <p style="margin:0;font-size:12px;color:#9ca3af;">You're receiving this because you sent a message via <a href="${siteUrl}" style="color:#2563EB;text-decoration:none;">OwnerCars</a>. Reply directly on-platform to keep your details private.</p>
+                                <p style="margin:0;font-size:12px;color:#9ca3af;">You're receiving this because you sent a message via <a href="${siteUrl}" style="color:#2563EB;text-decoration:none;">${SITE.name}</a>. Reply directly on-platform to keep your details private.</p>
                               </td>
                             </tr>
                           </table>
@@ -276,7 +277,7 @@ export async function POST(request: NextRequest, context: Context) {
                     </body>
                     </html>
                   `,
-                  text: `The seller has replied to your message on OwnerCars.\n\nView the reply here: ${viewUrl}`,
+                  text: `The seller has replied to your message on ${SITE.name}.\n\nView the reply here: ${viewUrl}`,
                 }),
               });
             } else {
@@ -285,8 +286,8 @@ export async function POST(request: NextRequest, context: Context) {
               const threadId = messageThreadId(advertId, user.id);
               const viewUrl = `${siteUrl}/messages/${threadId}`;
               const subject = advertTitle
-                ? `New message about your ${advertTitle} on OwnerCars`
-                : "New message on OwnerCars";
+                ? `New message about your ${advertTitle} on ${SITE.name}`
+                : `New message on ${SITE.name}`;
 
               await fetch("https://api.resend.com/emails", {
                 method: "POST",
@@ -316,13 +317,13 @@ export async function POST(request: NextRequest, context: Context) {
                             <tr>
                               <td style="padding:32px;">
                                 <p style="margin:0 0 8px;font-size:16px;font-weight:600;color:#111827;">You have a new message</p>
-                                <p style="margin:0 0 28px;font-size:14px;color:#6b7280;">Someone sent you a follow-up message about your <strong>${advertTitle || "advert"}</strong> on OwnerCars.</p>
+                                <p style="margin:0 0 28px;font-size:14px;color:#6b7280;">Someone sent you a follow-up message about your <strong>${advertTitle || "advert"}</strong> on ${SITE.name}.</p>
                                 <a href="${viewUrl}" style="display:inline-block;background:#2563EB;color:#ffffff;text-decoration:none;font-size:15px;font-weight:600;padding:13px 28px;border-radius:8px;">View message</a>
                               </td>
                             </tr>
                             <tr>
                               <td style="background:#f9fafb;padding:20px 32px;border-top:1px solid #e5e7eb;">
-                                <p style="margin:0;font-size:12px;color:#9ca3af;">You're receiving this because someone messaged your advert on <a href="${siteUrl}" style="color:#2563EB;text-decoration:none;">OwnerCars</a>.</p>
+                                <p style="margin:0;font-size:12px;color:#9ca3af;">You're receiving this because someone messaged your advert on <a href="${siteUrl}" style="color:#2563EB;text-decoration:none;">${SITE.name}</a>.</p>
                               </td>
                             </tr>
                           </table>
@@ -331,7 +332,7 @@ export async function POST(request: NextRequest, context: Context) {
                     </body>
                     </html>
                   `,
-                  text: `You have a new message about your ${advertTitle || "advert"} on OwnerCars.\n\nView it here: ${viewUrl}`,
+                  text: `You have a new message about your ${advertTitle || "advert"} on ${SITE.name}.\n\nView it here: ${viewUrl}`,
                 }),
               });
             }

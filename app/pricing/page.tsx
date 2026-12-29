@@ -1,8 +1,11 @@
 import Link from "next/link";
 import { LAUNCH_FREE_LISTING } from "@/lib/payments/config";
 import { pageMetadata } from "@/lib/seo/site";
+import { SITE_ID } from "@/lib/site/config";
+import { DY_METADATA } from "@/app/_dealeryard/metadata";
+import { DyPricing } from "@/app/_dealeryard/DyPages";
 
-export const metadata = LAUNCH_FREE_LISTING
+const ownerCarsMetadata = LAUNCH_FREE_LISTING
   ? pageMetadata({
       title: "Pricing: free to list during launch",
       description:
@@ -16,7 +19,7 @@ export const metadata = LAUNCH_FREE_LISTING
       path: "/pricing",
     });
 
-export default function PricingPage() {
+function OwnerCarsPricingPage() {
   return (
     <main>
       <section className="dashboard-hero">
@@ -74,4 +77,10 @@ export default function PricingPage() {
       </section>
     </main>
   );
+}
+
+export const metadata = SITE_ID === "dealeryard" ? DY_METADATA.pricing : ownerCarsMetadata;
+
+export default function PricingPage() {
+  return SITE_ID === "dealeryard" ? <DyPricing /> : <OwnerCarsPricingPage />;
 }

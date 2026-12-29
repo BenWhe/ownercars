@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { SITE } from "@/lib/site/config";
+import { BRAND } from "@/lib/site/brand";
 
 // Single source for the canonical origin. Canonicals, sitemap URLs and JSON-LD
 // ids are always built from this, never from the request host, so preview
@@ -21,7 +22,7 @@ type PageMetadataInput = {
   image?: string;
 };
 
-// app/opengraph-image.png. Next.js only attaches the file-based image to pages
+// app/opengraph-image.tsx (per site). Next.js only attaches the file-based image to pages
 // that don't set their own openGraph object, so pageMetadata adds it explicitly.
 const DEFAULT_SOCIAL_IMAGE = { url: "/opengraph-image.png", width: 1200, height: 630 };
 
@@ -63,7 +64,8 @@ export function pageMetadata({
       description,
       images: [image ?? DEFAULT_SOCIAL_IMAGE.url],
     },
-    ...(noindex ? { robots: { index: false, follow: true } } : {}),
+    // A site that isn't launched yet (BRAND.indexable false) is never indexed.
+    ...(noindex || !BRAND.indexable ? { robots: { index: false, follow: BRAND.indexable } } : {}),
   };
 }
 

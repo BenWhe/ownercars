@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { createClient } from "@/lib/supabase/client";
+import { SITE } from "@/lib/site/config";
 
 export default function ResetPasswordPage() {
   const [password, setPassword] = useState("");
@@ -63,12 +64,12 @@ export default function ResetPasswordPage() {
   return (
     <main className="auth-page">
       <section className="auth-card">
-        <p className="eyebrow">OwnerCars</p>
+        <p className="eyebrow">{SITE.name}</p>
 
         <h1>Set a new password</h1>
 
         <p className="auth-sub">
-          Choose a new password for your OwnerCars account.
+          Choose a new password for your {SITE.name} account.
         </p>
 
         <form onSubmit={handleSubmit} className="auth-form">

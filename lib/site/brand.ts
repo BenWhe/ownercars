@@ -1,0 +1,195 @@
+// Per-site branding: wording, navigation and legal details that differ
+// between OwnerCars and DealerYard. Colours live in app/globals.css
+// (html[data-site="…"]); icons in assets/brand/<site>/.
+//
+// The OwnerCars values reproduce exactly what was hard-coded before, so the
+// OwnerCars site is unchanged.
+
+import { LAUNCH_FREE_LISTING } from "@/lib/payments/config";
+import { SITE_ID, type SiteId } from "@/lib/site/config";
+
+export type NavLink = { href: string; label: string };
+export type MenuColumn = { label: string; links: NavLink[] };
+
+export type Brand = {
+  /** Wordmark before the ".co.uk" suffix. */
+  wordmark: string;
+  tagline: string;
+  /** Default <title> and description for pages that don't set their own. */
+  defaultTitle: string;
+  defaultDescription: string;
+  /** Header links shown beside the call to action. */
+  headerLinks: NavLink[];
+  cta: NavLink;
+  menuColumns: MenuColumn[];
+  footerColumns: { heading: string; links: NavLink[] }[];
+  copyright: string;
+  /** False keeps the whole site out of search engines (robots + meta). */
+  indexable: boolean;
+};
+
+// The operating company is the same for both sites.
+export const COMPANY = {
+  name: "OwnerCars Limited",
+  number: "17257243",
+  office: "128 City Road, London, EC1V 2NX",
+  legalLine:
+    "OwnerCars Limited · Registered in England and Wales · Company no. 17257243 · Registered office: 128 City Road, London, EC1V 2NX",
+};
+
+const OWNERCARS_TITLE = LAUNCH_FREE_LISTING
+  ? "OwnerCars: Sell your car privately, free during launch"
+  : "OwnerCars: Sell your car privately";
+const OWNERCARS_DESCRIPTION = LAUNCH_FREE_LISTING
+  ? "Sell your car privately on OwnerCars. Free to list during launch. Buyers message you on-site, so your phone number, email and address are never shown."
+  : "Sell your car privately and keep your details private. Buyers message you through OwnerCars — your phone number, email and address are never shown. Advertise until sold from £9.99.";
+
+const BRANDS: Record<SiteId, Brand> = {
+  ownercars: {
+    wordmark: "OwnerCars",
+    tagline: "Free to list. Private by design.",
+    defaultTitle: OWNERCARS_TITLE,
+    defaultDescription: OWNERCARS_DESCRIPTION,
+    headerLinks: [
+      { href: "/browse", label: "Buy a car" },
+      { href: "/car-selling-scams", label: "Scam advice" },
+      { href: "/how-it-works", label: "How it works" },
+    ],
+    cta: { href: "/create-advert", label: LAUNCH_FREE_LISTING ? "Sell your car free" : "Sell your car" },
+    menuColumns: [
+      {
+        label: "OwnerCars",
+        links: [
+          { href: "/browse", label: "Buy a car" },
+          { href: "/create-advert", label: "Sell your car" },
+          { href: "/car-selling-scams", label: "Scam advice" },
+          { href: "/how-it-works", label: "How it works" },
+          { href: "/pricing", label: "Pricing" },
+        ],
+      },
+      {
+        label: "Protection",
+        links: [
+          { href: "/seller-protection", label: "Seller protection" },
+          { href: "/safety-advice", label: "Safety advice" },
+          { href: "/contact", label: "Contact" },
+        ],
+      },
+    ],
+    footerColumns: [
+      { heading: "Buy", links: [{ href: "/browse", label: "Browse cars" }] },
+      {
+        heading: "Sell",
+        links: [
+          { href: "/create-advert", label: "Sell your car" },
+          { href: "/pricing", label: "Pricing" },
+          { href: "/seller-guide", label: "Seller guide" },
+          { href: "/seller-protection", label: "Seller protection" },
+        ],
+      },
+      {
+        heading: "Help",
+        links: [
+          { href: "/car-selling-scams", label: "Car selling scams" },
+          { href: "/safety-advice", label: "Safety advice" },
+          { href: "/how-it-works", label: "How it works" },
+          { href: "/contact", label: "Contact" },
+        ],
+      },
+      {
+        heading: "Company",
+        links: [
+          { href: "/about", label: "About" },
+          { href: "/terms", label: "Terms" },
+          { href: "/privacy", label: "Privacy" },
+        ],
+      },
+    ],
+    copyright: "© OwnerCars.co.uk",
+    indexable: true,
+  },
+
+  dealeryard: {
+    wordmark: "DealerYard",
+    tagline: "Checked dealers only. Free to list.",
+    defaultTitle: "DealerYard: Used cars from checked UK dealers",
+    defaultDescription:
+      "Used cars from checked UK dealers. Dealers list their whole forecourt free during launch: no card, no contract.",
+    headerLinks: [
+      { href: "/how-it-works", label: "For dealers" },
+      { href: "/checked-dealers", label: "Checked dealers" },
+      { href: "/pricing", label: "Pricing" },
+    ],
+    cta: { href: "/how-it-works", label: "List your stock free" },
+    menuColumns: [
+      {
+        label: "DealerYard",
+        links: [
+          { href: "/how-it-works", label: "For dealers" },
+          { href: "/pricing", label: "Pricing" },
+          { href: "/checked-dealers", label: "What “checked” means" },
+          { href: "/about", label: "About" },
+        ],
+      },
+      {
+        label: "Help",
+        links: [{ href: "/contact", label: "Contact" }],
+      },
+    ],
+    footerColumns: [
+      {
+        heading: "Dealers",
+        links: [
+          { href: "/how-it-works", label: "List your stock" },
+          { href: "/pricing", label: "Pricing" },
+        ],
+      },
+      {
+        heading: "Buyers",
+        links: [{ href: "/checked-dealers", label: "What “checked” means" }],
+      },
+      {
+        heading: "Company",
+        links: [
+          { href: "/about", label: "About" },
+          { href: "/contact", label: "Contact" },
+          { href: "/terms", label: "Terms" },
+          { href: "/privacy", label: "Privacy" },
+        ],
+      },
+    ],
+    copyright: "© DealerYard.co.uk · DealerYard is run by OwnerCars Limited",
+    // Flip to true at launch (DY-07), once business terms are reviewed.
+    indexable: false,
+  },
+};
+
+export const BRAND: Brand = BRANDS[SITE_ID];
+
+/**
+ * Routes that belong to one site only. The other site's proxy sends visitors
+ * to its homepage, so OwnerCars' "private sellers only" pages never appear on
+ * DealerYard and vice versa.
+ */
+export const SITE_ONLY_ROUTES: Record<SiteId, string[]> = {
+  ownercars: [
+    "/browse",
+    "/create-advert",
+    "/publish-advert",
+    "/seller-guide",
+    "/seller-protection",
+    "/car-selling-scams",
+    "/safety-advice",
+    "/payment-success",
+    "/payment-cancelled",
+    // Private-seller sign-up. DealerYard gets its own dealer sign-up in DY-03;
+    // remove this line then.
+    "/create-account",
+  ],
+  dealeryard: ["/checked-dealers"],
+};
+
+export function isOtherSitesRoute(pathname: string, site: SiteId = SITE_ID): boolean {
+  const other: SiteId = site === "ownercars" ? "dealeryard" : "ownercars";
+  return SITE_ONLY_ROUTES[other].some((p) => pathname === p || pathname.startsWith(`${p}/`));
+}

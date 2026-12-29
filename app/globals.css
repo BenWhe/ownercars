@@ -6,6 +6,8 @@
   --dark: #15171f;
   --accent: #145cff;
   --accent-dark: #0f3fb2;
+  /* Same colour as --accent, as R G B, for translucent tints. */
+  --accent-rgb: 20 92 255;
   --radius: 24px;
   --field-border: #d8dee8;
 }
@@ -821,10 +823,10 @@ h1 { font-size: clamp(46px, 7vw, 82px); letter-spacing: -.07em; line-height: .95
   gap: 18px;
   margin: 28px 0;
   padding: 24px;
-  border: 1px solid rgba(20, 92, 255, 0.14);
+  border: 1px solid rgb(var(--accent-rgb) / 0.14);
   border-radius: 26px;
   background:
-    radial-gradient(circle at top left, rgba(20, 92, 255, 0.12), transparent 34%),
+    radial-gradient(circle at top left, rgb(var(--accent-rgb) / 0.12), transparent 34%),
     linear-gradient(135deg, #ffffff, #f8fafc);
   box-shadow: 0 18px 46px rgba(15, 23, 42, 0.08);
 }
@@ -890,7 +892,7 @@ h1 { font-size: clamp(46px, 7vw, 82px); letter-spacing: -.07em; line-height: .95
 .promote-actions button:last-child {
   background: var(--accent);
   color: white;
-  box-shadow: 0 10px 26px rgba(20, 92, 255, 0.22);
+  box-shadow: 0 10px 26px rgb(var(--accent-rgb) / 0.22);
 }
 
 .promote-status {
@@ -899,9 +901,9 @@ h1 { font-size: clamp(46px, 7vw, 82px); letter-spacing: -.07em; line-height: .95
   align-items: center;
   min-height: 34px;
   padding: 7px 12px;
-  border: 1px solid rgba(20, 92, 255, 0.16);
+  border: 1px solid rgb(var(--accent-rgb) / 0.16);
   border-radius: 999px;
-  background: rgba(20, 92, 255, 0.08);
+  background: rgb(var(--accent-rgb) / 0.08);
   color: var(--accent-dark);
   box-shadow: inset 0 1px 0 rgba(255,255,255,0.8);
   font-size: 13px;
@@ -921,10 +923,10 @@ h1 { font-size: clamp(46px, 7vw, 82px); letter-spacing: -.07em; line-height: .95
   gap: 16px;
   margin: 28px 0;
   padding: 24px;
-  border: 1px solid rgba(20, 92, 255, 0.28);
+  border: 1px solid rgb(var(--accent-rgb) / 0.28);
   border-radius: 26px;
   background:
-    radial-gradient(circle at top right, rgba(20, 92, 255, 0.12), transparent 34%),
+    radial-gradient(circle at top right, rgb(var(--accent-rgb) / 0.12), transparent 34%),
     linear-gradient(135deg, #ffffff, #f8fafc);
   box-shadow: 0 18px 46px rgba(15, 23, 42, 0.08);
 }
@@ -942,10 +944,10 @@ h1 { font-size: clamp(46px, 7vw, 82px); letter-spacing: -.07em; line-height: .95
   gap: 16px;
   margin: 28px 0;
   padding: 24px;
-  border: 1px solid rgba(20, 92, 255, 0.14);
+  border: 1px solid rgb(var(--accent-rgb) / 0.14);
   border-radius: 26px;
   background:
-    radial-gradient(circle at top right, rgba(20, 92, 255, 0.12), transparent 34%),
+    radial-gradient(circle at top right, rgb(var(--accent-rgb) / 0.12), transparent 34%),
     linear-gradient(135deg, #ffffff, #f8fafc);
   box-shadow: 0 18px 46px rgba(15, 23, 42, 0.08);
 }
@@ -974,7 +976,7 @@ h1 { font-size: clamp(46px, 7vw, 82px); letter-spacing: -.07em; line-height: .95
   line-height: 1.1;
   background: var(--accent);
   color: white;
-  box-shadow: 0 10px 26px rgba(20, 92, 255, 0.22);
+  box-shadow: 0 10px 26px rgb(var(--accent-rgb) / 0.22);
   cursor: pointer;
 }
 
@@ -1192,7 +1194,7 @@ h1 { font-size: clamp(46px, 7vw, 82px); letter-spacing: -.07em; line-height: .95
 
 .auth-secondary-link:hover {
   border-color: var(--accent);
-  box-shadow: 0 10px 28px rgba(20, 92, 255, 0.12);
+  box-shadow: 0 10px 28px rgb(var(--accent-rgb) / 0.12);
 }
 .draft-warning {
   border: 1px solid #bfdbfe;
@@ -1557,7 +1559,7 @@ h1 { font-size: clamp(46px, 7vw, 82px); letter-spacing: -.07em; line-height: .95
 
 .price-badge {
   display: inline-block;
-  background: rgba(20, 92, 255, 0.1);
+  background: rgb(var(--accent-rgb) / 0.1);
   color: var(--accent);
   font-weight: 800;
   padding: 6px 12px;
@@ -2275,8 +2277,8 @@ h1 { font-size: clamp(46px, 7vw, 82px); letter-spacing: -.07em; line-height: .95
 
 .message-compose textarea:focus {
   outline: none;
-  border-color: rgba(20, 92, 255, 0.45);
-  box-shadow: 0 0 0 4px rgba(20, 92, 255, 0.1);
+  border-color: rgb(var(--accent-rgb) / 0.45);
+  box-shadow: 0 0 0 4px rgb(var(--accent-rgb) / 0.1);
 }
 
 .message-compose button {
@@ -2930,12 +2932,12 @@ h1 { font-size: clamp(46px, 7vw, 82px); letter-spacing: -.07em; line-height: .95
   user-select: none;
 }
 .signin-required-card {
-  border: 1px solid rgba(20, 92, 255, 0.16);
+  border: 1px solid rgb(var(--accent-rgb) / 0.16);
   border-radius: 30px;
   padding: 32px;
   background:
     linear-gradient(135deg, rgba(255,255,255,0.98), rgba(248,250,252,0.94)),
-    radial-gradient(circle at top right, rgba(20,92,255,0.12), transparent 34%);
+    radial-gradient(circle at top right, rgb(var(--accent-rgb) / 0.12), transparent 34%);
   box-shadow: 0 24px 70px rgba(15, 23, 42, 0.10);
 }
 
@@ -2966,7 +2968,7 @@ h1 { font-size: clamp(46px, 7vw, 82px); letter-spacing: -.07em; line-height: .95
   width: 100%;
   margin: 18px 0 14px;
   padding: 30px;
-  border: 2px dashed rgba(20, 92, 255, 0.30);
+  border: 2px dashed rgb(var(--accent-rgb) / 0.30);
   border-radius: 24px;
   background: linear-gradient(135deg, rgba(238,242,255,0.88), rgba(255,255,255,0.96));
   color: var(--text);
@@ -2988,7 +2990,7 @@ h1 { font-size: clamp(46px, 7vw, 82px); letter-spacing: -.07em; line-height: .95
 .photo-upload-zone-active {
   border-color: var(--accent);
   background: linear-gradient(135deg, rgba(219,234,254,0.95), rgba(255,255,255,0.98));
-  box-shadow: 0 18px 44px rgba(20, 92, 255, 0.14);
+  box-shadow: 0 18px 44px rgb(var(--accent-rgb) / 0.14);
   outline: none;
   transform: translateY(-1px);
 }
@@ -3029,7 +3031,7 @@ h1 { font-size: clamp(46px, 7vw, 82px); letter-spacing: -.07em; line-height: .95
   border-radius: 32px;
   padding: 30px;
   background:
-    radial-gradient(circle at 85% 0%, rgba(20,92,255,0.18), transparent 34%),
+    radial-gradient(circle at 85% 0%, rgb(var(--accent-rgb) / 0.18), transparent 34%),
     linear-gradient(145deg, rgba(255,255,255,0.98), rgba(248,250,252,0.94));
   box-shadow: 0 34px 100px rgba(15, 23, 42, 0.28);
 }
@@ -3096,8 +3098,8 @@ h1 { font-size: clamp(46px, 7vw, 82px); letter-spacing: -.07em; line-height: .95
 .advert-form textarea:focus,
 .advert-form select:focus {
   outline: none;
-  border-color: rgba(20, 92, 255, 0.55);
-  box-shadow: 0 0 0 4px rgba(20, 92, 255, 0.10);
+  border-color: rgb(var(--accent-rgb) / 0.55);
+  box-shadow: 0 0 0 4px rgb(var(--accent-rgb) / 0.10);
 }
 
 .advert-form select:focus-visible {
@@ -3112,13 +3114,13 @@ h1 { font-size: clamp(46px, 7vw, 82px); letter-spacing: -.07em; line-height: .95
 
 
 .saving-advert-card {
-  border: 1px solid rgba(20, 92, 255, 0.16);
+  border: 1px solid rgb(var(--accent-rgb) / 0.16);
   border-radius: 30px;
   padding: 32px;
   margin-bottom: 18px;
   background:
     linear-gradient(135deg, rgba(255,255,255,0.98), rgba(248,250,252,0.94)),
-    radial-gradient(circle at top right, rgba(20,92,255,0.14), transparent 36%);
+    radial-gradient(circle at top right, rgb(var(--accent-rgb) / 0.14), transparent 36%);
   box-shadow: 0 24px 70px rgba(15, 23, 42, 0.10);
 }
 
@@ -3582,7 +3584,7 @@ h1 { font-size: clamp(46px, 7vw, 82px); letter-spacing: -.07em; line-height: .95
 
 .account-postcode-input:focus {
   border-color: var(--accent);
-  box-shadow: 0 0 0 3px rgba(20, 92, 255, 0.1);
+  box-shadow: 0 0 0 3px rgb(var(--accent-rgb) / 0.1);
 }
 
 .account-error {
@@ -4703,3 +4705,30 @@ h1 { font-size: clamp(46px, 7vw, 82px); letter-spacing: -.07em; line-height: .95
 .message-report-actions button:first-child { background: var(--accent); color: #fff; border: none; border-radius: 999px; padding: 7px 14px; font-weight: 700; font-size: 13px; cursor: pointer; }
 .message-report-actions .secondary-link { background: none; border: none; text-decoration: underline; color: var(--muted, #6b7280); cursor: pointer; font-size: 13px; }
 .message-report-done { margin-top: 8px; font-size: 12px; color: #166534; }
+
+/* DealerYard: forecourt green in place of OwnerCars blue. Everything that
+   uses --accent, --accent-dark or --accent-rgb follows. */
+html[data-site="dealeryard"] {
+  --accent: #0f6e56;
+  --accent-dark: #085041;
+  --accent-rgb: 15 110 86;
+}
+html[data-site="dealeryard"] .browse-search button { background: var(--accent); }
+html[data-site="dealeryard"] :is(.price-new, .latest-label, .latest-badge, .price-highlight) { color: var(--accent); }
+html[data-site="dealeryard"] :is(.vault-request-toggle, .vault-request-btn, .browse-postcode-set):hover { background: var(--accent-dark); }
+html[data-site="dealeryard"] .browse-postcode-active { color: var(--accent-dark); }
+
+/* DealerYard's "Checked dealer" badge. */
+.dy-checked-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 12px;
+  border-radius: 999px;
+  background: #e1f5ee;
+  color: #085041;
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+html[data-site="dealeryard"] .mk-btn-white:hover { background: #e1f5ee; }
+html[data-site="dealeryard"] .home-cta-band { background: linear-gradient(135deg, var(--accent), #04342c); }

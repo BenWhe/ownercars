@@ -14,21 +14,24 @@ export const dynamic = "force-dynamic";
 // Indexable static pages only (auth, account and payment pages are excluded).
 // No lastModified for these: a build timestamp would claim every page changed
 // on every deploy, which teaches crawlers to ignore lastmod.
-const STATIC_PATHS = [
-  "/",
-  "/browse",
-  "/create-advert",
-  "/how-it-works",
-  "/pricing",
-  "/seller-protection",
-  "/seller-guide",
-  "/car-selling-scams",
-  "/safety-advice",
-  "/about",
-  "/contact",
-  "/terms",
-  "/privacy",
-];
+const STATIC_PATHS =
+  SITE_ID === "dealeryard"
+    ? ["/", "/how-it-works", "/pricing", "/checked-dealers", "/about", "/contact", "/terms", "/privacy"]
+    : [
+        "/",
+        "/browse",
+        "/create-advert",
+        "/how-it-works",
+        "/pricing",
+        "/seller-protection",
+        "/seller-guide",
+        "/car-selling-scams",
+        "/safety-advice",
+        "/about",
+        "/contact",
+        "/terms",
+        "/privacy",
+      ];
 
 type SitemapAdvert = { id: string; updated_at: string | null; published_at: string | null };
 

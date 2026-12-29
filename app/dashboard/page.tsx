@@ -6,6 +6,7 @@ import { DownloadForSaleCardButton } from "@/app/components/ForSaleCard";
 import PromoteAdvertTools from "@/app/components/PromoteAdvertTools";
 import ExampleAdvertPlaceholder from "@/app/components/ExampleAdvertPlaceholder";
 import { ADVERT_STATUS, sellerStatusLabel } from "@/lib/adverts/lifecycle";
+import { SITE } from "@/lib/site/config";
 
 function statusVariant(status: string | null): string {
   if (status === ADVERT_STATUS.PUBLISHED) return "published";
@@ -118,7 +119,7 @@ export default function DashboardPage() {
         {!message && adverts.length === 0 && (
           <div className="empty-state">
             <h2>No adverts yet</h2>
-            <p>Create your first advert and start building your OwnerCars listing.</p>
+            <p>Create your first advert and start building your {SITE.name} listing.</p>
             <Link className="button primary" href="/create-advert">
               Create advert
             </Link>
@@ -133,7 +134,7 @@ export default function DashboardPage() {
                   <img
                     className="dashboard-photo-img"
                     src={ad.advert_photos[0].image_url}
-                    alt={ad.title || "OwnerCars advert"}
+                    alt={ad.title || `${SITE.name} advert`}
                   />
                 ) : ad.is_example ? (
                   <ExampleAdvertPlaceholder className="dashboard-photo" />
@@ -197,7 +198,7 @@ export default function DashboardPage() {
                 <div className="dashboard-promote-wrap">
                   <PromoteAdvertTools
                     advertId={ad.id}
-                    title={ad.title || "OwnerCars advert"}
+                    title={ad.title || `${SITE.name} advert`}
                     compact
                   />
                 </div>

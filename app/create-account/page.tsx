@@ -4,6 +4,7 @@ import { useEffect, useState, FormEvent } from "react";
 import { useRouter } from "next/navigation";
 import { createClient } from "@/lib/supabase/client";
 import { checkName, NAME_PROBLEM_MESSAGES } from "@/lib/security/identityChecks";
+import { SITE } from "@/lib/site/config";
 
 function safeNextPath(next: string | null) {
   return next?.startsWith("/") && !next.startsWith("//") ? next : null;
@@ -154,7 +155,7 @@ export default function CreateAccountPage() {
         <h1>Start selling privately</h1>
 
         <p className="auth-sub">
-          Create your OwnerCars account to list your car, manage your advert and
+          Create your {SITE.name} account to list your car, manage your advert and
           keep your seller details protected.
         </p>
 

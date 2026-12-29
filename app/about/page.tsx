@@ -2,12 +2,15 @@ import Link from "next/link";
 import { LAUNCH_FREE_LISTING } from "@/lib/payments/config";
 import { pageMetadata, SITE_URL } from "@/lib/seo/site";
 import { JsonLd, ORGANIZATION_ID } from "@/lib/seo/jsonld";
+import { SITE_ID } from "@/lib/site/config";
+import { DY_METADATA } from "@/app/_dealeryard/metadata";
+import { DyAbout } from "@/app/_dealeryard/DyPages";
 
 const TITLE = "About OwnerCars";
 const DESCRIPTION =
   "OwnerCars is a UK private-seller car marketplace built around privacy. Here's why we started it and how we keep sellers' details safe.";
 
-export const metadata = pageMetadata({ title: TITLE, description: DESCRIPTION, path: "/about", absoluteTitle: true });
+const ownerCarsMetadata = pageMetadata({ title: TITLE, description: DESCRIPTION, path: "/about", absoluteTitle: true });
 
 const ABOUT_SCHEMA = {
   "@context": "https://schema.org",
@@ -21,7 +24,7 @@ const ABOUT_SCHEMA = {
   mainEntity: { "@id": ORGANIZATION_ID },
 };
 
-export default function AboutPage() {
+function OwnerCarsAboutPage() {
   return (
     <main>
       <JsonLd data={ABOUT_SCHEMA} />
@@ -122,4 +125,10 @@ export default function AboutPage() {
       </section>
     </main>
   );
+}
+
+export const metadata = SITE_ID === "dealeryard" ? DY_METADATA.about : ownerCarsMetadata;
+
+export default function AboutPage() {
+  return SITE_ID === "dealeryard" ? <DyAbout /> : <OwnerCarsAboutPage />;
 }

@@ -1,8 +1,11 @@
 import Link from "next/link";
 import { LAUNCH_FREE_LISTING } from "@/lib/payments/config";
 import { pageMetadata } from "@/lib/seo/site";
+import { SITE_ID } from "@/lib/site/config";
+import { DY_METADATA } from "@/app/_dealeryard/metadata";
+import { DyHowItWorks } from "@/app/_dealeryard/DyPages";
 
-export const metadata = pageMetadata({
+const ownerCarsMetadata = pageMetadata({
   title: "How it works: sell your car in five steps",
   description: LAUNCH_FREE_LISTING
     ? "Create your advert, add up to 10 photos, publish free during launch, talk to buyers securely through OwnerCars and mark it sold. Here's how it works."
@@ -10,7 +13,7 @@ export const metadata = pageMetadata({
   path: "/how-it-works",
 });
 
-export default function HowItWorksPage() {
+function OwnerCarsHowItWorksPage() {
   return (
     <main>
       <section className="dashboard-hero">
@@ -66,4 +69,10 @@ export default function HowItWorksPage() {
       </section>
     </main>
   );
+}
+
+export const metadata = SITE_ID === "dealeryard" ? DY_METADATA.howItWorks : ownerCarsMetadata;
+
+export default function HowItWorksPage() {
+  return SITE_ID === "dealeryard" ? <DyHowItWorks /> : <OwnerCarsHowItWorksPage />;
 }

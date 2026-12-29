@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { signOutAndClearSession } from "@/lib/auth/client";
-import { LAUNCH_FREE_LISTING } from "@/lib/payments/config";
+import { BRAND } from "@/lib/site/brand";
 
 export default function Header() {
   const [loggedIn, setLoggedIn] = useState(false);
@@ -70,18 +70,20 @@ export default function Header() {
     <header className="site-header">
       <div className="site-brand">
         <Link href="/" className="site-logo" onClick={() => setMenuOpen(false)}>
-          OwnerCars<span>.co.uk</span>
+          {BRAND.wordmark}<span>.co.uk</span>
         </Link>
-        <p className="site-tagline">Free to list. Private by design.</p>
+        <p className="site-tagline">{BRAND.tagline}</p>
       </div>
 
       <nav className="site-nav">
-        <Link href="/browse" className="mk-nav-link">Buy a car</Link>
-        <Link href="/car-selling-scams" className="mk-nav-link">Scam advice</Link>
-        <Link href="/how-it-works" className="mk-nav-link">How it works</Link>
+        {BRAND.headerLinks.map((link) => (
+          <Link key={link.href} href={link.href} className="mk-nav-link">
+            {link.label}
+          </Link>
+        ))}
 
-        <Link href="/create-advert" className="nav-cta">
-          {LAUNCH_FREE_LISTING ? "Sell your car free" : "Sell your car"}
+        <Link href={BRAND.cta.href} className="nav-cta">
+          {BRAND.cta.label}
         </Link>
 
         <button
@@ -100,37 +102,16 @@ export default function Header() {
       {menuOpen && (
         <div className="apple-menu">
           <div className="apple-menu-inner">
-            <div className="apple-menu-column">
-              <p className="apple-menu-label">OwnerCars</p>
-              <Link href="/browse" onClick={() => setMenuOpen(false)}>
-                Buy a car
-              </Link>
-              <Link href="/create-advert" onClick={() => setMenuOpen(false)}>
-                Sell your car
-              </Link>
-              <Link href="/car-selling-scams" onClick={() => setMenuOpen(false)}>
-                Scam advice
-              </Link>
-              <Link href="/how-it-works" onClick={() => setMenuOpen(false)}>
-                How it works
-              </Link>
-              <Link href="/pricing" onClick={() => setMenuOpen(false)}>
-                Pricing
-              </Link>
-            </div>
-
-            <div className="apple-menu-column">
-              <p className="apple-menu-label">Protection</p>
-              <Link href="/seller-protection" onClick={() => setMenuOpen(false)}>
-                Seller protection
-              </Link>
-              <Link href="/safety-advice" onClick={() => setMenuOpen(false)}>
-                Safety advice
-              </Link>
-              <Link href="/contact" onClick={() => setMenuOpen(false)}>
-                Contact
-              </Link>
-            </div>
+            {BRAND.menuColumns.map((column) => (
+              <div className="apple-menu-column" key={column.label}>
+                <p className="apple-menu-label">{column.label}</p>
+                {column.links.map((link) => (
+                  <Link key={link.href} href={link.href} onClick={() => setMenuOpen(false)}>
+                    {link.label}
+                  </Link>
+                ))}
+              </div>
+            ))}
 
             <div className="apple-menu-column">
               <p className="apple-menu-label">Account</p>

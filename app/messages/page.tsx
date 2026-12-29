@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
+import { SITE } from "@/lib/site/config";
 
 function capitaliseWords(str?: string) {
   if (!str) return "";
@@ -73,7 +74,7 @@ export default function MessagesPage() {
       <section className="dashboard-hero">
         <p className="eyebrow">Messages</p>
         <h1>Your conversations</h1>
-        <p>Keep buyer and seller conversations safely on OwnerCars.</p>
+        <p>Keep buyer and seller conversations safely on {SITE.name}.</p>
       </section>
 
       <section className="messages-section">
