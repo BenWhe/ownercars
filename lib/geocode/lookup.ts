@@ -1,21 +1,10 @@
+import { placeName, type PostcodePlace } from "@/lib/geocode/placeName";
+
 export interface GeocodeResult {
   postcode: string;
   latitude: number;
   longitude: number;
   nearest_town: string | null;
-}
-
-function deriveTown(r: any): string | null {
-  const parish: string | null = r.parish ?? null;
-  if (parish && !/unparished/i.test(parish)) {
-    return parish;
-  }
-  const ward: string | null = r.admin_ward ?? null;
-  if (ward) {
-    // Take the first place name before any "&" or "," separator
-    return ward.split(/[&,]/)[0].trim();
-  }
-  return r.admin_district ?? r.parliamentary_constituency ?? r.region ?? null;
 }
 
 /**
@@ -24,7 +13,10 @@ function deriveTown(r: any): string | null {
  */
 export async function geocodePostcode(postcode: string): Promise<GeocodeResult | null> {
   const encoded = encodeURIComponent(postcode.trim().toUpperCase());
-  let data: any;
+  let data: {
+    status?: number;
+    result?: (PostcodePlace & { postcode: string; latitude: number; longitude: number }) | null;
+  };
   try {
     const res = await fetch(`https://api.postcodes.io/postcodes/${encoded}`);
     data = await res.json();
@@ -37,6 +29,6 @@ export async function geocodePostcode(postcode: string): Promise<GeocodeResult |
     postcode: r.postcode,
     latitude: r.latitude,
     longitude: r.longitude,
-    nearest_town: deriveTown(r),
+    nearest_town: placeName(r),
   };
 }
