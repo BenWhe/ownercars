@@ -2,6 +2,7 @@ export const protectedPathPrefixes = [
   "/account",
 
   "/dashboard",
+  "/dealer",
   "/edit-advert",
   "/messages",
   "/payment-success",

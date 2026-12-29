@@ -26,6 +26,12 @@ export type Brand = {
   copyright: string;
   /** False keeps the whole site out of search engines (robots + meta). */
   indexable: boolean;
+  /** Where signed-in sellers land, and the menu's "Dashboard" link. */
+  accountHome: string;
+  /** Menu label for the sign-up link when signed out. */
+  signupLabel: string;
+  /** Sign-in page wording. */
+  login: { heading: string; sub: string; newHere: string; createLabel: string };
 };
 
 // The operating company is the same for both sites.
@@ -107,6 +113,14 @@ const BRANDS: Record<SiteId, Brand> = {
     ],
     copyright: "© OwnerCars.co.uk",
     indexable: true,
+    accountHome: "/dashboard",
+    signupLabel: "Create account",
+    login: {
+      heading: "Sign in to manage your advert",
+      sub: "OwnerCars protects sellers by keeping contact details hidden and allowing only verified buyers to message through the platform.",
+      newHere: "New to OwnerCars?",
+      createLabel: "Create your account",
+    },
   },
 
   dealeryard: {
@@ -120,12 +134,13 @@ const BRANDS: Record<SiteId, Brand> = {
       { href: "/checked-dealers", label: "Checked dealers" },
       { href: "/pricing", label: "Pricing" },
     ],
-    cta: { href: "/how-it-works", label: "List your stock free" },
+    cta: { href: "/create-account", label: "List your stock free" },
     menuColumns: [
       {
         label: "DealerYard",
         links: [
           { href: "/how-it-works", label: "For dealers" },
+          { href: "/create-account", label: "Register your business" },
           { href: "/pricing", label: "Pricing" },
           { href: "/checked-dealers", label: "What “checked” means" },
           { href: "/about", label: "About" },
@@ -140,7 +155,8 @@ const BRANDS: Record<SiteId, Brand> = {
       {
         heading: "Dealers",
         links: [
-          { href: "/how-it-works", label: "List your stock" },
+          { href: "/create-account", label: "Register your business" },
+          { href: "/how-it-works", label: "How it works" },
           { href: "/pricing", label: "Pricing" },
         ],
       },
@@ -161,6 +177,14 @@ const BRANDS: Record<SiteId, Brand> = {
     copyright: "© DealerYard.co.uk · DealerYard is run by OwnerCars Limited",
     // Flip to true at launch (DY-07), once business terms are reviewed.
     indexable: false,
+    accountHome: "/dealer",
+    signupLabel: "Register your business",
+    login: {
+      heading: "Dealer sign in",
+      sub: "Sign in to your DealerYard dealer account.",
+      newHere: "New to DealerYard?",
+      createLabel: "Register your business",
+    },
   },
 };
 
@@ -182,11 +206,17 @@ export const SITE_ONLY_ROUTES: Record<SiteId, string[]> = {
     "/safety-advice",
     "/payment-success",
     "/payment-cancelled",
-    // Private-seller sign-up. DealerYard gets its own dealer sign-up in DY-03;
-    // remove this line then.
-    "/create-account",
   ],
-  dealeryard: ["/checked-dealers"],
+  dealeryard: ["/checked-dealers", "/dealer"],
+};
+
+/**
+ * Pages that move on one site. DealerYard's dealer home is /dealer; the
+ * private-seller dashboard isn't used there.
+ */
+export const SITE_REDIRECTS: Record<SiteId, Record<string, string>> = {
+  ownercars: {},
+  dealeryard: { "/dashboard": "/dealer" },
 };
 
 export function isOtherSitesRoute(pathname: string, site: SiteId = SITE_ID): boolean {

@@ -4,6 +4,9 @@ import { getAdminUser } from "@/lib/admin/session";
 import { loadSecurityDashboard } from "@/lib/admin/securityData";
 import { createAdminClient } from "@/lib/messages/send";
 import ModerationButtons from "./ModerationButtons";
+import DealerButtons from "./DealerButtons";
+import { loadDealerApplications, type DealerApplication } from "@/lib/admin/dealerData";
+import { BUSINESS_TYPES, formatUkPhone } from "@/lib/dealers/rules";
 
 export const metadata: Metadata = {
   title: "Security",
@@ -92,13 +95,93 @@ const PROTECTIONS: { name: string; detail: string }[] = [
   },
 ];
 
+function companyCheck(d: DealerApplication) {
+  const c = d.companies;
+  if (d.businessType !== "company") return <>Not a company, so no Companies House record. Check the name and address by hand.</>;
+  if (!c) return <>No check recorded</>;
+  const link = (
+    <a className="sec-link" href={`https://find-and-update.company-information.service.gov.uk/company/${c.number}`} target="_blank" rel="noreferrer">
+      {c.number}
+    </a>
+  );
+  if (!c.checked) return <>{link}: not checked ({c.reason}). <strong>Check it by hand.</strong></>;
+  if (!c.found) return <>{link}: not found</>;
+  return (
+    <>
+      {link}: <strong>{c.name}</strong>, {c.status}
+      {c.incorporated ? `, incorporated ${c.incorporated}` : ""}
+      {c.office ? <><br />Registered office: {c.office}</> : null}
+      {!c.tradingNameMatches && (
+        <>
+          <br />
+          <span className="sec-flag">Trading name differs from registered name</span>
+        </>
+      )}
+    </>
+  );
+}
+
+function DealerCard({ d }: { d: DealerApplication }) {
+  const type = BUSINESS_TYPES.find((t) => t.value === d.businessType)?.label ?? d.businessType ?? "Unknown";
+  return (
+    <article className="sec-card">
+      <header>
+        <strong>{d.tradingName}</strong>
+        <span>
+          <span className={`sec-badge ${d.status === "approved" ? "trusted" : d.status === "pending" ? "new" : "suspended"}`}>{d.status}</span>{" "}
+          applied {fmt(d.createdAt)}
+        </span>
+      </header>
+      <dl>
+        <dt>Business</dt>
+        <dd>
+          {type}
+          {d.legalName ? `: ${d.legalName}` : ""}
+        </dd>
+        <dt>Companies House</dt>
+        <dd>{companyCheck(d)}</dd>
+        <dt>Address</dt>
+        <dd>{d.address}</dd>
+        <dt>Phone</dt>
+        <dd>{formatUkPhone(d.phone)}</dd>
+        <dt>Website</dt>
+        <dd>
+          {d.website ? (
+            <a className="sec-link" href={d.website} target="_blank" rel="noreferrer nofollow">
+              {d.website}
+            </a>
+          ) : (
+            "None given"
+          )}
+        </dd>
+        <dt>Contact</dt>
+        <dd>
+          {d.contactName ?? "No name"} · {d.email ?? "Unknown"} · email {d.emailConfirmed ? "confirmed" : <strong>not confirmed yet</strong>}
+        </dd>
+        <dt>Signed up from</dt>
+        <dd>
+          {d.signupCountry ?? "Unknown country"} · IP {d.signupIp ?? "unknown"}
+          {d.signupCountry && d.signupCountry !== "GB" && <span className="sec-flag">Outside the UK</span>}
+        </dd>
+        {d.statusNote && (
+          <>
+            <dt>Reason given</dt>
+            <dd>{d.statusNote}</dd>
+          </>
+        )}
+      </dl>
+      <DealerButtons userId={d.userId} status={d.status} tradingName={d.tradingName} />
+    </article>
+  );
+}
+
 export default async function SecurityDashboardPage() {
   const adminUser = await getAdminUser();
   if (!adminUser) notFound();
 
   const admin = createAdminClient();
   if (!admin) notFound();
-  const data = await loadSecurityDashboard(admin);
+  const [data, dealers] = await Promise.all([loadSecurityDashboard(admin), loadDealerApplications(admin)]);
   const s = data.stats;
   const all = data.allTime;
 
@@ -149,6 +232,29 @@ export default async function SecurityDashboardPage() {
           Since records began: {all.attemptsBlocked} blocked, {all.messagesHeld} held, {all.messagesRejected} rejected,{" "}
           {all.accountsSuspended} accounts suspended, {all.messagesDelivered} delivered.
         </p>
+      </section>
+
+      <section className="sec-section" id="dealers">
+        <h2>
+          DealerYard applications <span className="sec-count">{dealers.pending.length}</span>
+        </h2>
+        {dealers.error && <p className="sec-empty">Couldn&apos;t load dealer applications: {dealers.error}</p>}
+        {dealers.pending.length === 0 ? (
+          <p className="sec-empty">
+            Nothing waiting. New dealer applications appear here and are emailed to you. Nothing a dealer lists goes
+            live until you approve them.
+          </p>
+        ) : (
+          dealers.pending.map((d) => <DealerCard key={d.userId} d={d} />)
+        )}
+        {dealers.recent.length > 0 && (
+          <details className="sec-details">
+            <summary>Recent decisions ({dealers.recent.length})</summary>
+            {dealers.recent.map((d) => (
+              <DealerCard key={d.userId} d={d} />
+            ))}
+          </details>
+        )}
       </section>
 
       <section className="sec-section">

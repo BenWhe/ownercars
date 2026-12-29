@@ -1,7 +1,8 @@
 import { type NextRequest, NextResponse } from "next/server";
 import { createServerClient } from "@supabase/ssr";
 import { isProtectedPath } from "@/lib/auth/routes";
-import { isOtherSitesRoute } from "@/lib/site/brand";
+import { isOtherSitesRoute, SITE_REDIRECTS } from "@/lib/site/brand";
+import { SITE_ID } from "@/lib/site/config";
 
 export async function proxy(request: NextRequest) {
   // Pages that belong to the other site (e.g. OwnerCars' private-seller pages
@@ -11,6 +12,13 @@ export async function proxy(request: NextRequest) {
     home.pathname = "/";
     home.search = "";
     return NextResponse.redirect(home);
+  }
+
+  const moved = SITE_REDIRECTS[SITE_ID][request.nextUrl.pathname];
+  if (moved) {
+    const target = request.nextUrl.clone();
+    target.pathname = moved;
+    return NextResponse.redirect(target);
   }
 
   let response = NextResponse.next({ request });

@@ -3,7 +3,8 @@
 import { useEffect, useState } from "react";
 import { createClient } from "@/lib/supabase/client";
 import { safeNextPath } from "@/lib/auth/routes";
-import { SITE } from "@/lib/site/config";
+import { SITE_ID } from "@/lib/site/config";
+import { BRAND } from "@/lib/site/brand";
 
 export default function LoginPage() {
   const [email, setEmail] = useState("");
@@ -11,12 +12,16 @@ export default function LoginPage() {
   const [message, setMessage] = useState("");
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [nextPath, setNextPath] = useState<string | null>(null);
+  const [unconfirmed, setUnconfirmed] = useState(false);
+  const [resent, setResent] = useState(false);
 
   async function handleLogin(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
 
     setIsSubmitting(true);
     setMessage("");
+    setUnconfirmed(false);
+    setResent(false);
 
     const supabase = createClient();
 
@@ -27,6 +32,7 @@ export default function LoginPage() {
 
     if (error) {
       setMessage(error.message);
+      setUnconfirmed(error.message.toLowerCase().includes("confirm"));
       setIsSubmitting(false);
       return;
     }
@@ -44,7 +50,17 @@ export default function LoginPage() {
     }
 
     const next = safeNextPath(new URLSearchParams(window.location.search).get("next"));
-    window.location.replace(next || "/dashboard");
+    window.location.replace(next || BRAND.accountHome);
+  }
+
+  // DealerYard sends its own confirmation emails, so it can resend one.
+  async function resendConfirmation() {
+    setResent(true);
+    await fetch("/api/dealer/resend-confirmation", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ email, password }),
+    }).catch(() => null);
   }
 
   useEffect(() => {
@@ -62,8 +78,14 @@ export default function LoginPage() {
         setMessage("Your session has expired. Please sign in again to continue.");
       }
 
+      if (searchParams.get("reason") === "link_expired") {
+        setMessage(
+          "That link has expired or has already been used. If you've already confirmed your email, sign in below."
+        );
+      }
+
       if (user) {
-        window.location.replace(next || "/dashboard");
+        window.location.replace(next || BRAND.accountHome);
       }
     }
 
@@ -79,12 +101,9 @@ export default function LoginPage() {
       <section className="auth-card">
         <p className="eyebrow">Secure access</p>
 
-        <h1>Sign in to manage your advert</h1>
+        <h1>{BRAND.login.heading}</h1>
 
-        <p className="auth-sub">
-          OwnerCars protects sellers by keeping contact details hidden and allowing
-          only verified buyers to message through the platform.
-        </p>
+        <p className="auth-sub">{BRAND.login.sub}</p>
 
         <form onSubmit={handleLogin} className="auth-form">
           <label>
@@ -127,10 +146,22 @@ export default function LoginPage() {
                 : message}
             </p>
           )}
+
+          {unconfirmed && SITE_ID === "dealeryard" && (
+            resent ? (
+              <p className="auth-message auth-message--success">
+                If your details are right, we&apos;ve sent a new confirmation link. Please check your inbox.
+              </p>
+            ) : (
+              <button type="button" className="auth-text-button" onClick={resendConfirmation}>
+                Send the confirmation link again
+              </button>
+            )
+          )}
         </form>
 
         <div className="auth-divider">
-          <span>New to {SITE.name}?</span>
+          <span>{BRAND.login.newHere}</span>
         </div>
 
         <a
@@ -141,7 +172,7 @@ export default function LoginPage() {
               : "/create-account"
           }
         >
-          Create your account
+          {BRAND.login.createLabel}
         </a>
       </section>
     </main>

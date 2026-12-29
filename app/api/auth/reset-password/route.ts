@@ -1,5 +1,7 @@
 import { createClient } from "@supabase/supabase-js";
 import { NextResponse } from "next/server";
+import { SITE, SITE_ID } from "@/lib/site/config";
+import { sendDealerPasswordResetEmail } from "@/lib/dealers/emails";
 
 export async function POST(req: Request) {
   try {
@@ -20,9 +22,25 @@ export async function POST(req: Request) {
       auth: { autoRefreshToken: false, persistSession: false },
     });
 
-    await supabase.auth.resetPasswordForEmail(email, {
-      redirectTo: "https://www.ownercars.co.uk/reset-password",
-    });
+    const redirectTo = `${SITE.url}/reset-password`;
+
+    if (SITE_ID === "dealeryard") {
+      // Supabase's own reset email is OwnerCars-branded, so DealerYard sends
+      // its own. The link works the same way (tokens arrive in the page's
+      // address, as /reset-password expects). generateLink fails for an
+      // unknown email, which is ignored so the answer never reveals whether
+      // an account exists.
+      const { data, error } = await supabase.auth.admin.generateLink({
+        type: "recovery",
+        email: String(email).trim(),
+        options: { redirectTo },
+      });
+      if (!error && data?.properties?.action_link) {
+        await sendDealerPasswordResetEmail(String(email).trim(), data.properties.action_link);
+      }
+    } else {
+      await supabase.auth.resetPasswordForEmail(email, { redirectTo });
+    }
 
     // Always return success — don't reveal whether an account exists
     return NextResponse.json({ success: true });

@@ -125,7 +125,7 @@ export default function Header() {
                     )}
                   </Link>
 
-                  <Link href="/dashboard" onClick={() => setMenuOpen(false)}>
+                  <Link href={BRAND.accountHome} onClick={() => setMenuOpen(false)}>
                     Dashboard
                   </Link>
 
@@ -148,7 +148,7 @@ export default function Header() {
                   </Link>
 
                   <Link href="/create-account" onClick={() => setMenuOpen(false)}>
-                    Create account
+                    {BRAND.signupLabel}
                   </Link>
                 </>
               )}
