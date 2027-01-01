@@ -909,6 +909,7 @@ html[data-site="dealeryard"] .dy-stock-car h2 { margin: 0 0 7px; font-size: 18px
 }
 .dy-golive p { margin: 0 0 16px; font-size: 17px; line-height: 1.5; }
 .dy-golive p[role="alert"] { margin: 14px 0 0; color: #b91c1c; }
+.dy-golive-end { margin-top: 32px; }
 .dy-save { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; margin-top: 24px; }
 .dy-save p { margin: 0; font-weight: 600; }
 

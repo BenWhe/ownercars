@@ -4,7 +4,8 @@ import Link from "next/link";
 import { useState } from "react";
 import PhotoUploader from "@/app/components/PhotoUploader";
 import type { Photo } from "@/lib/stock/list";
-import { MAX_PHOTOS } from "@/lib/stock/rules";
+import { MAX_PHOTOS, type CarInput } from "@/lib/stock/rules";
+import CarForm from "./CarForm";
 
 const SAYS: Record<string, string> = {
   draft: "This car is a draft. Buyers can't see it yet.",
@@ -13,8 +14,19 @@ const SAYS: Record<string, string> = {
   sold: "This car is marked as sold. Buyers can't see it.",
 };
 
-/** Photos, and the button that puts the car live. */
-export default function CarPhotos({ id, initial, initialStatus }: { id: string; initial: Photo[]; initialStatus: string }) {
+/** One car's photos and details, and the button that puts it on sale. */
+export default function CarEditor({
+  id,
+  car,
+  initial,
+  initialStatus,
+}: {
+  id: string;
+  car: CarInput;
+  initial: Photo[];
+  initialStatus: string;
+}) {
+  const [unsaved, setUnsaved] = useState(false);
   const [photos, setPhotos] = useState<Photo[]>(initial);
   const [status, setStatus] = useState(initialStatus);
   const [busy, setBusy] = useState(false);
@@ -49,24 +61,34 @@ export default function CarPhotos({ id, initial, initialStatus }: { id: string; 
   }
 
   const live = status === "published";
+  // Shown above the photos and again below the form, so "Changes saved" is
+  // never mistaken for "on sale".
+  const goLive = (
+    <section className="dy-golive">
+      <p>
+        {SAYS[status]}
+        {!live && !photos.length && " Add at least one photo to publish it."}
+        {unsaved && (live ? " Save your changes to update the advert." : " Save your changes before you publish.")}
+      </p>
+      <div className="dy-actions">
+        {live ? (
+          <>
+            <Link className="mk-btn mk-btn-primary" href={`/advert/${id}`}>View advert</Link>
+            <button type="button" className="mk-btn mk-btn-secondary" disabled={busy} onClick={() => act("pause")}>Pause</button>
+          </>
+        ) : (
+          <button type="button" className="mk-btn mk-btn-primary" disabled={busy || unsaved || !photos.length} onClick={() => act("publish")}>
+            Publish
+          </button>
+        )}
+      </div>
+      <p role="alert" hidden={!notice}>{notice}</p>
+    </section>
+  );
+
   return (
     <>
-      <section className="dy-golive">
-        <p>{SAYS[status]}{!live && !photos.length && " Add at least one photo to publish it."}</p>
-        <div className="dy-actions">
-          {live ? (
-            <>
-              <Link className="mk-btn mk-btn-primary" href={`/advert/${id}`}>View advert</Link>
-              <button type="button" className="mk-btn mk-btn-secondary" disabled={busy} onClick={() => act("pause")}>Pause</button>
-            </>
-          ) : (
-            <button type="button" className="mk-btn mk-btn-primary" disabled={busy || !photos.length} onClick={() => act("publish")}>
-              Publish
-            </button>
-          )}
-        </div>
-        <p role="alert" hidden={!notice}>{notice}</p>
-      </section>
+      {goLive}
 
       <section className="ca-card" id="photos">
         <h2>Photos</h2>
@@ -80,6 +102,9 @@ export default function CarPhotos({ id, initial, initialStatus }: { id: string; 
           onMovePhoto={makeMain}
         />
       </section>
+
+      <CarForm id={id} initial={car} onUnsaved={setUnsaved} />
+      <div className="dy-golive-end">{goLive}</div>
     </>
   );
 }

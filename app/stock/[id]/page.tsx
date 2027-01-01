@@ -6,8 +6,7 @@ import { UUID } from "@/lib/stock/dealer";
 import { getStockCar } from "@/lib/stock/list";
 import { pageDealer } from "@/lib/stock/page";
 import { displayReg } from "@/lib/stock/rules";
-import CarForm from "../CarForm";
-import CarPhotos from "../CarPhotos";
+import CarEditor from "../CarEditor";
 
 export const metadata: Metadata = { title: "Edit car", robots: { index: false, follow: false } };
 export const dynamic = "force-dynamic";
@@ -29,8 +28,7 @@ export default async function EditCarPage({ params }: { params: Promise<{ id: st
         </p>
       </PageHeader>
       <div className="mk-container dy-stock dy-stock--form">
-        <CarPhotos id={id} initial={photos} initialStatus={status} />
-        <CarForm id={id} initial={car} />
+        <CarEditor id={id} car={car} initial={photos} initialStatus={status} />
       </div>
     </main>
   );

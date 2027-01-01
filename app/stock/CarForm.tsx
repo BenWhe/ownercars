@@ -37,7 +37,16 @@ export const FIELDS: Field[] = [
 ];
 
 /** Adds a car (no id) or edits one. The same rules run here and on the server. */
-export default function CarForm({ id, initial }: { id?: string; initial?: CarInput }) {
+export default function CarForm({
+  id,
+  initial,
+  onUnsaved,
+}: {
+  id?: string;
+  initial?: CarInput;
+  /** Told when there are changes that haven't been saved, and again once they have. */
+  onUnsaved?: (unsaved: boolean) => void;
+}) {
   const router = useRouter();
   const form = useRef<HTMLFormElement>(null);
   const [car, setCar] = useState<CarInput>(initial ?? EMPTY);
@@ -53,6 +62,7 @@ export default function CarForm({ id, initial }: { id?: string; initial?: CarInp
     setCar((c) => ({ ...c, [name]: value }));
     setErrors((e) => ({ ...e, [name]: undefined }));
     setNotice(null);
+    onUnsaved?.(true);
     if (name === "mileage") setMotMileage(false);
     if (name === "registration") setExisting(null);
   }
@@ -121,6 +131,7 @@ export default function CarForm({ id, initial }: { id?: string; initial?: CarInp
       if (res.ok) {
         if (!id) return router.push(`/stock/${result.id}`);
         setNotice({ text: "Changes saved." });
+        onUnsaved?.(false);
         router.refresh();
       } else {
         if (result.errors) showErrors(result.errors);
