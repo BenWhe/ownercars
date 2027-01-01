@@ -1,9 +1,9 @@
 "use client";
 
 import Link from "next/link";
-import { useState, type FormEvent } from "react";
+import { useCallback, useRef, useState, type FormEvent } from "react";
+import NewPassword from "./NewPassword";
 import { validateBuyerSignup, type BuyerErrors, type BuyerSignup as Form } from "@/lib/buyers/rules";
-import { MIN_PASSWORD_LENGTH } from "@/lib/dealers/rules";
 import { SITE } from "@/lib/site/config";
 
 const EMPTY: Form = { firstName: "", lastName: "", email: "", postcode: "", password: "" };
@@ -15,6 +15,10 @@ export default function BuyerSignup({ next }: { next: string | null }) {
   const [message, setMessage] = useState("");
   const [busy, setBusy] = useState(false);
   const [sentTo, setSentTo] = useState<string | null>(null);
+  const password = useRef<HTMLInputElement>(null);
+  // Returns the same object when there's nothing to clear, so typing a
+  // password doesn't re-render the form.
+  const clearPasswordError = useCallback(() => setErrors((x) => (x.password ? { ...x, password: undefined } : x)), []);
   const signIn = next ? `/login?next=${encodeURIComponent(next)}` : "/login";
 
   function show(found: BuyerErrors) {
@@ -27,14 +31,15 @@ export default function BuyerSignup({ next }: { next: string | null }) {
   async function submit(e: FormEvent) {
     e.preventDefault();
     setMessage("");
-    const local = validateBuyerSignup(form);
+    const details = { ...form, password: password.current?.value ?? "" };
+    const local = validateBuyerSignup(details);
     if (!local.ok) return show(local.errors);
     setBusy(true);
     try {
       const res = await fetch("/api/buyer/register", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ ...form, next, faxNumber: fax }),
+        body: JSON.stringify({ ...details, next, faxNumber: fax }),
       });
       const result = await res.json().catch(() => ({}));
       if (res.ok && result.ok) {
@@ -71,6 +76,7 @@ export default function BuyerSignup({ next }: { next: string | null }) {
       {label}
       <input
         id={`buyer-${name}`}
+        name={name}
         autoComplete={autoComplete}
         value={form[name]}
         aria-invalid={!!errors[name] || undefined}
@@ -98,7 +104,7 @@ export default function BuyerSignup({ next }: { next: string | null }) {
           </div>
           {field("email", "Email address", "email", { type: "email", maxLength: 254 }, "Dealers' replies are emailed to you here. Dealers don't see your address.")}
           {field("postcode", "Postcode", "postal-code", { maxLength: 8 }, "Used to work out distances and help spot scams. Dealers don't see it.")}
-          {field("password", "Password", "new-password", { type: "password", maxLength: 72 }, `At least ${MIN_PASSWORD_LENGTH} characters.`)}
+          <NewPassword id="buyer-password" error={errors.password} inputRef={password} onEdit={clearPasswordError} />
 
           {/* Hidden from people; bots fill it in. */}
           <div className="dy-hp" aria-hidden="true">
