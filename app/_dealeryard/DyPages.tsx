@@ -49,12 +49,14 @@ export function DyHome({ featured }: { featured: DyFeaturedCar[] }) {
               <p className="dy-lead">
                 Every seller is a business we&apos;ve checked before any of its cars go live.
               </p>
+              <form className="dy-hero-search" role="search" action="/browse">
+                <label htmlFor="home-q">Make, model or type of car</label>
+                <input id="home-q" name="q" type="search" maxLength={80} />
+                <label htmlFor="home-postcode">Postcode</label>
+                <input id="home-postcode" name="postcode" maxLength={8} autoComplete="postal-code" />
+                <button className="mk-btn mk-btn-primary">Search cars</button>
+              </form>
               <div className="dy-actions">
-                {featured.length > 0 && (
-                  <a className="mk-btn mk-btn-primary" href="#latest">
-                    See the latest cars
-                  </a>
-                )}
                 <Link className="mk-btn dy-btn-outline" href={DEALER_CTA.href}>
                   {DEALER_CTA.label}
                 </Link>
@@ -164,7 +166,10 @@ function LatestCars({ cars }: { cars: DyFeaturedCar[] }) {
   return (
     <section className="dy-section dy-latest" id="latest">
       <div className="mk-container">
-        <h2>Latest cars from checked dealers</h2>
+        <div className="dy-latest-head">
+          <h2>Latest cars from checked dealers</h2>
+          <Link href="/browse">See all cars</Link>
+        </div>
         <div className="dy-car-grid" data-spare-4={4 - (cars.length % 4)} data-spare-2={2 - (cars.length % 2)}>
           {cars.map((car) => (
             <Link className="mk-card" href={`/advert/${car.id}`} key={car.id}>
@@ -187,7 +192,7 @@ function LatestCars({ cars }: { cars: DyFeaturedCar[] }) {
                     ))}
                   </ul>
                 )}
-                {car.town && <p className="mk-card-loc">Near {car.town}</p>}
+                {car.town && <p className="mk-card-loc">{car.town}</p>}
               </div>
             </Link>
           ))}

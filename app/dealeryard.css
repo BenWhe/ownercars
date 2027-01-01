@@ -912,6 +912,84 @@ html[data-site="dealeryard"] .dy-stock-car h2 { margin: 0 0 7px; font-size: 18px
 .dy-save { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; margin-top: 24px; }
 .dy-save p { margin: 0; font-weight: 600; }
 
+/* ── Browse ─────────────────────────────────────────────────────────────── */
+
+.dy-search-head form { display: grid; grid-template-columns: minmax(0, 1fr) 170px auto; gap: 14px; align-items: end; max-width: 820px; margin-top: 26px; }
+.dy-search-head form > div { display: grid; gap: 7px; }
+.dy-search-head label, .dy-hero-search label { font-size: 15px; font-weight: 600; }
+.dy-search-head input, .dy-hero-search input {
+  width: 100%;
+  height: 52px;
+  padding: 0 16px;
+  border: 0;
+  border-radius: 10px;
+  background: #fff;
+  color: var(--text);
+  font: inherit;
+  font-size: 17px;
+}
+.dy-search-head input:focus-visible, .dy-hero-search input:focus-visible { outline: 3px solid #8ee6c0; outline-offset: 2px; }
+.dy-search-head form .mk-btn, .dy-hero-search .mk-btn { height: 52px; min-height: 0; }
+.dy-postcode-problem { margin: 14px 0 0; color: #ffd9a0; }
+.dy-hero-search { display: grid; grid-template: "ql pl ." auto "q p b" auto / minmax(0, 1fr) 130px auto; gap: 7px 12px; max-width: 560px; margin-top: 26px; }
+.dy-hero-search + .dy-actions { margin-top: 20px; }
+.dy-hero-search label:nth-of-type(1) { grid-area: ql; }
+.dy-hero-search label:nth-of-type(2) { grid-area: pl; }
+.dy-hero-search input:nth-of-type(1) { grid-area: q; }
+.dy-hero-search input:nth-of-type(2) { grid-area: p; }
+.dy-hero-search .mk-btn { grid-area: b; }
+
+.dy-browse { display: grid; grid-template-columns: 236px minmax(0, 1fr); gap: 44px; align-items: start; padding-top: 32px; padding-bottom: 72px; }
+.dy-filters-toggle { display: none; }
+#dy-filters { display: grid; gap: 16px; }
+.dy-filter { display: grid; gap: 6px; min-width: 0; }
+.dy-filter label { font-size: 15px; font-weight: 600; }
+.dy-filter select {
+  width: 100%;
+  height: 46px;
+  padding: 0 34px 0 12px;
+  border: 1.5px solid var(--field-border);
+  border-radius: 8px;
+  background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none' stroke='%23374151' stroke-width='2'%3E%3Cpath d='m1 1 5 5 5-5'/%3E%3C/svg%3E") no-repeat right 12px center;
+  color: var(--text);
+  font: inherit;
+  font-size: 16px;
+  text-overflow: ellipsis;
+  appearance: none;
+}
+.dy-filter select:disabled { background-color: #f3f5f4; color: var(--muted); }
+.dy-filter-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.dy-clear { justify-self: start; min-height: 44px; padding: 0; border: 0; background: none; color: var(--accent); font: inherit; font-weight: 700; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+.dy-results-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 24px; margin-bottom: 20px; }
+.dy-results-bar p { margin: 0; font-family: var(--heading); font-size: 24px; font-weight: var(--heading-weight); letter-spacing: -0.015em; }
+.dy-results-bar .dy-filter { grid-template-columns: auto 200px; align-items: center; gap: 12px; }
+.dy-results[aria-busy="true"] .dy-results-grid { opacity: 0.5; }
+.dy-results-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 22px; margin: 0; padding: 0; list-style: none; }
+.dy-results-grid > li { display: grid; }
+html[data-site="dealeryard"] .dy-results-grid .mk-card-title { font-size: 18px; }
+.dy-results-grid .mk-chips li { font-size: 13px; }
+.dy-results-grid .mk-card-loc { display: grid; gap: 2px; padding-top: 8px; font-size: 14px; }
+.dy-results-grid .mk-card-loc strong { color: var(--text); overflow-wrap: anywhere; }
+.dy-pages { display: flex; justify-content: center; gap: 12px; margin-top: 36px; }
+.dy-browse-none { padding-top: 36px; padding-bottom: 72px; }
+.dy-browse-none h2 { margin: 0 0 10px; font-size: 28px; }
+.dy-browse-none p { max-width: 560px; margin: 0 0 18px; color: var(--muted); font-size: 17px; line-height: 1.55; }
+.dy-latest-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 8px 24px; }
+.dy-latest-head a { color: var(--accent); font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
+
+@media (max-width: 760px) {
+  .dy-search-head form { grid-template-columns: 1fr auto; }
+  .dy-search-head form > div:first-child { grid-column: 1 / -1; }
+  .dy-hero-search { grid-template: "ql ql" auto "q q" auto "pl ." auto "p b" auto / minmax(0, 1fr) auto; }
+  .dy-browse { display: block; padding-top: 20px; }
+  .dy-filters-toggle { display: block; width: 100%; min-height: 48px; border: 1.5px solid var(--field-border); border-radius: 10px; background: #fff; color: var(--text); font: inherit; font-weight: 700; cursor: pointer; }
+  #dy-filters { display: none; padding-top: 18px; }
+  #dy-filters.is-open { display: grid; }
+  .dy-results { margin-top: 24px; }
+  .dy-results-bar .dy-filter { grid-template-columns: auto minmax(0, 190px); }
+  .dy-browse-none .mk-btn { width: 100%; }
+}
+
 /* ── A car for sale ─────────────────────────────────────────────────────── */
 
 .dy-advert {

@@ -10,6 +10,12 @@ export const DY_METADATA = {
     path: "/",
     absoluteTitle: true,
   }),
+  // Every search points search engines at /browse itself, as on OwnerCars.
+  browse: pageMetadata({
+    title: "Used cars for sale from checked dealers",
+    description: "Search used cars from UK dealers we've checked. Every advert shows the dealer's name, address and phone number.",
+    path: "/browse",
+  }),
   howItWorks: pageMetadata({
     title: "How it works for dealers",
     description: DEALER_STOCK_OPEN

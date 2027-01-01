@@ -5,6 +5,9 @@ import { filtersFromParams, type BrowseFilters } from "@/lib/vehicles/browseFilt
 import { PRICE_OPTIONS } from "@/lib/vehicles/filters";
 import { makeLabel } from "@/lib/vehicles/makes";
 import { pageMetadata } from "@/lib/seo/site";
+import { SITE_ID } from "@/lib/site/config";
+import { DyBrowse } from "@/app/_dealeryard/DyBrowse";
+import { DY_METADATA } from "@/app/_dealeryard/metadata";
 
 type SearchParams = Promise<Record<string, string | string[] | undefined>>;
 type Props = { searchParams: SearchParams };
@@ -63,6 +66,8 @@ function describeFilters(f: BrowseFilters): { noun: string; title: string } | nu
 }
 
 export async function generateMetadata({ searchParams }: Props): Promise<Metadata> {
+  if (SITE_ID === "dealeryard") return DY_METADATA.browse;
+
   const filters = filtersFromParams(paramsGetter(await searchParams));
   const described = describeFilters(filters);
 
@@ -89,6 +94,8 @@ export async function generateMetadata({ searchParams }: Props): Promise<Metadat
 // over after the first render: changing filters or setting a postcode fetches
 // from /api/browse exactly as before.
 export default async function BrowsePage({ searchParams }: Props) {
+  if (SITE_ID === "dealeryard") return <DyBrowse params={await searchParams} />;
+
   const params = paramsGetter(await searchParams);
   const filters = filtersFromParams(params);
   const adverts = await getBrowseAdverts(filters);
