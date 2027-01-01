@@ -1136,6 +1136,134 @@ html[data-site="dealeryard"] .message-bubble.own time { color: #fff; opacity: 1;
   .dy-advert-main section { order: 3; margin-top: 0; }
 }
 
+/* ── A dealer's own page ─────────────────────────────────────────────────── */
+
+/* Theirs, so DealerYard's header and footer stand aside. */
+body:has(.dy-fc) > :is(.site-header, .mk-footer) { display: none; }
+.dy-fc { background: #fff; }
+.dy-fc-head { position: sticky; top: 0; z-index: 10; border-bottom: 1px solid var(--line); background: #fff; }
+.dy-fc-head > div { display: flex; align-items: center; gap: 32px; min-height: 84px; }
+.dy-fc-name { margin-right: auto; color: var(--fc); font-family: var(--heading); font-size: 26px; font-weight: var(--heading-weight); letter-spacing: -0.025em; line-height: 1.1; overflow-wrap: anywhere; }
+.dy-fc-name img { display: block; max-width: 240px; max-height: 56px; object-fit: contain; object-position: left; }
+.dy-fc-head nav { display: flex; gap: 28px; }
+.dy-fc-head nav a { padding: 10px 0; font-weight: 600; white-space: nowrap; }
+.dy-fc-head .mk-btn { white-space: nowrap; }
+.dy-fc-hero { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); background: var(--fc); color: #fff; }
+.dy-fc-hero > div { align-self: center; padding: 48px 40px 48px max(48px, calc((100vw - 1104px) / 2)); }
+.dy-fc-hero p { margin: 0 0 12px; font-size: 17px; }
+html[data-site="dealeryard"] .dy-fc-hero h1 { margin: 0 0 16px; color: #fff; font-size: clamp(34px, 4.2vw, 58px); line-height: 1.04; overflow-wrap: anywhere; }
+.dy-fc-hero .dy-fc-price { margin-bottom: 26px; font-size: 28px; font-weight: 700; }
+.dy-fc-hero .mk-btn { color: var(--fc); }
+.dy-fc-hero img { width: 100%; height: clamp(300px, 36vw, 480px); object-fit: cover; }
+.dy-fc-hero.is-plain { grid-template-columns: 1fr; }
+.dy-fc-cars { padding-top: 56px; padding-bottom: 72px; scroll-margin-top: 84px; }
+.dy-fc-bar { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 20px 32px; margin-bottom: 26px; }
+.dy-fc-home h2 { margin: 0; font-size: 34px; }
+.dy-fc-bar h2 span { margin-left: 10px; color: var(--muted); font-family: var(--font, inherit); font-size: 17px; font-weight: 500; letter-spacing: 0; }
+.dy-fc-bar > div { display: flex; flex-wrap: wrap; gap: 12px; }
+.dy-fc-bar label { display: grid; gap: 5px; color: var(--muted); font-size: 14px; font-weight: 600; }
+.dy-fc-bar select { min-width: 160px; min-height: 46px; padding: 0 12px; border: 1.5px solid var(--field-border); border-radius: 10px; background: #fff; color: var(--text); font: inherit; font-size: 16px; }
+.dy-fc .dy-results-grid { grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); }
+.dy-fc-visit { background: #f4f5f5; scroll-margin-top: 84px; }
+.dy-fc-visit > div { display: grid; grid-template-columns: 7fr 5fr; gap: 56px; padding-top: 64px; padding-bottom: 64px; }
+.dy-fc-about { margin: 18px 0 24px; font-size: 18px; line-height: 1.6; white-space: pre-line; overflow-wrap: anywhere; }
+.dy-fc-visit .dy-checked-badge { margin: 18px 0 0; }
+.dy-fc-visit dl { display: grid; gap: 20px; align-content: start; margin: 0; }
+.dy-fc-visit dt { color: var(--muted); font-size: 15px; }
+.dy-fc-visit dd { margin: 3px 0 0; font-size: 17px; line-height: 1.5; overflow-wrap: anywhere; }
+.dy-fc-visit dd a { color: var(--fc); font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
+.dy-fc-visit dd a[target]:not(:only-child), .dy-fc-visit dl > :first-child dd a { display: block; width: fit-content; padding: 6px 0; }
+.dy-fc-hours { white-space: pre-line; }
+.dy-fc-foot { border-top: 1px solid var(--line); font-size: 15px; }
+.dy-fc-foot > div { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 20px 40px; padding-top: 30px; padding-bottom: 36px; }
+.dy-fc-foot p { display: grid; gap: 5px; margin: 0; }
+.dy-fc-foot p span { color: var(--muted); }
+.dy-fc-foot p:last-child { text-align: right; }
+.dy-fc-foot span a { margin-left: 14px; text-decoration: underline; text-underline-offset: 3px; }
+.dy-fc-back { margin-top: 24px; margin-bottom: -8px; }
+.dy-fc-back a { display: inline-block; padding: 8px 0; color: var(--fc); font-weight: 700; }
+.dy-text-button { padding: 8px 2px; border: 0; background: none; color: var(--accent); font: inherit; font-weight: 700; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+
+/* MOT history */
+.dy-mot-now { margin: 0 0 8px; font-size: 19px; font-weight: 700; }
+.dy-mot ul { margin: 0; padding: 0; list-style: none; }
+.dy-mot-tests > li { padding: 14px 0; border-bottom: 1px solid var(--line); }
+.dy-mot-tests > li > p { margin: 0; }
+.dy-mot-tests > li > p > span { float: right; color: var(--muted); }
+.dy-mot-pass { margin-right: 8px; color: #166534; }
+.dy-mot-fail { margin-right: 8px; color: #b91c1c; }
+.dy-mot .dy-mot-clean { margin-top: 6px; color: var(--muted); font-size: 15px; }
+.dy-mot summary { padding: 10px 0 4px; font-weight: 600; cursor: pointer; }
+.dy-mot li details ul { padding-left: 18px; list-style: disc; line-height: 1.5; }
+.dy-mot li details li { margin: 5px 0; overflow-wrap: anywhere; }
+.dy-mot .dy-small { margin: 14px 0 0; color: var(--muted); font-size: 14px; line-height: 1.5; }
+
+/* Settings for the page */
+.dy-share { display: flex; justify-content: space-between; align-items: center; gap: 32px; }
+.dy-share > svg { flex: none; }
+.dy-share-url { margin: 0 0 16px; font-size: 20px; font-weight: 700; overflow-wrap: anywhere; }
+.dy-logo-row { display: flex; flex-wrap: wrap; align-items: center; gap: 24px; }
+.dy-logo-box { display: grid; place-items: center; width: 280px; min-height: 100px; padding: 18px; border: 1px solid var(--line); border-radius: 10px; font-family: var(--heading); font-size: 22px; font-weight: 800; text-align: center; overflow-wrap: anywhere; }
+.dy-logo-box img { max-width: 240px; max-height: 64px; object-fit: contain; }
+.dy-file { position: relative; cursor: pointer; }
+.dy-file input { position: absolute; inset: 0; width: 100%; opacity: 0; cursor: pointer; }
+.dy-file:focus-within, .dy-colours label:focus-within { outline: 3px solid var(--accent); outline-offset: 3px; }
+.dy-fc-form > label, .dy-fc-form legend { display: block; margin: 22px 0 8px; padding: 0; font-weight: 700; }
+.dy-fc-form textarea { width: 100%; padding: 12px 14px; border: 1.5px solid var(--field-border); border-radius: 10px; color: var(--text); font: inherit; font-size: 16px; line-height: 1.5; resize: vertical; }
+.dy-fc-form fieldset { margin: 0; padding: 0; border: 0; }
+.dy-colours { display: flex; flex-wrap: wrap; gap: 10px; }
+.dy-colours label { position: relative; display: flex; align-items: center; gap: 10px; min-height: 46px; padding: 0 16px 0 10px; border: 1.5px solid var(--field-border); border-radius: 10px; cursor: pointer; }
+.dy-colours label:has(:checked) { border-color: var(--accent); box-shadow: 0 0 0 1.5px var(--accent); font-weight: 700; }
+.dy-colours input { position: absolute; opacity: 0; }
+.dy-colours span { width: 26px; height: 26px; border-radius: 6px; }
+.dy-poster { display: none; }
+
+/* Results */
+.dy-totals { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin: 0 0 36px; }
+.dy-totals div { padding: 20px 22px; border-radius: 12px; background: var(--tint); }
+.dy-totals dt { color: var(--muted); }
+.dy-totals dd { margin: 4px 0 0; font-family: var(--heading); font-size: 34px; font-weight: 800; }
+.dy-results-table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+.dy-results-table th, .dy-results-table td { padding: 14px 8px; border-bottom: 1px solid var(--line); text-align: right; }
+.dy-results-table th:first-child { text-align: left; overflow-wrap: anywhere; }
+.dy-results-table tbody th { font-weight: 600; }
+.dy-results-table tbody th a { text-decoration: underline; text-underline-offset: 3px; }
+.dy-results-table tbody th span { color: var(--muted); font-size: 14px; font-weight: 500; }
+.dy-results-note { max-width: 68ch; margin-top: 24px; color: var(--muted); font-size: 15px; line-height: 1.55; }
+
+@media (max-width: 760px) {
+  .dy-fc-head > div { gap: 14px; min-height: 68px; }
+  .dy-fc-head nav { display: none; }
+  .dy-fc-name { font-size: 20px; }
+  .dy-fc-name img { max-width: 160px; max-height: 44px; }
+  .dy-fc-head .mk-btn { padding-inline: 16px; font-size: 15px; }
+  .dy-fc-hero { grid-template-columns: 1fr; }
+  .dy-fc-hero img { order: -1; height: 62vw; }
+  .dy-fc-hero > div { padding: 26px 20px 32px; }
+  .dy-fc-cars { padding-top: 36px; padding-bottom: 48px; }
+  .dy-fc-home h2 { font-size: 28px; }
+  .dy-fc-bar > div { display: grid; grid-template-columns: 1fr 1fr; width: 100%; }
+  .dy-fc-bar select { width: 100%; min-width: 0; }
+  .dy-fc-bar label:last-child:nth-child(odd) { grid-column: 1 / -1; }
+  .dy-fc-visit > div { grid-template-columns: 1fr; gap: 32px; padding-top: 40px; padding-bottom: 44px; }
+  .dy-fc-foot p:last-child { text-align: left; }
+  .dy-fc-foot span a { margin: 0 14px 0 0; }
+  .dy-mot { overflow-wrap: anywhere; }
+  .dy-share { flex-direction: column; align-items: flex-start; }
+  .dy-totals { grid-template-columns: 1fr 1fr; gap: 10px; }
+  .dy-totals div { padding: 16px; }
+  .dy-results-table th, .dy-results-table td { padding-inline: 4px; font-size: 15px; }
+}
+
+/* The poster is all that prints from the settings page. */
+@media print {
+  body:has(.dy-poster) > :not(main), main:has(.dy-poster) > :not(.dy-stock), .dy-stock:has(.dy-poster) > :not(.dy-poster) { display: none !important; }
+  .dy-poster { display: grid; justify-items: center; align-content: center; gap: 34px; min-height: 92vh; text-align: center; }
+  .dy-poster p { margin: 0; font-size: 26px; font-weight: 700; overflow-wrap: anywhere; }
+  .dy-poster p:first-child { font-size: 42px; }
+  .dy-poster strong { font-size: 34px; }
+}
+
 /* ── Sign-up and sign-in ────────────────────────────────────────────────── */
 
 html[data-site="dealeryard"] .auth-card h1 {
