@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { redirect } from "next/navigation";
 import { PageHeader } from "@/app/_dealeryard/DyParts";
+import { CSV_UPLOAD_OPEN } from "@/lib/dealers/rules";
 import { SITE } from "@/lib/site/config";
 import { pageDealer } from "@/lib/stock/page";
 import { listStock } from "@/lib/stock/list";
@@ -19,7 +20,14 @@ export default async function StockPage({ searchParams }: { searchParams: Promis
     <main>
       <PageHeader
         title="Your stock"
-        action={cars?.length ? <Link className="mk-btn mk-btn-primary" href="/stock/add">Add a car</Link> : undefined}
+        action={
+          cars?.length ? (
+            <>
+              <Link className="mk-btn mk-btn-primary" href="/stock/add">Add a car</Link>
+              {CSV_UPLOAD_OPEN && <Link className="mk-btn dy-btn-outline" href="/stock/import">Upload a stock list</Link>}
+            </>
+          ) : undefined
+        }
       />
       <div className="mk-container dy-stock">
         {cars ? (

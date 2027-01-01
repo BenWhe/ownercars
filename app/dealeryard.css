@@ -912,6 +912,42 @@ html[data-site="dealeryard"] .dy-stock-car h2 { margin: 0 0 7px; font-size: 18px
 .dy-save { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; margin-top: 24px; }
 .dy-save p { margin: 0; font-weight: 600; }
 
+/* ── Stock upload ───────────────────────────────────────────────────────── */
+
+.dy-import { max-width: 900px; }
+.dy-import .ca-card p[role] { margin: 16px 0 0; line-height: 1.5; }
+.dy-columns { margin-top: 22px; }
+.dy-columns summary { display: inline-block; padding: 6px 0; color: var(--accent); font-weight: 700; cursor: pointer; }
+.dy-columns dd span { color: var(--muted); font-weight: 400; }
+.dy-columns .dy-specs { grid-template-columns: 1fr; }
+.dy-columns .dy-specs div { justify-content: flex-start; }
+.dy-columns .dy-specs dt { flex: 0 0 130px; }
+.dy-columns .dy-specs dd { text-align: left; }
+.dy-import-head { margin: 36px 0 18px; }
+.dy-import-head h2 { margin: 0 0 6px; font-size: 28px; }
+.dy-import-head p { margin: 0; color: var(--muted); line-height: 1.5; overflow-wrap: anywhere; }
+.dy-import-head .dy-notice { margin-top: 14px; color: var(--text); }
+.dy-import-list { margin: 0; padding: 0; border-top: 2px solid var(--tarmac); list-style: none; }
+.dy-import-list > li { padding: 16px 4px; border-bottom: 1px solid var(--line); }
+html[data-site="dealeryard"] .dy-import-list > li.is-skipped h3 { color: var(--muted); font-weight: 500; }
+.dy-import-car { display: grid; grid-template-columns: minmax(0, 1fr) auto 104px; gap: 16px; align-items: center; }
+html[data-site="dealeryard"] .dy-import-car h3 { margin: 0 0 7px; font-size: 18px; }
+.dy-import-car p { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 14px; margin: 0; color: var(--muted); font-size: 14px; }
+.dy-import-car button { min-height: 40px; padding: 0 12px; border: 1.5px solid var(--field-border); border-radius: 8px; background: #fff; color: var(--text); font: inherit; font-size: 15px; font-weight: 600; cursor: pointer; }
+.dy-import-list .ca-grid { margin-top: 16px; }
+.dy-import-list .ca-field--wide { grid-column: 1 / -1; }
+.dy-import-go { margin-top: 28px; padding: 24px; border-radius: 12px; background: var(--tint); }
+.dy-import-go label { display: flex; gap: 12px; margin-bottom: 18px; line-height: 1.5; cursor: pointer; }
+.dy-import-go label input { flex: none; margin-top: 2px; }
+.dy-import-go p { margin: 14px 0 0; }
+@media (max-width: 760px) {
+  .dy-columns .dy-specs div { display: block; }
+  .dy-columns .dy-specs dd { margin-top: 3px; }
+  .dy-import-car { grid-template-columns: minmax(0, 1fr) auto; gap: 12px; }
+  .dy-import-car button { justify-self: start; }
+  .dy-import-go .mk-btn { width: 100%; }
+}
+
 /* ── Browse ─────────────────────────────────────────────────────────────── */
 
 .dy-search-head form { display: grid; grid-template-columns: minmax(0, 1fr) 170px auto; gap: 14px; align-items: end; max-width: 820px; margin-top: 26px; }

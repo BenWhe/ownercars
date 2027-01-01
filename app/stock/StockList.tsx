@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useMemo, useState } from "react";
+import { CSV_UPLOAD_OPEN } from "@/lib/dealers/rules";
 import type { StockCar } from "@/lib/stock/list";
 import { ACTION_FROM, displayReg, type StockAction } from "@/lib/stock/rules";
 
@@ -16,7 +17,7 @@ const cars = (n: number) => `${n} ${n === 1 ? "car" : "cars"}`;
 
 export default function StockList({ initial, show }: { initial: StockCar[]; show?: string }) {
   const [stock, setStock] = useState(initial);
-  const [tab, setTab] = useState(show === "confirm" && initial.some((c) => c.needsConfirming) ? "confirm" : "unsold");
+  const [tab, setTab] = useState(show === "confirm" && initial.some((c) => c.needsConfirming) ? "confirm" : show === "draft" ? "draft" : "unsold");
   const [search, setSearch] = useState("");
   const [chosen, setChosen] = useState<Set<string>>(new Set());
   const [askDelete, setAskDelete] = useState(false);
@@ -87,7 +88,10 @@ export default function StockList({ initial, show }: { initial: StockCar[]; show
       <div className="dy-empty">
         <h2>Add your first car</h2>
         <p>Enter its registration and we&apos;ll fill in what we can. Nothing goes live until you publish it.</p>
-        <Link className="mk-btn mk-btn-primary" href="/stock/add">Add a car</Link>
+        <div className="dy-actions">
+          <Link className="mk-btn mk-btn-primary" href="/stock/add">Add a car</Link>
+          {CSV_UPLOAD_OPEN && <Link className="mk-btn mk-btn-secondary" href="/stock/import">Upload a stock list</Link>}
+        </div>
       </div>
     );
   }
