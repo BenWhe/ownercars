@@ -37,7 +37,20 @@ export const FIELDS: Field[] = [
 ];
 
 /** Adds a car (no id) or edits one. The same rules run here and on the server. */
-export default function CarForm({ id, initial }: { id?: string; initial?: CarInput }) {
+export default function CarForm({
+  id,
+  initial,
+  live = false,
+  hasPhotos = false,
+  onPublish,
+}: {
+  id?: string;
+  initial?: CarInput;
+  live?: boolean;
+  hasPhotos?: boolean;
+  /** Puts the saved car live. */
+  onPublish?: () => Promise<void>;
+}) {
   const router = useRouter();
   const form = useRef<HTMLFormElement>(null);
   const [car, setCar] = useState<CarInput>(initial ?? EMPTY);
@@ -105,8 +118,9 @@ export default function CarForm({ id, initial }: { id?: string; initial?: CarInp
     if (first) document.getElementById(`car-${first}`)?.focus();
   }
 
-  async function save(e: FormEvent) {
-    e.preventDefault();
+  // Enter in a box saves; only the Publish button publishes.
+  async function save(e?: FormEvent, thenPublish = false) {
+    e?.preventDefault();
     const checked = validateCar(car, new Date().getFullYear());
     if (!checked.ok) return showErrors(checked.errors);
     setBusy("save");
@@ -120,7 +134,8 @@ export default function CarForm({ id, initial }: { id?: string; initial?: CarInp
       const result = await res.json();
       if (res.ok) {
         if (!id) return router.push(`/stock/${result.id}`);
-        setNotice({ text: "Changes saved." });
+        if (thenPublish) await onPublish?.();
+        else setNotice({ text: live ? "Advert updated." : "Draft saved. It isn't on sale yet." });
         router.refresh();
       } else {
         if (result.errors) showErrors(result.errors);
@@ -209,9 +224,15 @@ export default function CarForm({ id, initial }: { id?: string; initial?: CarInp
           </section>
 
           <div className="dy-save">
-            <button className="mk-btn mk-btn-primary" disabled={!!busy}>
-              {busy === "save" ? "Saving…" : id ? "Save changes" : "Save and add photos"}
+            {id && !live && (
+              <button type="button" className="mk-btn mk-btn-primary" disabled={!!busy || !hasPhotos} onClick={() => save(undefined, true)}>
+                {busy === "save" ? "Working…" : "Publish"}
+              </button>
+            )}
+            <button className={`mk-btn mk-btn-${id && !live ? "secondary" : "primary"}`} disabled={!!busy}>
+              {!id ? (busy === "save" ? "Saving…" : "Next: add photos") : live ? "Save changes" : "Save draft"}
             </button>
+            {id && !live && !hasPhotos && <p>Add at least one photo to publish.</p>}
             <p className={notice?.bad ? "is-bad" : undefined} role="status" hidden={!notice}>{notice?.text}</p>
           </div>
         </form>
