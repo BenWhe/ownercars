@@ -10,7 +10,10 @@ import { pageMetadata } from "@/lib/seo/site";
 import { advertSchema, JsonLd } from "@/lib/seo/jsonld";
 import { formatMileage, formatPrice, readableValue, vehicleName } from "@/lib/seo/vehicle";
 
-type Props = { params: Promise<{ id: string }> };
+type Props = {
+  params: Promise<{ id: string }>;
+  searchParams: Promise<Record<string, string | string[] | undefined>>;
+};
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { id } = await params;
@@ -63,7 +66,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 // Rendered per request (it reads the session cookie for the owner check), so
 // an advert that is edited, paused or marked sold is reflected immediately and
 // no cache revalidation is needed.
-export default async function AdvertPage({ params }: Props) {
+export default async function AdvertPage({ params, searchParams }: Props) {
   const { id } = await params;
   const ad = await getPublicAdvert(id);
 
@@ -80,7 +83,13 @@ export default async function AdvertPage({ params }: Props) {
     return (
       <>
         <JsonLd data={advertSchema(ad)} />
-        <DyAdvert ad={ad} dealer={dealer} isOwner={isOwner} signedIn={!!user} />
+        <DyAdvert
+          ad={ad}
+          dealer={dealer}
+          isOwner={isOwner}
+          signedIn={!!user}
+          justConfirmed={!!user && (await searchParams).confirmed === "1"}
+        />
       </>
     );
   }

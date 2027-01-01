@@ -59,7 +59,7 @@ export default function LoginPage() {
     await fetch("/api/dealer/resend-confirmation", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ email, password }),
+      body: JSON.stringify({ email, password, next: nextPath }),
     }).catch(() => null);
   }
 
@@ -163,6 +163,15 @@ export default function LoginPage() {
         <div className="auth-divider">
           <span>{BRAND.login.newHere}</span>
         </div>
+
+        {BRAND.login.buyerLabel && (
+          <a
+            className="auth-secondary-link dy-buyer-link"
+            href={nextPath ? `/create-buyer-account?next=${encodeURIComponent(nextPath)}` : "/create-buyer-account"}
+          >
+            {BRAND.login.buyerLabel}
+          </a>
+        )}
 
         <a
           className="auth-secondary-link"

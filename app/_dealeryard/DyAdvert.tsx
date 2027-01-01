@@ -1,6 +1,6 @@
 import type { PublicAdvert } from "@/lib/adverts/publicAdvert";
 import type { AdvertDealer } from "@/lib/stock/advertDealer";
-import { formatUkPhone } from "@/lib/dealers/rules";
+import { BUYER_ACCOUNTS_OPEN, formatUkPhone } from "@/lib/dealers/rules";
 import { SITE } from "@/lib/site/config";
 import { formatMake, formatModel } from "@/lib/seo/vehicle";
 import Link from "next/link";
@@ -17,11 +17,13 @@ export default function DyAdvert({
   dealer,
   isOwner,
   signedIn,
+  justConfirmed,
 }: {
   ad: PublicAdvert;
   dealer: AdvertDealer;
   isOwner: boolean;
   signedIn: boolean;
+  justConfirmed: boolean;
 }) {
   const title = [ad.year, formatMake(ad.make), formatModel(ad.model)].filter(Boolean).join(" ") || ad.title || "Car";
   const price = `£${Number(ad.price).toLocaleString("en-GB")}`;
@@ -79,7 +81,9 @@ export default function DyAdvert({
         {isOwner ? (
           <p><a href={`/stock/${ad.id}`}>Edit this car</a></p>
         ) : (
-          signedIn && <DyMessageForm advertId={ad.id} dealer={dealer.tradingName} />
+          (signedIn || BUYER_ACCOUNTS_OPEN) && (
+            <DyMessageForm advertId={ad.id} dealer={dealer.tradingName} signedIn={signedIn} justConfirmed={justConfirmed} />
+          )
         )}
         <ShareAdvertButton advertId={ad.id} shareText={`${title}, ${price} on ${SITE.name}`} />
       </aside>

@@ -6,7 +6,7 @@
 // OwnerCars site is unchanged.
 
 import { LAUNCH_FREE_LISTING } from "@/lib/payments/config";
-import { DEALER_STOCK_OPEN } from "@/lib/dealers/rules";
+import { BUYER_ACCOUNTS_OPEN, DEALER_STOCK_OPEN } from "@/lib/dealers/rules";
 import { SITE_ID, type SiteId } from "@/lib/site/config";
 
 export type NavLink = { href: string; label: string };
@@ -39,7 +39,7 @@ export type Brand = {
   /** Browser tab title of the sign-up page. */
   signupTitle: string;
   /** Sign-in page wording. */
-  login: { heading: string; sub: string; newHere: string; createLabel: string };
+  login: { heading: string; sub: string; newHere: string; createLabel: string; /** DealerYard: a second sign-up, for buyers. */ buyerLabel?: string };
 };
 
 // The operating company is the same for both sites.
@@ -209,7 +209,11 @@ const BRANDS: Record<SiteId, Brand> = {
       },
       {
         heading: "Buyers",
-        links: [...BROWSE_LINK, { href: "/checked-dealers", label: "What “checked” means" }],
+        links: [
+          ...BROWSE_LINK,
+          ...(BUYER_ACCOUNTS_OPEN ? [{ href: "/create-buyer-account", label: "Create a buyer account" }] : []),
+          { href: "/checked-dealers", label: "What “checked” means" },
+        ],
       },
       {
         heading: "Company",
@@ -228,8 +232,9 @@ const BRANDS: Record<SiteId, Brand> = {
     signupLabel: null,
     signupTitle: "Register your dealership",
     login: {
-      heading: "Dealer sign in",
-      sub: "Sign in to your DealerYard dealer account.",
+      heading: "Sign in",
+      sub: "For dealers and buyers. An OwnerCars account works here too.",
+      buyerLabel: BUYER_ACCOUNTS_OPEN ? "Create a buyer account" : undefined,
       newHere: "New to DealerYard?",
       createLabel: "Register your dealership",
     },
@@ -255,7 +260,7 @@ export const SITE_ONLY_ROUTES: Record<SiteId, string[]> = {
     "/payment-success",
     "/payment-cancelled",
   ],
-  dealeryard: ["/checked-dealers", "/dealer", "/stock"],
+  dealeryard: ["/checked-dealers", "/create-buyer-account", "/dealer", "/stock"],
 };
 
 /**

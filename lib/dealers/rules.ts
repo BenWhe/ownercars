@@ -246,6 +246,6 @@ export const CSV_UPLOAD_OPEN = false;
 
 /**
  * Whether buyers can create an account on DealerYard, which they need to send
- * a message (DY-06). Until then they phone, or use the dealer's website.
+ * a message. Turning it off closes sign-up and takes the offer off the site.
  */
-export const BUYER_ACCOUNTS_OPEN = false;
+export const BUYER_ACCOUNTS_OPEN = true;

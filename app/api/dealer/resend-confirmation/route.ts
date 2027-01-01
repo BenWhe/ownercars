@@ -1,12 +1,13 @@
 import { NextRequest, NextResponse } from "next/server";
 import { createClient } from "@supabase/supabase-js";
 import { createAdminClient } from "@/lib/messages/send";
+import { safeNextPath } from "@/lib/auth/routes";
 import { SITE_ID } from "@/lib/site/config";
-import { dealerConfirmLink, sendDealerConfirmEmail } from "@/lib/dealers/emails";
+import { dealerYardConfirmLink, sendBuyerConfirmEmail, sendDealerConfirmEmail } from "@/lib/dealers/emails";
 
-// POST /api/dealer/resend-confirmation { email, password } (DealerYard only)
+// POST /api/dealer/resend-confirmation { email, password, next } (DealerYard only)
 //
-// For a dealer who tries to sign in before confirming their email. The
+// For a dealer or buyer who tries to sign in before confirming their email. The
 // password is checked first (Supabase answers "email not confirmed" only when
 // it's right), so this can't be used to find out which emails have accounts
 // or to send email to someone else. Always answers the same way.
@@ -20,10 +21,12 @@ export async function POST(req: NextRequest) {
 
   let email = "";
   let password = "";
+  let next: string | null = null;
   try {
     const body = await req.json();
     email = typeof body.email === "string" ? body.email.trim().toLowerCase() : "";
     password = typeof body.password === "string" ? body.password : "";
+    next = safeNextPath(typeof body.next === "string" ? body.next : null);
   } catch {
     return done;
   }
@@ -56,7 +59,6 @@ export async function POST(req: NextRequest) {
     .select("user_id")
     .eq("user_id", link.user.id)
     .maybeSingle();
-  if (!dealer) return done;
 
   const firstName =
     (link.user.user_metadata?.first_name as string | undefined) ??
@@ -64,10 +66,12 @@ export async function POST(req: NextRequest) {
     "";
 
   try {
-    await sendDealerConfirmEmail(email, firstName || "there", dealerConfirmLink(link.properties.hashed_token, "magiclink"));
+    const hash = link.properties.hashed_token;
+    if (dealer) await sendDealerConfirmEmail(email, firstName || "there", dealerYardConfirmLink(hash, "magiclink", "/dealer"));
+    else await sendBuyerConfirmEmail(email, firstName || "there", dealerYardConfirmLink(hash, "magiclink", next ?? "/browse"));
     lastSent.set(email, Date.now());
   } catch (err) {
-    console.error("Dealer resend-confirmation email failed:", err);
+    console.error("Resending a confirmation email failed:", err);
   }
   return done;
 }

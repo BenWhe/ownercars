@@ -16,8 +16,12 @@ export function isProtectedPath(pathname: string) {
   );
 }
 
+/**
+ * A path on this site, or null. Browsers read "/\evil.com" as "//evil.com"
+ * and ignore tabs and line breaks, so anything containing those is refused.
+ */
 export function safeNextPath(next: string | null) {
-  return next?.startsWith("/") && !next.startsWith("//") ? next : null;
+  return next?.startsWith("/") && !next.startsWith("//") && !/[\\\u0000-\u001f]/.test(next) ? next : null;
 }
 
 export function loginPathFor(pathname: string, reason = "session_expired") {

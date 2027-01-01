@@ -84,22 +84,24 @@ export default async function DealerHomePage({
 
   if (!dealer) {
     return (
-      <main className="auth-page">
-        <section className="auth-card">
-          <p className="eyebrow">{SITE.name}</p>
-          <h1>This isn&apos;t a dealer account</h1>
-          <p className="auth-sub">
-            You&apos;re signed in as {user.email}, which isn&apos;t registered as a dealer.
-            DealerYard is for businesses only. To list stock, register your dealership with a
-            different email address.
-          </p>
-          <a className="auth-secondary-link" href="/create-account">
-            Register your dealership
-          </a>
-          <p className="auth-sub" style={{ marginTop: "16px" }}>
-            Questions? Email <a href={`mailto:${SITE.contactEmail}`}>{SITE.contactEmail}</a>.
-          </p>
-        </section>
+      <main>
+        <PageHeader title="Your account" action={<Link className="mk-btn mk-btn-primary" href="/browse">Browse cars</Link>}>
+          <p>You&apos;re signed in as {user.email}.</p>
+        </PageHeader>
+        <div className="mk-container dy-page">
+          <section>
+            <h2>Buying</h2>
+            <p>
+              Dealers&apos; replies are in <Link href="/messages">your messages</Link>, and we email you when one
+              arrives. You can change your name and postcode on your <Link href="/account">account page</Link>.
+            </p>
+            <h2>Selling as a dealer?</h2>
+            <p>
+              This account isn&apos;t registered as a dealer. To list stock, log out and{" "}
+              <Link href="/create-account">register your dealership</Link> with a different email address.
+            </p>
+          </section>
+        </div>
       </main>
     );
   }
