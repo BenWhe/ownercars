@@ -29,6 +29,9 @@ function looksLikeJunk(part: string): boolean {
 
 export type NameProblem = "missing" | "invalid_characters" | "too_short" | "suspect";
 
+/** Whether one name, a first name or a surname, uses only the characters names have. */
+export const hasNameCharacters = (part: string) => NAME_PART.test(part.trim());
+
 /** "missing"/"invalid_characters"/"too_short" must be fixed; "suspect" is held for review. */
 export function checkName(first: string, last: string): NameProblem | null {
   const f = first.trim();

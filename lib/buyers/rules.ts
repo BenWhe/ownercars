@@ -1,4 +1,4 @@
-import { checkName, NAME_PROBLEM_MESSAGES } from "@/lib/security/identityChecks";
+import { hasNameCharacters } from "@/lib/security/identityChecks";
 import { MIN_PASSWORD_LENGTH } from "@/lib/dealers/rules";
 
 // What a buyer gives to open a DealerYard account. Used by the form and the
@@ -21,8 +21,16 @@ export function validateBuyerSignup(
   const password = typeof input.password === "string" ? input.password : "";
 
   // A name that only looks made up is allowed; its first message is held for review.
-  const name = checkName(firstName, lastName);
-  if (name && name !== "suspect") errors[firstName.length < 2 ? "firstName" : "lastName"] = NAME_PROBLEM_MESSAGES[name];
+  const nameError = (name: string, what: string) => {
+    if (!name) return `Please enter your ${what}.`;
+    if (name.length < 2) return `Please enter your full ${what}.`;
+    if (name.length > 40) return `Please shorten your ${what}.`;
+    return hasNameCharacters(name) ? undefined : `Your ${what} can only contain letters, spaces, hyphens and apostrophes.`;
+  };
+  const first = nameError(firstName, "first name");
+  const last = nameError(lastName, "surname");
+  if (first) errors.firstName = first;
+  if (last) errors.lastName = last;
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) errors.email = "Please enter a valid email address.";
   if (!/^[A-Z]{1,2}\d[A-Z\d]? ?\d[A-Z]{2}$/.test(postcode)) errors.postcode = "Please enter a full UK postcode.";
   if (password.length < MIN_PASSWORD_LENGTH) errors.password = `Please choose a password of at least ${MIN_PASSWORD_LENGTH} characters.`;
