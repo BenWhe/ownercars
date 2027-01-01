@@ -61,6 +61,7 @@ export default function DealerSignup() {
   async function submit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
     setMessage("");
+    setErrors({});
 
     const details = { ...form, password: password.current?.value ?? "" };
     const local = validateDealerSignup(details);

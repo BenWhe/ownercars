@@ -30,7 +30,10 @@ export default function BuyerSignup({ next, about }: { next: string | null; abou
   const password = useRef<HTMLInputElement>(null);
   // Returns the same object when there's nothing to clear, so typing a
   // password doesn't re-render the form.
-  const clearPasswordError = useCallback(() => setErrors((x) => (x.password ? { ...x, password: undefined } : x)), []);
+  const clearPasswordError = useCallback(() => {
+    setErrors((x) => (x.password ? { ...x, password: undefined } : x));
+    setMessage("");
+  }, []);
   const signIn = next ? `/login?next=${encodeURIComponent(next)}` : "/login";
 
   function show(found: BuyerErrors & { message?: string }) {
@@ -44,6 +47,7 @@ export default function BuyerSignup({ next, about }: { next: string | null; abou
   async function submit(e: FormEvent) {
     e.preventDefault();
     setMessage("");
+    setErrors({});
     const details = { ...form, password: password.current?.value ?? "" };
     const local = validateBuyerSignup(details);
     if (!local.ok) return show(local.errors);
@@ -101,6 +105,7 @@ export default function BuyerSignup({ next, about }: { next: string | null; abou
         onChange={(e) => {
           setForm((f) => ({ ...f, [name]: e.target.value }));
           setErrors((x) => ({ ...x, [name]: undefined }));
+          setMessage("");
         }}
         {...extra}
       />
@@ -133,6 +138,7 @@ export default function BuyerSignup({ next, about }: { next: string | null; abou
                   setNote(e.target.value);
                   keepDraft(about.advertId, e.target.value);
                   setErrors((x) => ({ ...x, message: undefined }));
+                  setMessage("");
                 }}
               />
               {errors.message && <p className="field-error" id="buyer-message-error">{errors.message}</p>}
@@ -154,11 +160,11 @@ export default function BuyerSignup({ next, about }: { next: string | null; abou
             </label>
           </div>
 
+          {message && <p className="auth-message" role="alert">{message}</p>}
           <button type="submit" disabled={busy}>{busy ? "Creating your account…" : about && note.trim() ? "Create account and send" : "Create account"}</button>
           <p className="auth-legal-notice">
             By creating an account you agree to our <a href="/terms">Terms of Service</a> and <a href="/privacy">Privacy Policy</a>.
           </p>
-          {message && <p className="auth-message" role="alert">{message}</p>}
         </form>
         <div className="auth-divider"><span>Already have an account?</span></div>
         <Link className="auth-secondary-link" href={signIn}>Sign in</Link>
