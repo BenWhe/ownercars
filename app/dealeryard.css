@@ -1149,7 +1149,7 @@ body:has(.dy-fc) > :is(.site-header, .mk-footer) { display: none; }
 .dy-fc-head nav a { padding: 10px 0; font-weight: 600; white-space: nowrap; }
 .dy-fc-head .mk-btn { white-space: nowrap; }
 .dy-fc-hero { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); background: var(--fc); color: #fff; }
-.dy-fc-hero > div { align-self: center; padding: 48px 40px 48px max(88px, calc((100vw - 1104px) / 2)); }
+.dy-fc-hero > div { align-self: center; padding: 48px 40px 48px max(48px, calc((100vw - 1104px) / 2)); }
 .dy-fc-hero p { margin: 0 0 12px; font-size: 17px; }
 html[data-site="dealeryard"] .dy-fc-hero h1 { margin: 0 0 16px; color: #fff; font-size: clamp(34px, 4.2vw, 58px); line-height: 1.04; overflow-wrap: anywhere; }
 .dy-fc-hero .dy-fc-price { margin-bottom: 26px; font-size: 28px; font-weight: 700; }
@@ -1231,9 +1231,6 @@ html[data-site="dealeryard"] .dy-fc-hero h1 { margin: 0 0 16px; color: #fff; fon
 .dy-results-table tbody th span { color: var(--muted); font-size: 14px; font-weight: 500; }
 .dy-results-note { max-width: 68ch; margin-top: 24px; color: var(--muted); font-size: 15px; line-height: 1.55; }
 
-@media (min-width: 761px) and (max-width: 1100px) {
-  .dy-fc-hero > div { padding-left: 24px; }
-}
 @media (max-width: 760px) {
   .dy-fc-head > div { gap: 14px; min-height: 68px; }
   .dy-fc-head nav { display: none; }

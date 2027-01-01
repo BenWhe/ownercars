@@ -35,7 +35,10 @@ export type Forecourt = ForecourtSettings & {
 
 /** The dealer's page settings, set up with an address of their own the first time. */
 export async function ensureForecourt(admin: SupabaseClient, userId: string, tradingName: string): Promise<ForecourtSettings | null> {
-  const mine = () => admin.from("dealer_forecourts").select(SETTINGS).eq("user_id", userId).maybeSingle();
+  // The signal stops React reusing an earlier answer: within one page render it
+  // remembers repeated reads, so a page just set up would still look missing.
+  const mine = () =>
+    admin.from("dealer_forecourts").select(SETTINGS).eq("user_id", userId).abortSignal(new AbortController().signal).maybeSingle();
   const first = await mine();
   if (first.data) return first.data;
   if (first.error) {
