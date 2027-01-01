@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { nextConfirmationDueDate } from "@/lib/adverts/lifecycle";
+import { ensureForecourt } from "@/lib/forecourt/load";
 import { SITE, SITE_ID } from "@/lib/site/config";
 import { sendStockPublishedNotice } from "@/lib/stock/emails";
 import { listStock } from "@/lib/stock/list";
@@ -32,7 +33,7 @@ export async function POST(req: NextRequest) {
   }
   const action = body?.action;
   const ids = Array.isArray(body?.ids) ? [...new Set(body.ids.filter((v): v is string => typeof v === "string" && UUID.test(v)))] : [];
-  if (!isStockAction(action) || !ids.length || ids.length > 250) {
+  if (!isStockAction(action) || !ids.length || ids.length > 300) {
     return NextResponse.json({ error: "Choose at least one car." }, { status: 400 });
   }
 
@@ -108,7 +109,10 @@ export async function POST(req: NextRequest) {
       const isNew = new Set((found ?? []).filter((c) => !c.published_at).map((c) => c.id));
       ok = await change(apply.filter((id) => isNew.has(id)), { ...live, published_at: nowIso });
       ok = (await change(apply.filter((id) => !isNew.has(id)), live)) && ok;
-      if (done) await sendStockPublishedNotice(dealer.trading_name, done);
+      if (done) {
+        await ensureForecourt(admin, user.id, dealer.trading_name);
+        await sendStockPublishedNotice(dealer.trading_name, done);
+      }
     } else if (action === "pause") {
       ok = await change(apply, { ...NOT_ASKED, status: "paused", paused_at: nowIso });
     } else if (action === "sold") {

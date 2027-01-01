@@ -6,11 +6,11 @@ export const MAX_PHOTOS = 10;
 
 /**
  * Cars one dealer can have live at once while listing is free. Enforced
- * quietly (Ben, 28 Dec 2026): not advertised, only explained if it's reached.
+ * quietly (Ben, 28 Dec 2026; raised from 50, 1 Jan 2027): not advertised, only explained if it's reached.
  */
-export const LIVE_CAP = 50;
+export const LIVE_CAP = 150;
 /** Everything a dealer has added and not sold, live or not. Stops runaway use. */
-export const UNSOLD_CAP = 200;
+export const UNSOLD_CAP = 300;
 
 export const FUELS = ["Petrol", "Diesel", "Electric", "Hybrid"] as const;
 export const GEARBOXES = ["Manual", "Automatic", "Semi-automatic"] as const;

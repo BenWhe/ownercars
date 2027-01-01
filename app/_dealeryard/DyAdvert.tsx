@@ -4,8 +4,11 @@ import { BUYER_ACCOUNTS_OPEN, formatUkPhone } from "@/lib/dealers/rules";
 import { SITE } from "@/lib/site/config";
 import { formatMake, formatModel } from "@/lib/seo/vehicle";
 import Link from "next/link";
+import { Suspense } from "react";
 import ShareAdvertButton from "@/app/components/ShareAdvertButton";
 import { DyGallery, DyMessageForm } from "./DyAdvertParts";
+import { CallLink, CountView } from "./DyCount";
+import DyMot from "./DyMot";
 
 // A dealer's car. The dealer's name, address and phone number sit beside the
 // price: a buyer must be able to see they're dealing with a business.
@@ -45,6 +48,7 @@ export default function DyAdvert({
 
   return (
     <main className="mk-container dy-advert">
+      <CountView id={ad.id} />
       <div className="dy-advert-main">
         <DyGallery photos={ad.advert_photos.map((p) => p.image_url).filter((u): u is string => !!u)} title={title} />
         <section>
@@ -62,6 +66,9 @@ export default function DyAdvert({
           <h2>Description</h2>
           <p className="dy-advert-text">{ad.description}</p>
         </section>
+        <Suspense fallback={null}>
+          <DyMot advertId={ad.id} />
+        </Suspense>
       </div>
 
       <aside className="dy-advert-side">
@@ -72,12 +79,12 @@ export default function DyAdvert({
           <h2>{dealer.tradingName}</h2>
           <p>{dealer.address}</p>
           {dealer.phone && (
-            <a className="mk-btn mk-btn-primary" href={`tel:${dealer.phone}`}>Call {formatUkPhone(dealer.phone)}</a>
+            <CallLink id={ad.id} phone={dealer.phone} className="mk-btn mk-btn-primary">Call {formatUkPhone(dealer.phone)}</CallLink>
           )}
           {dealer.website && (
             <p><a href={dealer.website} target="_blank" rel="noopener noreferrer nofollow">{website}</a></p>
           )}
-          <p><Link href={`/browse?q=${encodeURIComponent(dealer.tradingName)}`}>See this dealer&apos;s cars</Link></p>
+          <p><Link href={dealer.page ?? `/browse?q=${encodeURIComponent(dealer.tradingName)}`}>See this dealer&apos;s cars</Link></p>
           {dealer.company && <p className="dy-small">{dealer.company}</p>}
         </div>
         {isOwner ? (

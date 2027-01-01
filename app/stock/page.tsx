@@ -25,6 +25,8 @@ export default async function StockPage({ searchParams }: { searchParams: Promis
             <>
               <Link className="mk-btn mk-btn-primary" href="/stock/add">Add a car</Link>
               {CSV_UPLOAD_OPEN && <Link className="mk-btn dy-btn-outline" href="/stock/import">Upload a stock list</Link>}
+              <Link className="mk-btn dy-btn-outline" href="/dealer/forecourt">Your page</Link>
+              <Link className="mk-btn dy-btn-outline" href="/stock/results">Your results</Link>
             </>
           ) : undefined
         }

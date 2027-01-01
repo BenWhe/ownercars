@@ -7,6 +7,7 @@ import {
 } from "@/lib/adverts/lifecycle";
 import { sendReconfirmationEmail } from "@/lib/email/reconfirmation";
 import { SITE, SITE_ID } from "@/lib/site/config";
+import { sendMonthlyResults } from "@/lib/forecourt/results";
 import { runStockChecks } from "@/lib/stock/availability";
 
 function cronAuthorised(req: Request) {
@@ -43,7 +44,9 @@ export async function GET(req: Request) {
   const supabaseAdmin = createClient(supabaseUrl, serviceRoleKey);
   if (SITE.sellerType === "trade") {
     const stock = await runStockChecks(supabaseAdmin);
-    return NextResponse.json(stock, { status: stock.errors.length ? 207 : 200 });
+    const monthly = await sendMonthlyResults(supabaseAdmin);
+    const errors = [...stock.errors, ...monthly.errors];
+    return NextResponse.json({ ...stock, ...monthly, errors }, { status: errors.length ? 207 : 200 });
   }
 
   const now = new Date();

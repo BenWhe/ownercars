@@ -1,6 +1,7 @@
 import "server-only";
 
 import { createAdminClient } from "@/lib/messages/send";
+import { forecourtPath } from "@/lib/forecourt/load";
 import { SITE_ID } from "@/lib/site/config";
 
 export type AdvertDealer = {
@@ -10,6 +11,8 @@ export type AdvertDealer = {
   address: string;
   phone: string | null;
   website: string | null;
+  /** Their own page, if it's set up. */
+  page: string | null;
 };
 
 /**
@@ -42,5 +45,6 @@ export async function getAdvertDealer(advertId: string): Promise<AdvertDealer | 
     address: [d.address_line1, d.address_line2, d.town, d.postcode].filter(Boolean).join(", "),
     phone: d.phone,
     website: d.website,
+    page: await forecourtPath(admin, advert.seller_id),
   };
 }

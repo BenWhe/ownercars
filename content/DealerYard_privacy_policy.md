@@ -25,11 +25,13 @@ We are registered with the UK Information Commissioner's Office (ICO) as a data 
 
 **Location information:** for buyers, the postcode you give, used to show the approximate distance to vehicles. We derive approximate coordinates from postcodes for this purpose.
 
-**Vehicle information:** details of the vehicles dealers list (make, model, year, mileage, price, photographs, description). If a dealer uses our registration lookup or CSV upload, we retrieve vehicle and MOT history data from the DVSA. Registration numbers are used to complete the advert and are not displayed publicly.
+**Vehicle information:** details of the vehicles dealers list (make, model, year, mileage, price, photographs, description). If a dealer uses our registration lookup or CSV upload, we retrieve vehicle and MOT history data from the DVSA. Registration numbers are used to complete the advert and are not displayed publicly. We show the car's MOT history on its advert.
 
 **Messages:** messages sent between buyers and dealers through the Service. To protect users from scams, messages are checked automatically when they are sent, and some (for example, a new account's first message) are held until our staff have reviewed them. Our staff read only messages that are held or reported.
 
 **Technical information:** your IP address, browser type and similar data, used for security, preventing abuse and rate-limiting. When you send a message, we record the IP address, the approximate location derived from it (town and country) and the browser or device used, so that we can detect and investigate fraud.
+
+**Advert statistics:** we count how many times each advert or dealer page is opened, and how often an advert's Call button is pressed, so dealers can see how their cars are doing. These are daily totals only; we don't record who looked.
 
 ## 3. How and why we use your data (legal bases)
 

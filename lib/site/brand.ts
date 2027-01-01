@@ -260,7 +260,7 @@ export const SITE_ONLY_ROUTES: Record<SiteId, string[]> = {
     "/payment-success",
     "/payment-cancelled",
   ],
-  dealeryard: ["/checked-dealers", "/create-buyer-account", "/dealer", "/stock"],
+  dealeryard: ["/checked-dealers", "/create-buyer-account", "/dealer", "/dealers", "/stock"],
 };
 
 /**

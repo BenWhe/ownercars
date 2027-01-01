@@ -128,6 +128,8 @@ export default async function DealerHomePage({
           {dealer.status === "approved" && DEALER_STOCK_OPEN && (
             <div className="dy-actions">
               <Link className="mk-btn mk-btn-primary" href="/stock">Go to your stock</Link>
+              <Link className="mk-btn mk-btn-secondary" href="/dealer/forecourt">Set up your page</Link>
+              <Link className="mk-btn mk-btn-secondary" href="/stock/results">See your results</Link>
             </div>
           )}
           {(dealer.status === "rejected" || dealer.status === "suspended") && (
