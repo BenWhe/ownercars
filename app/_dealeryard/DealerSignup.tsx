@@ -4,12 +4,12 @@
 // form creates the login and the business record; the server checks the
 // company with Companies House and emails a confirmation link.
 
-import { useState, type FormEvent } from "react";
+import { useCallback, useRef, useState, type FormEvent } from "react";
+import NewPassword from "./NewPassword";
 import { SITE } from "@/lib/site/config";
 import {
   BUSINESS_TYPES,
   DEALER_STOCK_OPEN,
-  MIN_PASSWORD_LENGTH,
   validateDealerSignup,
   type DealerSignupInput,
   type FieldErrors,
@@ -40,6 +40,11 @@ export default function DealerSignup() {
   const [busy, setBusy] = useState(false);
   const [sentTo, setSentTo] = useState<string | null>(null);
 
+  const password = useRef<HTMLInputElement>(null);
+  // Returns the same object when there's nothing to clear, so typing a
+  // password doesn't re-render the form.
+  const clearPasswordError = useCallback(() => setErrors((x) => (x.password ? { ...x, password: undefined } : x)), []);
+
   function set<K extends keyof DealerSignupInput>(key: K, value: string) {
     setForm((f) => ({ ...f, [key]: value }));
     setErrors((e) => ({ ...e, [key]: undefined }));
@@ -57,7 +62,8 @@ export default function DealerSignup() {
     e.preventDefault();
     setMessage("");
 
-    const local = validateDealerSignup(form);
+    const details = { ...form, password: password.current?.value ?? "" };
+    const local = validateDealerSignup(details);
     if (!local.ok) {
       setErrors(local.errors);
       setMessage("Please check the highlighted details.");
@@ -69,7 +75,7 @@ export default function DealerSignup() {
       const res = await fetch("/api/dealer/register", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ ...form, faxNumber: fax }),
+        body: JSON.stringify({ ...details, faxNumber: fax }),
       });
       const data = await res.json().catch(() => ({}));
       if (res.ok && data.ok) {
@@ -316,18 +322,7 @@ export default function DealerSignup() {
               {err("email")}
             </label>
 
-            <label>
-              Password
-              <input
-                type="password"
-                autoComplete="new-password"
-                placeholder={`At least ${MIN_PASSWORD_LENGTH} characters`}
-                value={form.password}
-                onChange={(e) => set("password", e.target.value)}
-                maxLength={72}
-              />
-              {err("password")}
-            </label>
+            <NewPassword id="dealer-password" error={errors.password} inputRef={password} onEdit={clearPasswordError} />
           </fieldset>
 
           {/* Hidden from people; bots fill it in. */}

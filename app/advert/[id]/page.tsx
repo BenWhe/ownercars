@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import AdvertClient from "./AdvertClient";
 import DyAdvert from "@/app/_dealeryard/DyAdvert";
+import { unsentMessage } from "@/lib/buyers/signupMessage";
 import { getAdvertDealer } from "@/lib/stock/advertDealer";
 import { getSignedInUser } from "@/lib/dealers/session";
 import { SITE } from "@/lib/site/config";
@@ -80,6 +81,7 @@ export default async function AdvertPage({ params, searchParams }: Props) {
     const dealer = await getAdvertDealer(id);
     if (!dealer) notFound();
     const user = await getSignedInUser();
+    const { confirmed } = await searchParams;
     return (
       <>
         <JsonLd data={advertSchema(ad)} />
@@ -88,7 +90,8 @@ export default async function AdvertPage({ params, searchParams }: Props) {
           dealer={dealer}
           isOwner={isOwner}
           signedIn={!!user}
-          justConfirmed={!!user && (await searchParams).confirmed === "1"}
+          justConfirmed={!!user && (confirmed === "1" || confirmed === "unsent")}
+          unsent={user && confirmed === "unsent" ? await unsentMessage(user.id, id) : ""}
         />
       </>
     );

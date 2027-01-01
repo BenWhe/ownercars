@@ -94,8 +94,10 @@ async function send(m: Message, opts: { replyTo?: string; from?: string } = {}):
  * that preview (VERCEL_BRANCH_URL is set by Vercel, not by visitors), so the
  * sign-up can be tested before release; everywhere else, the live site.
  */
-export function dealerYardConfirmLink(tokenHash: string, type: "signup" | "magiclink", next: string): string {
+export function dealerYardConfirmLink(tokenHash: string, type: "signup" | "magiclink", next: string, sendsMessage = false): string {
   const params = new URLSearchParams({ token_hash: tokenHash, type, next });
+  // Only changes the wording on the confirmation page.
+  if (sendsMessage) params.set("message", "1");
   const branchUrl = process.env.VERCEL_ENV === "preview" ? process.env.VERCEL_BRANCH_URL : undefined;
   const base = branchUrl ? `https://${branchUrl}` : DY.url;
   return `${base}/auth/confirm?${params.toString()}`;
@@ -117,13 +119,23 @@ export async function sendDealerConfirmEmail(to: string, firstName: string, link
   });
 }
 
-export async function sendBuyerConfirmEmail(to: string, firstName: string, link: string): Promise<void> {
+export async function sendBuyerConfirmEmail(
+  to: string,
+  firstName: string,
+  link: string,
+  /** The car and dealer, when confirming also sends the message they wrote. */
+  about?: { car: string; dealer: string } | null
+): Promise<void> {
   await send({
     to,
-    subject: "Confirm your email for DealerYard",
+    subject: about ? `Confirm your email to send your message about the ${about.car}` : "Confirm your email for DealerYard",
     greeting: `Hi ${firstName},`,
-    paragraphs: ["Please confirm your email address, then you can message dealers about their cars."],
-    button: { href: link, label: "Confirm email address" },
+    paragraphs: [
+      about
+        ? `Your message to ${about.dealer} about the ${about.car} is saved. Please confirm your email address and we'll send it.`
+        : "Please confirm your email address, then you can message dealers about their cars.",
+    ],
+    button: { href: link, label: about ? "Confirm and send my message" : "Confirm email address" },
     after: [
       "This link works once and expires in 24 hours. If you didn't create a DealerYard account, you can ignore this email.",
     ],

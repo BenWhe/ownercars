@@ -1,5 +1,6 @@
 import { notFound, redirect } from "next/navigation";
 import BuyerSignup from "@/app/_dealeryard/BuyerSignup";
+import { messageAbout } from "@/lib/buyers/signupMessage";
 import { safeNextPath } from "@/lib/auth/routes";
 import { getSignedInUser } from "@/lib/dealers/session";
 import { BUYER_ACCOUNTS_OPEN } from "@/lib/dealers/rules";
@@ -17,5 +18,5 @@ export default async function CreateBuyerAccountPage({
   const { next } = await searchParams;
   const path = safeNextPath(typeof next === "string" ? next : null);
   if (await getSignedInUser()) redirect(path ?? "/browse");
-  return <BuyerSignup next={path} />;
+  return <BuyerSignup next={path} about={await messageAbout(path)} />;
 }

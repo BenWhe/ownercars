@@ -6,6 +6,12 @@ import DySearch from "./DySearch";
 
 export async function DyBrowse({ params }: { params: Record<string, string | string[] | undefined> }) {
   const { search, page } = readSearch(params);
+  // Sent here when the car a new buyer wrote about has gone (lib/buyers/signupMessage.ts).
+  const gone = params.car === "gone" && (
+    <p className="dy-confirmed mk-container" role="status">
+      Your email is confirmed, but that car is no longer for sale, so we haven&apos;t sent your message.
+    </p>
+  );
   const found = await browseCars(search, page);
 
   if (!found) {
@@ -24,6 +30,7 @@ export async function DyBrowse({ params }: { params: Record<string, string | str
     return (
       <main>
         <PageHeader title="Used cars from checked dealers" />
+        {gone}
         <div className="mk-container dy-browse-none">
           <h2>The first cars are on their way</h2>
           <p>DealerYard is new, and we check every dealer before their cars go live. Please look again soon.</p>
@@ -39,6 +46,7 @@ export async function DyBrowse({ params }: { params: Record<string, string | str
 
   return (
     <main>
+      {gone}
       <DySearch
         search={search}
         makes={found.makes}

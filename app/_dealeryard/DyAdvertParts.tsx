@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useState, type FormEvent } from "react";
+import { keepDraft, readDraft } from "@/lib/buyers/draft";
 
 export function DyGallery({ photos, title }: { photos: string[]; title: string }) {
   const [shown, setShown] = useState(0);
@@ -34,43 +35,29 @@ export function DyGallery({ photos, title }: { photos: string[]; title: string }
   );
 }
 
-// What the buyer has written is kept in their browser while they sign up or
-// sign in, so they don't have to write it twice.
-const draftKey = (advertId: string) => `dealeryard-draft-${advertId}`;
-function keepDraft(advertId: string, text: string) {
-  try {
-    if (text.trim()) localStorage.setItem(draftKey(advertId), text);
-    else localStorage.removeItem(draftKey(advertId));
-  } catch {
-    // Storage can be switched off; the message just isn't kept.
-  }
-}
-
 export function DyMessageForm({
   advertId,
   dealer,
   signedIn,
   justConfirmed,
+  unsent,
 }: {
   advertId: string;
   dealer: string;
   signedIn: boolean;
   justConfirmed: boolean;
+  /** A message saved at sign-up that couldn't be sent. */
+  unsent: string;
 }) {
   const router = useRouter();
-  const [text, setText] = useState("");
+  const [text, setText] = useState(unsent);
   const [notice, setNotice] = useState<{ text: string; account?: boolean } | null>(null);
   const [busy, setBusy] = useState(false);
   const back = encodeURIComponent(`/advert/${advertId}#message`);
 
   useEffect(() => {
     const timer = window.setTimeout(() => {
-      try {
-        const kept = localStorage.getItem(draftKey(advertId));
-        if (kept) setText((now) => now || kept);
-      } catch {
-        // No storage, no draft.
-      }
+      setText((now) => now || readDraft(advertId));
     }, 0);
     return () => window.clearTimeout(timer);
   }, [advertId]);
@@ -78,9 +65,20 @@ export function DyMessageForm({
   async function send(e: FormEvent) {
     e.preventDefault();
     if (!text.trim()) return setNotice({ text: "Write a message first." });
-    if (!signedIn) return router.push(`/create-buyer-account?next=${back}`);
     setBusy(true);
     setNotice(null);
+    if (!signedIn) {
+      // Say so now if it can't be sent, not after they've filled in the form.
+      const check = await fetch("/api/buyer/check-message", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ body: text }),
+      }).catch(() => null);
+      const problem = check?.status === 422 ? (await check.json()).error : null;
+      if (!problem) return router.push(`/create-buyer-account?next=${back}`);
+      setNotice({ text: problem });
+      return setBusy(false);
+    }
     try {
       const res = await fetch("/api/messages", {
         method: "POST",
@@ -105,7 +103,13 @@ export function DyMessageForm({
 
   return (
     <form className="dy-message" id="message" onSubmit={send}>
-      {justConfirmed && <p className="dy-confirmed" role="status">Your email is confirmed. You can send your message now.</p>}
+      {justConfirmed && (
+        <p className="dy-confirmed" role="status">
+          {unsent
+            ? "Your email is confirmed, but your message hasn't been sent. Please press Send message to try again."
+            : "Your email is confirmed. You can send your message now."}
+        </p>
+      )}
       <label htmlFor="dealer-message">Message {dealer}</label>
       <textarea
         id="dealer-message"
@@ -124,7 +128,7 @@ export function DyMessageForm({
         </p>
       )}
       <button className="mk-btn mk-btn-secondary" disabled={busy}>
-        {busy ? "Sending…" : signedIn ? "Send message" : "Continue"}
+        {busy ? (signedIn ? "Sending…" : "Checking…") : signedIn ? "Send message" : "Continue"}
       </button>
       {!signedIn && (
         <p className="dy-message-help">

@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { safeNextPath } from "@/lib/auth/routes";
 import { validateBuyerSignup } from "@/lib/buyers/rules";
+import { messageAbout, messageProblem, saveSignupMessage } from "@/lib/buyers/signupMessage";
 import { dealerYardConfirmLink, sendBuyerConfirmEmail } from "@/lib/dealers/emails";
 import { BUYER_ACCOUNTS_OPEN } from "@/lib/dealers/rules";
 import { geocodePostcode } from "@/lib/geocode/lookup";
@@ -14,6 +15,7 @@ import { SITE, SITE_ID } from "@/lib/site/config";
 // Creates a buyer's account, unconfirmed, and emails a DealerYard link to
 // confirm it. Nothing can be sent to a dealer until the email is confirmed
 // (lib/messages/send.ts), and a new account's first messages are reviewed.
+// A message written before signing up is saved, and sent when they confirm.
 
 // Generous, because phones on one network can share an address.
 const PER_IP_PER_DAY = 10;
@@ -48,6 +50,11 @@ export async function POST(req: NextRequest) {
   const checked = validateBuyerSignup(body);
   if (!checked.ok) return NextResponse.json({ ok: false, errors: checked.errors }, { status: 400 });
   const v = checked.value;
+
+  const next = safeNextPath(typeof body.next === "string" ? body.next : null) ?? "/browse";
+  const message = typeof body.message === "string" ? body.message.trim() : "";
+  const problem = message ? messageProblem(message) : null;
+  if (problem) return NextResponse.json({ ok: false, errors: { message: problem } }, { status: 400 });
 
   const context = getRequestContext(req);
   if (burstLimited(context.ip ?? "unknown")) {
@@ -118,14 +125,20 @@ export async function POST(req: NextRequest) {
     return formError("We couldn't create your account. Please try again.", 500);
   }
 
-  const next = safeNextPath(typeof body.next === "string" ? body.next : null) ?? "/browse";
+  const about = message ? await messageAbout(next) : null;
+  const saved = !!about && (await saveSignupMessage(admin, userId, about.advertId, message));
   try {
-    await sendBuyerConfirmEmail(v.email, v.firstName, dealerYardConfirmLink(link.properties.hashed_token, "signup", next));
+    await sendBuyerConfirmEmail(
+      v.email,
+      v.firstName,
+      dealerYardConfirmLink(link.properties.hashed_token, "signup", next, saved),
+      saved ? about : null
+    );
   } catch (err) {
     await undo("confirmation email failed", err);
     return formError("We couldn't send your confirmation email. Please check the address and try again.", 502);
   }
 
   await recordAccountActivity(admin, userId, context);
-  return NextResponse.json({ ok: true });
+  return NextResponse.json({ ok: true, messageSaved: saved });
 }
