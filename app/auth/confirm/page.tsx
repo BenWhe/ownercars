@@ -26,6 +26,7 @@ export default async function ConfirmPage({
   const tokenHash = one(params.token_hash);
   const type = one(params.type);
   const next = safeNextPath(one(params.next)) ?? "/";
+  const sendsMessage = one(params.message) === "1";
   const valid = tokenHash.length > 10 && TYPES.has(type);
 
   return (
@@ -36,12 +37,12 @@ export default async function ConfirmPage({
 
         {valid ? (
           <>
-            <p className="auth-sub">One more click to confirm your email address and sign in.</p>
+            <p className="auth-sub">{sendsMessage ? "One more click to confirm your email address and send your message." : "One more click to confirm your email address and sign in."}</p>
             <form method="post" action="/api/auth/confirm" className="auth-form">
               <input type="hidden" name="token_hash" value={tokenHash} />
               <input type="hidden" name="type" value={type} />
               <input type="hidden" name="next" value={next} />
-              <button type="submit">Confirm email address</button>
+              <button type="submit">{sendsMessage ? "Confirm and send my message" : "Confirm email address"}</button>
             </form>
           </>
         ) : (

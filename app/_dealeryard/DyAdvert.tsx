@@ -18,12 +18,14 @@ export default function DyAdvert({
   isOwner,
   signedIn,
   justConfirmed,
+  unsent,
 }: {
   ad: PublicAdvert;
   dealer: AdvertDealer;
   isOwner: boolean;
   signedIn: boolean;
   justConfirmed: boolean;
+  unsent: string;
 }) {
   const title = [ad.year, formatMake(ad.make), formatModel(ad.model)].filter(Boolean).join(" ") || ad.title || "Car";
   const price = `£${Number(ad.price).toLocaleString("en-GB")}`;
@@ -82,7 +84,7 @@ export default function DyAdvert({
           <p><a href={`/stock/${ad.id}`}>Edit this car</a></p>
         ) : (
           (signedIn || BUYER_ACCOUNTS_OPEN) && (
-            <DyMessageForm advertId={ad.id} dealer={dealer.tradingName} signedIn={signedIn} justConfirmed={justConfirmed} />
+            <DyMessageForm advertId={ad.id} dealer={dealer.tradingName} signedIn={signedIn} justConfirmed={justConfirmed} unsent={unsent} />
           )
         )}
         <ShareAdvertButton advertId={ad.id} shareText={`${title}, ${price} on ${SITE.name}`} />

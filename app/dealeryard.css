@@ -1098,7 +1098,10 @@ html[data-site="dealeryard"] .dy-advert h1 { margin: 0; font-size: 32px; line-he
 .dy-message p { margin: 0; line-height: 1.5; }
 .dy-message p[role="alert"] { color: #b91c1c; }
 .dy-message .dy-message-help { color: var(--muted); font-size: 15px; }
-.dy-message .dy-confirmed { padding: 12px 14px; border-left: 4px solid var(--accent); background: var(--tint); }
+.dy-message .dy-confirmed, .dy-confirmed { line-height: 1.5; padding: 12px 14px; border-left: 4px solid var(--accent); background: var(--tint); }
+p.dy-confirmed.mk-container { margin-top: 24px; margin-bottom: 24px; }
+.message-thread-section > .dy-confirmed { margin: 0 0 20px; }
+.auth-form textarea { width: 100%; margin-top: 6px; padding: 12px 14px; border: 1.5px solid var(--field-border); border-radius: 10px; color: var(--text); font: inherit; font-size: 16px; font-weight: 400; resize: vertical; }
 .dy-buyer-link { margin-bottom: 10px; }
 .auth-sub.dy-other-signup { margin: 14px 0 0; }
 .dy-other-signup a { color: var(--accent); font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }

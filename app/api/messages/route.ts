@@ -6,9 +6,8 @@ import { NextRequest, NextResponse } from "next/server";
 import { ADVERT_STATUS } from "@/lib/adverts/lifecycle";
 import { messageThreadId } from "@/lib/messages/thread";
 import { geocodePostcode } from "@/lib/geocode/lookup";
-import { createAdminClient, sendMessage } from "@/lib/messages/send";
-import { notifyRecipientOfMessage } from "@/lib/messages/notifyRecipient";
-import { notifyAdminOfHeldMessage } from "@/lib/messages/review";
+import { createAdminClient } from "@/lib/messages/send";
+import { messageSeller } from "@/lib/messages/toSeller";
 import { getRequestContext } from "@/lib/security/requestContext";
 import { SITE_ID } from "@/lib/site/config";
 
@@ -206,32 +205,11 @@ export async function POST(request: NextRequest) {
     return NextResponse.json({ error: "Server configuration error." }, { status: 500 });
   }
 
-  const sent = await sendMessage(admin, {
-    advertId: advert.id,
-    senderId: user.id,
-    recipientId: advert.seller_id,
-    body,
-    context: getRequestContext(request),
-  });
+  const sent = await messageSeller(admin, { advert, senderId: user.id, body, context: getRequestContext(request) });
 
   if (!sent.ok) {
     return NextResponse.json({ error: sent.error, code: sent.code }, { status: sent.status });
   }
 
-  const message = sent.message;
-
-  if (message.status === "delivered") {
-    // Tell the seller now. Held messages notify the seller only once approved.
-    await notifyRecipientOfMessage({
-      advertId: advert.id,
-      advertTitle: [advert.year, advert.make, advert.model].filter(Boolean).join(" "),
-      senderId: user.id,
-      recipientId: advert.seller_id,
-      body,
-    });
-  } else if (message.status === "pending") {
-    await notifyAdminOfHeldMessage(admin, String(message.id));
-  }
-
-  return NextResponse.json({ message, threadId: messageThreadId(advert.id, advert.seller_id) });
+  return NextResponse.json({ message: sent.message, threadId: messageThreadId(advert.id, advert.seller_id) });
 }

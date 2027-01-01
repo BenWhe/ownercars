@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { scamSignals } from "@/lib/messages/scamSignals";
 import ReportMessage from "./ReportMessage";
-import { useParams } from "next/navigation";
+import { useParams, useSearchParams } from "next/navigation";
 import { DOCUMENT_DISPLAY_NAMES, type DocumentType } from "@/lib/vault/documents";
 import { messageThreadId } from "@/lib/messages/thread";
 import { SITE } from "@/lib/site/config";
@@ -37,6 +37,8 @@ function formatMessageDate(value?: string) {
 export default function MessageThreadPage() {
   const params = useParams();
   const conversationId = params.id as string;
+  // A new buyer whose message went when they confirmed their email (DealerYard).
+  const justConfirmed = useSearchParams().get("confirmed") === "1";
   const bottomRef = useRef<HTMLDivElement | null>(null);
 
   const [userId, setUserId] = useState("");
@@ -212,6 +214,15 @@ export default function MessageThreadPage() {
         {notice === "__POSTCODE_REQUIRED__" && (
           <p className="message-notice">
             Please <a href="/account" style={{ color: "var(--accent)", fontWeight: 700 }}>add your postcode to your account</a> before messaging sellers.
+          </p>
+        )}
+
+        {justConfirmed && messages.length > 0 && (
+          <p className="dy-confirmed" role="status">
+            {messages.some((m: any) => m.sender_id === userId && m.status === "delivered")
+              ? "Your email is confirmed and your message has been sent."
+              : "Your email is confirmed. We're checking your message, then we'll pass it on."}{" "}
+            We&rsquo;ll email you when you get a reply.
           </p>
         )}
 

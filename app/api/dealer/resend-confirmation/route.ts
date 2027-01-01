@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from "next/server";
 import { createClient } from "@supabase/supabase-js";
 import { createAdminClient } from "@/lib/messages/send";
 import { safeNextPath } from "@/lib/auth/routes";
+import { savedMessageAbout } from "@/lib/buyers/signupMessage";
 import { SITE_ID } from "@/lib/site/config";
 import { dealerYardConfirmLink, sendBuyerConfirmEmail, sendDealerConfirmEmail } from "@/lib/dealers/emails";
 
@@ -68,7 +69,10 @@ export async function POST(req: NextRequest) {
   try {
     const hash = link.properties.hashed_token;
     if (dealer) await sendDealerConfirmEmail(email, firstName || "there", dealerYardConfirmLink(hash, "magiclink", "/dealer"));
-    else await sendBuyerConfirmEmail(email, firstName || "there", dealerYardConfirmLink(hash, "magiclink", next ?? "/browse"));
+    else {
+      const about = await savedMessageAbout(admin, link.user.id);
+      await sendBuyerConfirmEmail(email, firstName || "there", dealerYardConfirmLink(hash, "magiclink", next ?? "/browse", !!about), about);
+    }
     lastSent.set(email, Date.now());
   } catch (err) {
     console.error("Resending a confirmation email failed:", err);

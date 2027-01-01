@@ -16,7 +16,7 @@ export type ContactCheck = {
 };
 
 export const CONTACT_DETAILS_MESSAGE =
-  "To keep everyone safe, phone numbers, email addresses, links and requests to move to WhatsApp or other apps can't be sent. Please keep the conversation on OwnerCars.";
+  "To keep everyone safe, phone numbers, email addresses, links and requests to move to WhatsApp or other apps can't be sent. Please keep the conversation here.";
 
 // Values unused beyond membership; kept readable for future normalisation.
 const NUMBER_WORDS: Record<string, string> = {
