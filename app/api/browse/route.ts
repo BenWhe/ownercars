@@ -1,14 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { createClient } from "@supabase/supabase-js";
 import { SITE_ID } from "@/lib/site/config";
-
-function haversineDistance(lat1: number, lng1: number, lat2: number, lng2: number): number {
-  const R = 3958.8;
-  const dLat = (lat2 - lat1) * Math.PI / 180;
-  const dLng = (lng2 - lng1) * Math.PI / 180;
-  const a = Math.sin(dLat / 2) ** 2 + Math.cos(lat1 * Math.PI / 180) * Math.cos(lat2 * Math.PI / 180) * Math.sin(dLng / 2) ** 2;
-  return R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
-}
+import { roughMiles } from "@/lib/geocode/distance";
 
 // Server key: the distance sort needs each advert's coordinates, which the
 // public role can no longer read. Every query below filters to published
@@ -130,7 +123,7 @@ export async function GET(request: NextRequest) {
 
   const adverts = (data ?? []).map((ad: any) => {
     // Build response from explicit allowlist — latitude/longitude are local
-    // variables only, used for haversine calc, never returned.
+    // variables only, used for the rough distance, never returned.
     const { latitude, longitude, advert_photos, ...rest } = ad;
     const safe: Record<string, unknown> = {
       id: rest.id,
@@ -146,10 +139,9 @@ export async function GET(request: NextRequest) {
       advert_photos: advert_photos ?? [],
     };
 
-    if (buyerLat !== null && buyerLng !== null && latitude && longitude) {
-      const dist = haversineDistance(buyerLat, buyerLng, latitude, longitude);
-      safe.distance_miles = Math.round(dist);
-    }
+    // Rough on purpose, so the answers can't be used to find the seller.
+    const miles = roughMiles({ latitude: buyerLat, longitude: buyerLng }, { latitude, longitude });
+    if (miles !== null) safe.distance_miles = miles;
 
     return safe;
   });

@@ -1,13 +1,6 @@
 import { SupabaseClient } from "@supabase/supabase-js";
 import { SITE, SITE_ID } from "@/lib/site/config";
-
-function haversineDistance(lat1: number, lng1: number, lat2: number, lng2: number): number {
-  const R = 3958.8;
-  const dLat = (lat2 - lat1) * Math.PI / 180;
-  const dLng = (lng2 - lng1) * Math.PI / 180;
-  const a = Math.sin(dLat / 2) ** 2 + Math.cos(lat1 * Math.PI / 180) * Math.cos(lat2 * Math.PI / 180) * Math.sin(dLng / 2) ** 2;
-  return R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
-}
+import { roughMiles } from "@/lib/geocode/distance";
 
 function cap(s: string | null | undefined): string {
   if (!s) return "";
@@ -72,8 +65,8 @@ export async function matchAndNotifyAlerts(supabaseAdmin: SupabaseClient, advert
     const unsubscribeUrl = `${SITE.url}/api/alerts/unsubscribe?token=${encodeURIComponent(alert.token)}`;
 
     let distanceLine = "";
-    if (alert.latitude && alert.longitude && advert.latitude && advert.longitude) {
-      const dist = Math.round(haversineDistance(alert.latitude, alert.longitude, advert.latitude, advert.longitude));
+    const dist = roughMiles(alert, advert);
+    if (dist !== null) {
       distanceLine = `<p style="margin:0 0 4px;font-size:13px;color:#6b7280;">~${dist} miles from your location</p>`;
     }
 
