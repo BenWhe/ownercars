@@ -241,8 +241,8 @@ export function formatUkPhone(digits: string | null | undefined): string {
  */
 export const DEALER_STOCK_OPEN = true;
 
-/** Whether dealers can upload a CSV file (DY-05). Same rule: false until it works. */
-export const CSV_UPLOAD_OPEN = false;
+/** Whether dealers can upload a stock list as a CSV file. */
+export const CSV_UPLOAD_OPEN = true;
 
 /**
  * Whether buyers can create an account on DealerYard, which they need to send

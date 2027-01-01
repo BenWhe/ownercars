@@ -6,6 +6,7 @@ import { useRef, useState, type FormEvent } from "react";
 import {
   BODY_TYPES, cleanReg, DESCRIPTION_MAX, FUELS, GEARBOXES, validateCar, type CarErrors, type CarInput,
 } from "@/lib/stock/rules";
+import { niceName } from "@/lib/stock/csv";
 
 const EMPTY: CarInput = {
   registration: "", make: "", model: "", year: "", mileage: "", price: "", fuelType: "", gearbox: "", bodyType: "",
@@ -20,7 +21,7 @@ type Field = {
   hint?: string;
 };
 
-const FIELDS: Field[] = [
+export const FIELDS: Field[] = [
   { name: "make", label: "Make" },
   { name: "model", label: "Model" },
   { name: "year", label: "Year", numeric: true },
@@ -34,8 +35,6 @@ const FIELDS: Field[] = [
   { name: "engineSize", label: "Engine size (optional)", hint: "In cc, e.g. 1998." },
   { name: "writtenOff", label: "Ever written off by an insurer?", options: ["No", "Yes"], hint: "If yes, give the category in the description." },
 ];
-
-const calm = (v: string | null) => (v ?? "").toLowerCase().replace(/(^|[\s-])[a-z]/g, (c) => c.toUpperCase());
 
 /** Adds a car (no id) or edits one. The same rules run here and on the server. */
 export default function CarForm({ id, initial }: { id?: string; initial?: CarInput }) {
@@ -77,11 +76,11 @@ export default function CarForm({ id, initial }: { id?: string; initial?: CarInp
         const miles = r.lastMileage && r.lastMileage.unit.toLowerCase().startsWith("mi") ? String(r.lastMileage.value) : "";
         next = {
           ...next,
-          make: r.make && r.make.length > 3 ? calm(r.make) : r.make ?? "",
-          model: r.model && r.model.length > 3 ? calm(r.model) : r.model ?? "",
+          make: niceName(r.make),
+          model: niceName(r.model),
           year: r.year ? String(r.year) : "",
           fuelType: r.fuelType ?? "",
-          colour: calm(r.colour),
+          colour: niceName(r.colour),
           engineSize: r.engineSize ?? "",
           mileage: miles,
         };
