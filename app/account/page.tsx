@@ -4,6 +4,9 @@ import { useEffect, useState } from "react";
 import { checkFullName, NAME_PROBLEM_MESSAGES } from "@/lib/security/identityChecks";
 import Link from "next/link";
 import { signOutAndClearSession } from "@/lib/auth/client";
+import { SITE } from "@/lib/site/config";
+
+const TRADE_SITE = SITE.sellerType === "trade";
 
 export default function AccountPage() {
   const [email, setEmail] = useState<string | null>(null);
@@ -280,23 +283,23 @@ export default function AccountPage() {
               )}
             </div>
 
-            {/* Publish credits */}
-            <div className="account-card">
+            {/* Publish credits: private sellers only */}
+            {!TRADE_SITE && <div className="account-card">
               <p className="eyebrow" style={{ marginBottom: "6px" }}>PUBLISH CREDITS</p>
               <p className="account-value">
                 You have {publishCredits} publish credit{publishCredits === 1 ? "" : "s"}.
               </p>
-            </div>
+            </div>}
 
             {/* Actions */}
             <div className="account-card">
               <p className="eyebrow" style={{ marginBottom: "16px" }}>Actions</p>
               <div className="account-actions">
-                <Link href="/dashboard" className="button primary">
-                  View dashboard
+                <Link href={TRADE_SITE ? "/stock" : "/dashboard"} className="button primary">
+                  {TRADE_SITE ? "Your stock" : "View dashboard"}
                 </Link>
-                <Link href="/create-advert" className="button primary">
-                  Create advert
+                <Link href={TRADE_SITE ? "/dealer" : "/create-advert"} className="button primary">
+                  {TRADE_SITE ? "Business details" : "Create advert"}
                 </Link>
                 <button
                   onClick={logout}

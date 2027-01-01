@@ -8,6 +8,8 @@ interface PhotoUploaderProps {
   photos: any[];
   onPhotosChange: (photos: any[]) => void;
   maxPhotos?: number;
+  /** The tip about keeping number plates out of photos. For private sellers. */
+  showPlateTip?: boolean;
   /** Provide to enable reorder buttons (edit-advert). Omit for publish-advert. */
   onMovePhoto?: (index: number, direction: "left" | "right") => void;
 }
@@ -22,6 +24,7 @@ export default function PhotoUploader({
   photos,
   onPhotosChange,
   maxPhotos = 10,
+  showPlateTip = true,
   onMovePhoto,
 }: PhotoUploaderProps) {
   const [isDragging, setIsDragging] = useState(false);
@@ -139,9 +142,9 @@ export default function PhotoUploader({
         <span>The first photo appears on browse and advert pages.</span>
       </div>
 
-      <p className="photo-upload-plate-notice">
+      {showPlateTip && <p className="photo-upload-plate-notice">
         Tip: photograph your car with the number plate out of shot where you can — OwnerCars never displays your registration, and keeping plates out of photos keeps it that way.
-      </p>
+      </p>}
 
       <input
         ref={fileInputRef}

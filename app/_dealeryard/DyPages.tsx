@@ -8,7 +8,7 @@
 import Link from "next/link";
 import { SITE } from "@/lib/site/config";
 import { COMPANY, DEALERYARD_STAGE, DEALER_CTA } from "@/lib/site/brand";
-import { DEALER_STOCK_OPEN } from "@/lib/dealers/rules";
+import { BUYER_ACCOUNTS_OPEN, CSV_UPLOAD_OPEN, DEALER_STOCK_OPEN } from "@/lib/dealers/rules";
 import { BaySteps, Facts, HeroPhoto, PageHeader, RegisterBand, RegisterButton } from "./DyParts";
 import { IconAddress, IconChecked, IconMessage, IconPlate, IconPrice, IconShowroom } from "./DyIcons";
 
@@ -100,14 +100,16 @@ export function DyHome({ featured }: { featured: DyFeaturedCar[] }) {
               {
                 icon: <IconPlate />,
                 title: "Quick to add",
-                text: DEALER_STOCK_OPEN
+                text: CSV_UPLOAD_OPEN
                   ? "Add a car from its registration, or upload your whole stock list as a CSV file."
-                  : "When listing opens, add a car from its registration or upload your whole stock list as a CSV file.",
+                  : "Enter a registration and we'll fill in the make, model, year, fuel and colour where we can.",
               },
               {
                 icon: <IconMessage />,
-                title: "Screened enquiries",
-                text: "Buyers need an account to contact you, and their messages are screened for common scam patterns.",
+                title: BUYER_ACCOUNTS_OPEN ? "Screened enquiries" : "Direct enquiries",
+                text: BUYER_ACCOUNTS_OPEN
+                  ? "Buyers can phone you, or message you from an account. Messages are screened for common scam patterns."
+                  : "Your phone number and website are on every advert, so buyers come straight to you.",
               },
             ]}
           />
@@ -223,11 +225,15 @@ const REGISTER_STEPS: Step[] = [
 const LISTING_STEPS: Step[] = [
   {
     title: "Add your stock",
-    text: "Add cars one at a time by registration, or upload your stock list as a CSV file, then add photos.",
+    text: CSV_UPLOAD_OPEN
+      ? "Add cars one at a time by registration, or upload your stock list as a CSV file, then add photos."
+      : "Enter a registration and check the details, then add your price and photos.",
   },
   {
     title: "Get enquiries",
-    text: "Buyers message you through DealerYard. They need an account, and their messages are screened for common scam patterns.",
+    text: BUYER_ACCOUNTS_OPEN
+      ? "Buyers phone you, or message you through DealerYard from an account. Messages are screened for common scam patterns."
+      : "Every advert shows your phone number, address and website, so buyers come straight to you.",
   },
   {
     title: "Mark cars sold",
@@ -321,10 +327,10 @@ export function DyPricing() {
           </p>
           <ul className="dy-ticks">
             <li>No card and no contract</li>
-            <li>Add cars by registration or CSV upload</li>
+            <li>Add cars by registration{CSV_UPLOAD_OPEN ? " or CSV upload" : ""}</li>
             <li>Up to 10 photos per car</li>
-            <li>Your trading name and address on every advert</li>
-            <li>Buyer messages screened for common scam patterns</li>
+            <li>Your trading name, address and phone number on every advert</li>
+            {BUYER_ACCOUNTS_OPEN && <li>Buyer messages screened for common scam patterns</li>}
           </ul>
           {!DEALER_STOCK_OPEN && (
             <p className="dy-soon-note">Listing opens shortly. Register now and we&apos;ll check your business first.</p>

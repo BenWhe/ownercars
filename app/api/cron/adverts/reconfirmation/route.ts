@@ -6,7 +6,8 @@ import {
   reminderDueDate,
 } from "@/lib/adverts/lifecycle";
 import { sendReconfirmationEmail } from "@/lib/email/reconfirmation";
-import { SITE_ID } from "@/lib/site/config";
+import { SITE, SITE_ID } from "@/lib/site/config";
+import { runStockChecks } from "@/lib/stock/availability";
 
 function cronAuthorised(req: Request) {
   const expected = process.env.CRON_SECRET;
@@ -40,6 +41,11 @@ export async function GET(req: Request) {
   }
 
   const supabaseAdmin = createClient(supabaseUrl, serviceRoleKey);
+  if (SITE.sellerType === "trade") {
+    const stock = await runStockChecks(supabaseAdmin);
+    return NextResponse.json(stock, { status: stock.errors.length ? 207 : 200 });
+  }
+
   const now = new Date();
   const nowIso = now.toISOString();
   const result = {

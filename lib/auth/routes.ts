@@ -7,6 +7,7 @@ export const protectedPathPrefixes = [
   "/messages",
   "/payment-success",
   "/publish-advert",
+  "/stock",
 ] as const;
 
 export function isProtectedPath(pathname: string) {

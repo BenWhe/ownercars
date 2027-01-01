@@ -1,3 +1,5 @@
+import { SITE_ID } from "@/lib/site/config";
+import { refuseOnTradeSite } from "@/lib/stock/dealer";
 import { NextResponse } from "next/server";
 import { cookies } from "next/headers";
 import { createServerClient } from "@supabase/ssr";
@@ -39,6 +41,9 @@ async function refundCredit(supabase: SupabaseClient, userId: string) {
 }
 
 export async function POST(req: Request) {
+  const closed = refuseOnTradeSite();
+  if (closed) return closed;
+
   const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL;
   const anonKey = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
   const serviceRoleKey = process.env.SUPABASE_SERVICE_ROLE_KEY;
@@ -97,6 +102,7 @@ export async function POST(req: Request) {
   const { data: advert, error: advertError } = await supabase
     .from("adverts")
     .select("id, seller_id, status, paid, postcode, nearest_town")
+    .eq("site", SITE_ID) // a DealerYard car can't be published from here
     .eq("id", advertId)
     .maybeSingle();
 

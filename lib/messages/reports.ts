@@ -2,6 +2,7 @@ import "server-only";
 
 import type { SupabaseClient } from "@supabase/supabase-js";
 import { buildFromHeader } from "@/lib/email/welcomePublished";
+import { emailSender } from "@/lib/email/siteEmail";
 import { REPORT_REASONS, type ReportReason } from "@/lib/messages/reportReasons";
 import { vehicleName } from "@/lib/seo/vehicle";
 import { ADMIN_SITE_URL } from "@/lib/site/config";
@@ -16,7 +17,7 @@ const ADMIN_ALERT_EMAIL = process.env.ADMIN_ALERT_EMAIL ?? "contact@ownercars.co
 export async function notifyAdminOfReport(admin: SupabaseClient, messageId: string, reason: ReportReason): Promise<void> {
   try {
     const resendApiKey = process.env.RESEND_API_KEY;
-    const from = process.env.RECONFIRMATION_EMAIL_FROM;
+    const from = emailSender();
     if (!resendApiKey || !from) return;
 
     const { data: msg } = await admin

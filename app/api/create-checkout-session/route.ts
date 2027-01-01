@@ -1,3 +1,5 @@
+import { SITE_ID } from "@/lib/site/config";
+import { refuseOnTradeSite } from "@/lib/stock/dealer";
 import { NextResponse } from "next/server";
 import Stripe from "stripe";
 import { cookies } from "next/headers";
@@ -21,6 +23,9 @@ import {
 } from "@/lib/email/welcomePublished";
 
 export async function POST(req: Request) {
+  const closed = refuseOnTradeSite();
+  if (closed) return closed;
+
   const stripeSecretKey = process.env.STRIPE_SECRET_KEY;
   const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL;
   const anonKey = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
@@ -101,6 +106,7 @@ export async function POST(req: Request) {
     .select(
       "id, seller_id, status, paid, stripe_checkout_session_id, payment_status, postcode, nearest_town"
     )
+    .eq("site", SITE_ID) // a DealerYard car can't be published from here
     .eq("id", advertId)
     .maybeSingle();
 

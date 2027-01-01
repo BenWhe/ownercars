@@ -5,6 +5,7 @@ import { vehicleName } from "@/lib/seo/vehicle";
 import { createHmac, timingSafeEqual } from "node:crypto";
 import type { SupabaseClient } from "@supabase/supabase-js";
 import { buildFromHeader } from "@/lib/email/welcomePublished";
+import { emailSender } from "@/lib/email/siteEmail";
 import { notifyRecipientOfMessage } from "@/lib/messages/notifyRecipient";
 import type { RequestContext } from "@/lib/security/requestContext";
 import { ADMIN_SITE_URL } from "@/lib/site/config";
@@ -165,7 +166,7 @@ function escapeHtml(s: string): string {
 export async function notifyAdminOfHeldMessage(admin: SupabaseClient, messageId: string): Promise<void> {
   try {
     const resendApiKey = process.env.RESEND_API_KEY;
-    const from = process.env.RECONFIRMATION_EMAIL_FROM;
+    const from = emailSender();
     if (!resendApiKey || !from) return;
 
     const { data: msg } = await admin
@@ -235,7 +236,7 @@ export async function reviewMessage(
 ): Promise<{ ok: boolean; error?: string; status?: string }> {
   const { data: msg } = await admin
     .from("messages")
-    .select("id, advert_id, sender_id, recipient_id, body, status, adverts(year, make, model)")
+    .select("id, advert_id, sender_id, recipient_id, body, status, adverts(site, year, make, model)")
     .eq("id", messageId)
     .maybeSingle();
   if (!msg) return { ok: false, error: "Message not found." };
@@ -256,9 +257,10 @@ export async function reviewMessage(
     await setTrustStatus(admin, msg.sender_id, "trusted", reviewerId, "Message approved");
 
     const advert = (Array.isArray(msg.adverts) ? msg.adverts[0] : msg.adverts) as
-      | { year?: number; make?: string; model?: string }
+      | { site?: string; year?: number; make?: string; model?: string }
       | null;
     await notifyRecipientOfMessage({
+      site: advert?.site === "dealeryard" ? "dealeryard" : "ownercars",
       advertId: msg.advert_id,
       advertTitle: [advert?.year, advert?.make, advert?.model].filter(Boolean).join(" "),
       senderId: msg.sender_id,

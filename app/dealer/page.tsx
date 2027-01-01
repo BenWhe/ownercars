@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { redirect } from "next/navigation";
 import { getSignedInUser } from "@/lib/dealers/session";
 import { createAdminClient } from "@/lib/messages/send";
@@ -8,7 +9,7 @@ import { BUSINESS_TYPES, DEALER_STOCK_OPEN, formatUkPhone } from "@/lib/dealers/
 
 // DealerYard's dealer home: where a dealer lands after confirming their
 // email or signing in. Shows the account's approval status and the business
-// details we hold. The stock manager joins it in DY-04.
+// details we hold. Their cars are on /stock.
 
 export const metadata: Metadata = {
   title: "Your dealer account",
@@ -43,7 +44,7 @@ const STATUS_COPY: Record<string, { badge: string; heading: string; body: string
     badge: "Approved",
     heading: "Your dealer account is approved",
     body: DEALER_STOCK_OPEN
-      ? "You can add your stock now."
+      ? "Add your cars, publish them and mark them sold from your stock page."
       : "Adding stock opens shortly. We'll email you as soon as you can list your cars.",
   },
   rejected: {
@@ -122,6 +123,11 @@ export default async function DealerHomePage({
           )}
           <h2>{copy.heading}</h2>
           <p>{copy.body}</p>
+          {dealer.status === "approved" && DEALER_STOCK_OPEN && (
+            <div className="dy-actions">
+              <Link className="mk-btn mk-btn-primary" href="/stock">Go to your stock</Link>
+            </div>
+          )}
           {(dealer.status === "rejected" || dealer.status === "suspended") && (
             <>
               {dealer.status_note && (
