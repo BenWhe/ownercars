@@ -6,7 +6,7 @@ import { SITE, SITE_ID } from "@/lib/site/config";
 import { BUSINESS_TYPES, validateDealerSignup, type FieldErrors } from "@/lib/dealers/rules";
 import { checkCompany, companyStatusLabel, type CompanyCheck } from "@/lib/dealers/companiesHouse";
 import {
-  dealerConfirmLink,
+  dealerYardConfirmLink,
   notifyAdminOfDealerApplication,
   sendDealerConfirmEmail,
 } from "@/lib/dealers/emails";
@@ -210,7 +210,7 @@ export async function POST(req: NextRequest) {
   }
 
   try {
-    await sendDealerConfirmEmail(v.email, v.firstName, dealerConfirmLink(link.properties.hashed_token, "signup"));
+    await sendDealerConfirmEmail(v.email, v.firstName, dealerYardConfirmLink(link.properties.hashed_token, "signup", "/dealer"));
   } catch (err) {
     await rollback("confirmation email failed", err);
     return formError("We couldn't send your confirmation email. Please check the address and try again.", 502);

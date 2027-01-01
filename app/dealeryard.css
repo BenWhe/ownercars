@@ -1057,7 +1057,16 @@ html[data-site="dealeryard"] .dy-advert h1 { margin: 0; font-size: 32px; line-he
 .dy-message { display: grid; gap: 10px; margin: 24px 0; }
 .dy-message label { font-weight: 700; }
 .dy-message textarea { padding: 12px 14px; border: 1.5px solid var(--field-border); border-radius: 10px; color: var(--text); font: inherit; font-size: 16px; resize: vertical; }
-.dy-message p { margin: 0; color: #b91c1c; }
+.dy-message { scroll-margin-top: 96px; }
+.dy-message p { margin: 0; line-height: 1.5; }
+.dy-message p[role="alert"] { color: #b91c1c; }
+.dy-message .dy-message-help { color: var(--muted); font-size: 15px; }
+.dy-message .dy-confirmed { padding: 12px 14px; border-left: 4px solid var(--accent); background: var(--tint); }
+.dy-buyer-link { margin-bottom: 10px; }
+.auth-sub.dy-other-signup { margin: 14px 0 0; }
+.dy-other-signup a { color: var(--accent); font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
+html[data-site="dealeryard"] .dy-signup .field-hint { margin-bottom: 0; }
+html[data-site="dealeryard"] .message-bubble.own time { color: #fff; opacity: 1; }
 
 @media (max-width: 1024px) {
   .dy-stock-list li { grid-template-columns: 20px 96px minmax(0, 1fr) auto; }

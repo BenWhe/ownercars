@@ -22,12 +22,14 @@ export default function AccountPage() {
   const [fullNameSaving, setFullNameSaving] = useState(false);
   const [fullNameSaved, setFullNameSaved] = useState(false);
   const [publishCredits, setPublishCredits] = useState(0);
+  const [isDealer, setIsDealer] = useState(false);
 
   useEffect(() => {
     async function loadUser() {
       const res = await fetch("/api/account");
       const result = await res.json();
       setEmail(result.user?.email ?? null);
+      setIsDealer(result.profile?.seller_type === "trade");
       let existing: string = result.profile?.postcode ?? "";
 
       // Self-heal: postcode was stored in user_metadata at signup but never written to
@@ -295,11 +297,11 @@ export default function AccountPage() {
             <div className="account-card">
               <p className="eyebrow" style={{ marginBottom: "16px" }}>Actions</p>
               <div className="account-actions">
-                <Link href={TRADE_SITE ? "/stock" : "/dashboard"} className="button primary">
-                  {TRADE_SITE ? "Your stock" : "View dashboard"}
+                <Link href={TRADE_SITE ? (isDealer ? "/stock" : "/browse") : "/dashboard"} className="button primary">
+                  {TRADE_SITE ? (isDealer ? "Your stock" : "Browse cars") : "View dashboard"}
                 </Link>
-                <Link href={TRADE_SITE ? "/dealer" : "/create-advert"} className="button primary">
-                  {TRADE_SITE ? "Business details" : "Create advert"}
+                <Link href={TRADE_SITE ? (isDealer ? "/dealer" : "/messages") : "/create-advert"} className="button primary">
+                  {TRADE_SITE ? (isDealer ? "Business details" : "Your messages") : "Create advert"}
                 </Link>
                 <button
                   onClick={logout}

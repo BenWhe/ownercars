@@ -94,8 +94,8 @@ async function send(m: Message, opts: { replyTo?: string; from?: string } = {}):
  * that preview (VERCEL_BRANCH_URL is set by Vercel, not by visitors), so the
  * sign-up can be tested before release; everywhere else, the live site.
  */
-export function dealerConfirmLink(tokenHash: string, type: "signup" | "magiclink"): string {
-  const params = new URLSearchParams({ token_hash: tokenHash, type, next: "/dealer" });
+export function dealerYardConfirmLink(tokenHash: string, type: "signup" | "magiclink", next: string): string {
+  const params = new URLSearchParams({ token_hash: tokenHash, type, next });
   const branchUrl = process.env.VERCEL_ENV === "preview" ? process.env.VERCEL_BRANCH_URL : undefined;
   const base = branchUrl ? `https://${branchUrl}` : DY.url;
   return `${base}/auth/confirm?${params.toString()}`;
@@ -113,6 +113,19 @@ export async function sendDealerConfirmEmail(to: string, firstName: string, link
     after: [
       "Once you've confirmed, we'll check your business details, usually within one working day, and email you when your account is approved.",
       "This link works once and expires in 24 hours. If you didn't register with DealerYard, you can ignore this email.",
+    ],
+  });
+}
+
+export async function sendBuyerConfirmEmail(to: string, firstName: string, link: string): Promise<void> {
+  await send({
+    to,
+    subject: "Confirm your email for DealerYard",
+    greeting: `Hi ${firstName},`,
+    paragraphs: ["Please confirm your email address, then you can message dealers about their cars."],
+    button: { href: link, label: "Confirm email address" },
+    after: [
+      "This link works once and expires in 24 hours. If you didn't create a DealerYard account, you can ignore this email.",
     ],
   });
 }

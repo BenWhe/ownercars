@@ -42,12 +42,13 @@ export async function GET() {
     longitude: number | null;
     full_name: string | null;
     publish_credits: number | null;
+    seller_type?: string | null;
   } | null = null;
   if (serviceRoleKey) {
     const admin = createClient(supabaseUrl, serviceRoleKey);
     const { data } = await admin
       .from("profiles")
-      .select("postcode, latitude, longitude, full_name, publish_credits")
+      .select("postcode, latitude, longitude, full_name, publish_credits, seller_type")
       .eq("id", user.id)
       .maybeSingle();
     profile = data ?? null;

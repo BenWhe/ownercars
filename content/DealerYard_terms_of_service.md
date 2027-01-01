@@ -59,7 +59,7 @@ If we introduce charges, we will give you at least 30 days' notice by email befo
 
 ## 7. Buyer enquiries and personal data
 
-Buyers contact you through DealerYard's messaging. Messages may be screened automatically and some may be held for review before delivery, to protect users from scams.
+Buyers can phone you, visit your website or contact you through DealerYard's messaging. Messages may be screened automatically and some may be held for review before delivery, to protect users from scams.
 
 Personal data you receive from buyers through the Service, such as their name and messages, may be used only to respond to their enquiry and to deal with any resulting sale. You are responsible for handling it lawfully under UK data protection law as its controller. You must not use it for marketing unless the buyer has given you their consent.
 

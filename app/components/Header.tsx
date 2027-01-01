@@ -7,6 +7,7 @@ import { BRAND } from "@/lib/site/brand";
 
 export default function Header() {
   const [loggedIn, setLoggedIn] = useState(false);
+  const [isDealer, setIsDealer] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
   const [unreadCount, setUnreadCount] = useState(0);
 
@@ -25,6 +26,7 @@ export default function Header() {
       const result = await res.json();
       const user = result.user;
       setLoggedIn(!!user);
+      setIsDealer(result.profile?.seller_type === "trade");
 
       if (user) {
         await fetchUnreadCount();
@@ -67,7 +69,7 @@ export default function Header() {
   }
 
   // Someone with a dealer account has already registered, so point them to it.
-  const cta = (loggedIn && BRAND.ctaSignedIn) || BRAND.cta;
+  const cta = (loggedIn && isDealer && BRAND.ctaSignedIn) || BRAND.cta;
 
   return (
     <header className="site-header">
