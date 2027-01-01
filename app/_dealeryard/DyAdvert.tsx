@@ -3,6 +3,7 @@ import type { AdvertDealer } from "@/lib/stock/advertDealer";
 import { formatUkPhone } from "@/lib/dealers/rules";
 import { SITE } from "@/lib/site/config";
 import { formatMake, formatModel } from "@/lib/seo/vehicle";
+import Link from "next/link";
 import ShareAdvertButton from "@/app/components/ShareAdvertButton";
 import { DyGallery, DyMessageForm } from "./DyAdvertParts";
 
@@ -72,6 +73,7 @@ export default function DyAdvert({
           {dealer.website && (
             <p><a href={dealer.website} target="_blank" rel="noopener noreferrer nofollow">{website}</a></p>
           )}
+          <p><Link href={`/browse?q=${encodeURIComponent(dealer.tradingName)}`}>See this dealer&apos;s cars</Link></p>
           {dealer.company && <p className="dy-small">{dealer.company}</p>}
         </div>
         {isOwner ? (

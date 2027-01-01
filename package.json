@@ -14,7 +14,8 @@
     "test:brand": "node --experimental-strip-types scripts/test-brand.ts",
     "test:places": "node --experimental-strip-types scripts/test-place-names.ts",
     "test:distance": "node --experimental-strip-types scripts/test-distance.ts",
-    "test:stock": "node --experimental-strip-types scripts/test-stock-rules.ts"
+    "test:stock": "node --experimental-strip-types scripts/test-stock-rules.ts",
+    "test:search": "node --experimental-strip-types scripts/test-car-search.ts"
   },
   "dependencies": {
     "@supabase/ssr": "^0.10.2",

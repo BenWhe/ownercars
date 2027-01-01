@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useParams } from "next/navigation";
+import { SITE } from "@/lib/site/config";
 
 // Shown with a 404 status for adverts that are draft, paused, sold or don't
 // exist. Keeps the links the old client-side "unavailable" screen offered.
@@ -23,14 +24,14 @@ export default function AdvertNotFound() {
             Browse cars for sale
           </Link>
 
-          {id && (
+          {id && SITE.sellerType === "private" && (
             <Link href={`/publish-advert/${id}`} className="auth-secondary-link">
               Continue publishing
             </Link>
           )}
 
-          <Link href="/dashboard" className="auth-secondary-link">
-            Go to dashboard
+          <Link href={SITE.sellerType === "trade" ? "/stock" : "/dashboard"} className="auth-secondary-link">
+            {SITE.sellerType === "trade" ? "Dealers: go to your stock" : "Go to dashboard"}
           </Link>
         </div>
       </section>

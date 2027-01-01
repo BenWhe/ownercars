@@ -66,7 +66,9 @@ const OWNERCARS_DESCRIPTION = LAUNCH_FREE_LISTING
  *   recruiting  speaks to dealers: register now, list free during launch
  *   early       speaks to buyers first and dealers second, with live cars
  *
- * A third stage, led by a search box, comes with the browse page (DY-06).
+ *               and a search box, and "Browse cars" in the menus
+ *
+ * /browse works in every stage; recruiting just doesn't point buyers at it.
  * Live cars are shown whenever there are any, whatever the stage.
  */
 export type DealerYardStage = "recruiting" | "early";
@@ -81,6 +83,9 @@ export const DEALERYARD_DESCRIPTION =
   DEALERYARD_STAGE === "recruiting"
     ? "A new marketplace for checked UK car dealers only. Register your dealership and list free during launch: no card, no contract."
     : "Used cars from checked UK dealers. Dealers list their whole forecourt free during launch: no card, no contract.";
+
+/** In DealerYard's menus once the homepage speaks to buyers. */
+const BROWSE_LINK = DEALERYARD_STAGE === "early" ? [{ href: "/browse", label: "Browse cars" }] : [];
 
 /** What DealerYard asks dealers to do. */
 export const DEALER_CTA = {
@@ -168,6 +173,7 @@ const BRANDS: Record<SiteId, Brand> = {
     defaultTitle: DEALERYARD_TITLE,
     defaultDescription: DEALERYARD_DESCRIPTION,
     headerLinks: [
+      ...BROWSE_LINK,
       { href: "/how-it-works", label: "For dealers" },
       { href: "/checked-dealers", label: "Checked dealers" },
       { href: "/pricing", label: "Pricing" },
@@ -180,6 +186,7 @@ const BRANDS: Record<SiteId, Brand> = {
       {
         label: "DealerYard",
         links: [
+          ...BROWSE_LINK,
           { href: "/how-it-works", label: "How it works for dealers" },
           { href: "/pricing", label: "Pricing" },
           { href: "/checked-dealers", label: "What “checked” means" },
@@ -202,7 +209,7 @@ const BRANDS: Record<SiteId, Brand> = {
       },
       {
         heading: "Buyers",
-        links: [{ href: "/checked-dealers", label: "What “checked” means" }],
+        links: [...BROWSE_LINK, { href: "/checked-dealers", label: "What “checked” means" }],
       },
       {
         heading: "Company",
@@ -238,7 +245,6 @@ export const BRAND: Brand = BRANDS[SITE_ID];
  */
 export const SITE_ONLY_ROUTES: Record<SiteId, string[]> = {
   ownercars: [
-    "/browse",
     "/create-advert",
     "/edit-advert",
     "/publish-advert",

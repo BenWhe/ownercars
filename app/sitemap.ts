@@ -16,7 +16,7 @@ export const dynamic = "force-dynamic";
 // on every deploy, which teaches crawlers to ignore lastmod.
 const STATIC_PATHS =
   SITE_ID === "dealeryard"
-    ? ["/", "/how-it-works", "/pricing", "/checked-dealers", "/about", "/contact", "/terms", "/privacy"]
+    ? ["/", "/browse", "/how-it-works", "/pricing", "/checked-dealers", "/about", "/contact", "/terms", "/privacy"]
     : [
         "/",
         "/browse",
